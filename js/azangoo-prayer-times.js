@@ -111,14 +111,11 @@
     moonsighting: { fajr: 18,   maghrib: 4,    isha: 18,   ishaMin: null, jafariMid: false, seasonal: true }
   };
   const METHOD_IDS = Object.keys(METHODS);
-  /* the methods offered in each language (AzanGoo first everywhere; English has all of them) */
-  const BY_LANG = {
-    fa: ['azangoo', 'jafari', 'tehran', 'moonsighting'],
-    ar: ['azangoo', 'jafari', 'makkah', 'egypt', 'mwl', 'moonsighting'],
-    ur: ['azangoo', 'jafari', 'karachi', 'mwl', 'isna', 'moonsighting']
-  };
-  const methodsFor = lang => (BY_LANG[lang] || METHOD_IDS).slice();
-  const methodOf = id => METHODS[id] ? id : 'azangoo';
+  /* only the Shia methods are offered, in every language: AzanGoo, Jafari (Leva Institute, Qom) and University of Tehran.
+     The other entries of METHODS are kept only so the table matches the Android app; they are not selectable. */
+  const OFFERED = ['azangoo', 'jafari', 'tehran'];
+  const methodsFor = lang => OFFERED.slice();
+  const methodOf = id => OFFERED.indexOf(id) !== -1 ? id : 'azangoo';   /* an old saved choice (e.g. MWL) falls back to AzanGoo */
   let currentMethod = 'azangoo';     /* the one used when a call names no method (the page sets it from the saved choice) */
   let currentAsr = 1;                /* shadow factor of Asr: 1 standard, 2 Hanafi */
   const setMethod = id => { currentMethod = methodOf(id); return currentMethod; };
