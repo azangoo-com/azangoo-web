@@ -101,25 +101,25 @@
   },
   {
    "file": "quran-ar.json",
-   "version": 2,
+   "version": 3,
    "size": 33004,
    "lang": "ar"
   },
   {
    "file": "quran-fa.json",
-   "version": 2,
+   "version": 3,
    "size": 33914,
    "lang": "fa"
   },
   {
    "file": "quran-en.json",
-   "version": 2,
+   "version": 3,
    "size": 23342,
    "lang": "en"
   },
   {
    "file": "quran-ur.json",
-   "version": 2,
+   "version": 3,
    "size": 32624,
    "lang": "ur"
   }
