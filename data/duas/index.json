@@ -101,26 +101,26 @@
   },
   {
    "file": "quran-ar.json",
-   "version": 1,
-   "size": 21684,
+   "version": 2,
+   "size": 33004,
    "lang": "ar"
   },
   {
    "file": "quran-fa.json",
-   "version": 1,
-   "size": 21739,
+   "version": 2,
+   "size": 33914,
    "lang": "fa"
   },
   {
    "file": "quran-en.json",
-   "version": 1,
-   "size": 15740,
+   "version": 2,
+   "size": 23342,
    "lang": "en"
   },
   {
    "file": "quran-ur.json",
-   "version": 1,
-   "size": 21242,
+   "version": 2,
+   "size": 32624,
    "lang": "ur"
   }
  ],
@@ -214,12 +214,44 @@
    "title_ar": "آيَةُ الْكُرْسِيِّ"
   },
   {
+   "id": "surah_waqia",
+   "category": "quran",
+   "title": "سوره واقعه",
+   "title_en": "Surah Al-Waqi'ah",
+   "title_ur": "سورۃ الواقعہ",
+   "title_ar": "سُورَةُ الْوَاقِعَةِ"
+  },
+  {
+   "id": "surah_hadid",
+   "category": "quran",
+   "title": "سوره حدید",
+   "title_en": "Surah Al-Hadid",
+   "title_ur": "سورۃ الحدید",
+   "title_ar": "سُورَةُ الْحَدِيدِ"
+  },
+  {
+   "id": "surah_jumua",
+   "category": "quran",
+   "title": "سوره جمعه",
+   "title_en": "Surah Al-Jumu'ah",
+   "title_ur": "سورۃ الجمعہ",
+   "title_ar": "سُورَةُ الْجُمُعَةِ"
+  },
+  {
    "id": "surah_qadr",
    "category": "quran",
    "title": "سوره قدر",
    "title_en": "Surah Al-Qadr",
    "title_ur": "سورۃ القدر",
    "title_ar": "سُورَةُ الْقَدْرِ"
+  },
+  {
+   "id": "surah_asr",
+   "category": "quran",
+   "title": "سوره عصر",
+   "title_en": "Surah Al-Asr",
+   "title_ur": "سورۃ العصر",
+   "title_ar": "سُورَةُ الْعَصْرِ"
   },
   {
    "id": "surah_kawthar",
@@ -260,30 +292,6 @@
    "title_en": "Surah An-Nas",
    "title_ur": "سورۃ الناس",
    "title_ar": "سُورَةُ النَّاسِ"
-  },
-  {
-   "id": "surah_asr",
-   "category": "quran",
-   "title": "سوره عصر",
-   "title_en": "Surah Al-Asr",
-   "title_ur": "سورۃ العصر",
-   "title_ar": "سُورَةُ الْعَصْرِ"
-  },
-  {
-   "id": "surah_waqia",
-   "category": "quran",
-   "title": "سوره واقعه",
-   "title_en": "Surah Al-Waqi'ah",
-   "title_ur": "سورۃ الواقعہ",
-   "title_ar": "سُورَةُ الْوَاقِعَةِ"
-  },
-  {
-   "id": "surah_jumua",
-   "category": "quran",
-   "title": "سوره جمعه",
-   "title_en": "Surah Al-Jumu'ah",
-   "title_ur": "سورۃ الجمعہ",
-   "title_ar": "سُورَةُ الْجُمُعَةِ"
   }
  ]
 }
