@@ -101,26 +101,26 @@
   },
   {
    "file": "quran-ar.json",
-   "version": 2,
-   "size": 46657,
+   "version": 3,
+   "size": 54148,
    "lang": "ar"
   },
   {
    "file": "quran-fa.json",
-   "version": 2,
-   "size": 47800,
+   "version": 3,
+   "size": 55469,
    "lang": "fa"
   },
   {
    "file": "quran-en.json",
-   "version": 2,
-   "size": 32609,
+   "version": 3,
+   "size": 37873,
    "lang": "en"
   },
   {
    "file": "quran-ur.json",
-   "version": 2,
-   "size": 46271,
+   "version": 3,
+   "size": 53967,
    "lang": "ur"
   }
  ],
@@ -252,6 +252,22 @@
    "title_en": "Surah Al-Jumu'ah",
    "title_ur": "سورۃ الجمعہ",
    "title_ar": "سُورَةُ الْجُمُعَةِ"
+  },
+  {
+   "id": "surah_taghabun",
+   "category": "quran",
+   "title": "سوره تغابن",
+   "title_en": "Surah At-Taghabun",
+   "title_ur": "سورۃ التغابن",
+   "title_ar": "سُورَةُ التَّغَابُنِ"
+  },
+  {
+   "id": "surah_ala",
+   "category": "quran",
+   "title": "سوره اعلی",
+   "title_en": "Surah Al-A'la",
+   "title_ur": "سورۃ الاعلیٰ",
+   "title_ar": "سُورَةُ الْأَعْلَى"
   },
   {
    "id": "surah_qadr",
