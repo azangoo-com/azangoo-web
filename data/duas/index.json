@@ -101,26 +101,26 @@
   },
   {
    "file": "quran-ar.json",
-   "version": 6,
-   "size": 41942,
+   "version": 2,
+   "size": 46657,
    "lang": "ar"
   },
   {
    "file": "quran-fa.json",
-   "version": 6,
-   "size": 43119,
+   "version": 2,
+   "size": 47800,
    "lang": "fa"
   },
   {
    "file": "quran-en.json",
-   "version": 6,
-   "size": 29525,
+   "version": 2,
+   "size": 32609,
    "lang": "en"
   },
   {
    "file": "quran-ur.json",
-   "version": 6,
-   "size": 41777,
+   "version": 2,
+   "size": 46271,
    "lang": "ur"
   }
  ],
@@ -236,6 +236,14 @@
    "title_en": "Surah Al-Hashr",
    "title_ur": "سورۃ الحشر",
    "title_ar": "سُورَةُ الْحَشْرِ"
+  },
+  {
+   "id": "surah_saff",
+   "category": "quran",
+   "title": "سوره صف",
+   "title_en": "Surah As-Saff",
+   "title_ur": "سورۃ الصف",
+   "title_ar": "سُورَةُ الصَّفِّ"
   },
   {
    "id": "surah_jumua",
