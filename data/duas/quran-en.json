@@ -540,6 +540,135 @@
   ]
  },
  {
+  "id": "surah_taghabun",
+  "intro_en": "Surah At-Taghabun (Mutual Loss and Gain) is the 64th surah of the Qur’an, with 18 verses. It speaks of the glorification of Allah, the creation of mankind, the Day of Mutual Loss and Gain, obedience to Allah and His Messenger, spouses and children as a trial, taqwa, and spending in charity.",
+  "sections": [
+   {
+    "t_en": "In the name of Allah, the Entirely Merciful, the Especially Merciful."
+   },
+   {
+    "t_en": "Whatever is in the heavens and whatever is on the earth is exalting Allah. To Him belongs dominion, and to Him belongs [all] praise, and He is over all things competent."
+   },
+   {
+    "t_en": "It is He who created you, and among you is the disbeliever, and among you is the believer. And Allah, of what you do, is Seeing."
+   },
+   {
+    "t_en": "He created the heavens and earth in truth and formed you and perfected your forms; and to Him is the [final] destination."
+   },
+   {
+    "t_en": "He knows what is within the heavens and earth and knows what you conceal and what you declare. And Allah is Knowing of that within the breasts."
+   },
+   {
+    "t_en": "Has there not come to you the news of those who disbelieved before? So they tasted the bad consequence of their affair, and they will have a painful punishment."
+   },
+   {
+    "t_en": "That is because their messengers used to come to them with clear evidences, but they said, \"Shall human beings guide us?\" and disbelieved and turned away. And Allah dispensed [with them]; and Allah is Free of need and Praiseworthy."
+   },
+   {
+    "t_en": "Those who disbelieve have claimed that they will never be resurrected. Say, \"Yes, by my Lord, you will surely be resurrected; then you will surely be informed of what you did. And that, for Allah, is easy.\""
+   },
+   {
+    "t_en": "So believe in Allah and His Messenger and the Qur'an which We have sent down. And Allah is Acquainted with what you do."
+   },
+   {
+    "t_en": "The Day He will assemble you for the Day of Assembly - that is the Day of Deprivation. And whoever believes in Allah and does righteousness - He will remove from him his misdeeds and admit him to gardens beneath which rivers flow, wherein they will abide forever. That is the great attainment."
+   },
+   {
+    "t_en": "But the ones who disbelieved and denied Our verses - those are the companions of the Fire, abiding eternally therein; and wretched is the destination."
+   },
+   {
+    "t_en": "No disaster strikes except by permission of Allah. And whoever believes in Allah - He will guide his heart. And Allah is Knowing of all things."
+   },
+   {
+    "t_en": "And obey Allah and obey the Messenger; but if you turn away - then upon Our Messenger is only [the duty of] clear notification."
+   },
+   {
+    "t_en": "Allah - there is no deity except Him. And upon Allah let the believers rely."
+   },
+   {
+    "t_en": "O you who have believed, indeed, among your wives and your children are enemies to you, so beware of them. But if you pardon and overlook and forgive - then indeed, Allah is Forgiving and Merciful."
+   },
+   {
+    "t_en": "Your wealth and your children are but a trial, and Allah has with Him a great reward."
+   },
+   {
+    "t_en": "So fear Allah as much as you are able and listen and obey and spend [in the way of Allah]; it is better for your selves. And whoever is protected from the stinginess of his soul - it is those who will be the successful."
+   },
+   {
+    "t_en": "If you loan Allah a goodly loan, He will multiply it for you and forgive you. And Allah is Most Appreciative and Forbearing."
+   },
+   {
+    "t_en": "Knower of the unseen and the witnessed, the Exalted in Might, the Wise."
+   }
+  ]
+ },
+ {
+  "id": "surah_ala",
+  "intro_en": "Surah Al-A’la (The Most High) is the 87th surah of the Qur’an, with 19 verses. It speaks of glorifying the name of the Most High, His creation and guidance, the call to remind, the success of those who purify themselves, and the Hereafter being better and more lasting.",
+  "sections": [
+   {
+    "t_en": "In the name of Allah, the Entirely Merciful, the Especially Merciful."
+   },
+   {
+    "t_en": "Praise the name of thy Lord the Most High,"
+   },
+   {
+    "t_en": "Who createth, then disposeth;"
+   },
+   {
+    "t_en": "Who measureth, then guideth;"
+   },
+   {
+    "t_en": "Who bringeth out the pasturage,"
+   },
+   {
+    "t_en": "Then turneth it to russet stubble."
+   },
+   {
+    "t_en": "We shall make thee read (O Muhammad) so thou shalt not forget"
+   },
+   {
+    "t_en": "Save that which Allah willeth. Lo! He knoweth the open and that which is hidden."
+   },
+   {
+    "t_en": "And We shall ease thy way unto ease."
+   },
+   {
+    "t_en": "Therefore remind (men) in case the reminder profit;"
+   },
+   {
+    "t_en": "He will heed who feareth,"
+   },
+   {
+    "t_en": "But the most hapless will flout it,"
+   },
+   {
+    "t_en": "He who will be flung to the great Fire"
+   },
+   {
+    "t_en": "Wherein he will neither die nor live."
+   },
+   {
+    "t_en": "He is successful who groweth,"
+   },
+   {
+    "t_en": "And remembereth the name of his Lord, so prayeth."
+   },
+   {
+    "t_en": "Nay, but ye prefer the life of the world"
+   },
+   {
+    "t_en": "Although the Hereafter is better and more lasting."
+   },
+   {
+    "t_en": "Lo! This is in the former scrolls,"
+   },
+   {
+    "t_en": "The scrolls of Abraham and Moses."
+   }
+  ]
+ },
+ {
   "id": "surah_hadid",
   "intro_en": "Surah Al-Hadid (The Iron) is the 57th surah of the Qur’an, with 29 verses. It speaks of the glorification and might of Allah, spending in His way, faith, and the true worth of worldly life.",
   "sections": [
@@ -632,6 +761,138 @@
    },
    {
     "t_en": "[This is] so that the People of the Scripture may know that they are not able [to obtain] anything from the bounty of Allah and that [all] bounty is in the hand of Allah; He gives it to whom He wills. And Allah is the possessor of great bounty."
+   }
+  ]
+ },
+ {
+  "id": "surah_hashr",
+  "intro_en": "Surah Al-Hashr (The Exile) is the 59th surah of the Qur’an, with 24 verses. It speaks of the glorification of Allah, the expulsion of Banu al-Nadir, the rulings on fay’, the Muhajirun and the Ansar, taqwa, and the Beautiful Names of Allah.",
+  "sections": [
+   {
+    "t_en": "In the name of Allah, the Entirely Merciful, the Especially Merciful."
+   },
+   {
+    "t_en": "Whatever is in the heavens and whatever is on the earth exalts Allāh, and He is the Exalted in Might, the Wise."
+   },
+   {
+    "t_en": "It is He who expelled the ones who disbelieved among the People of the Scripture from their homes at the first gathering. You did not think they would leave, and they thought that their fortresses would protect them from Allāh; but [the decree of] Allāh came upon them from where they had not expected, and He cast terror into their hearts [so] they destroyed their houses by their [own] hands and the hands of the believers. So take warning, O people of vision."
+   },
+   {
+    "t_en": "And if not that Allāh had decreed for them evacuation, He would have punished them in [this] world, and for them in the Hereafter is the punishment of the Fire."
+   },
+   {
+    "t_en": "That is because they opposed Allāh and His Messenger. And whoever opposes Allāh - then indeed, Allāh is severe in penalty."
+   },
+   {
+    "t_en": "Whatever you have cut down of [their] palm trees or left standing on their trunks - it was by permission of Allāh and so He would disgrace the defiantly disobedient."
+   },
+   {
+    "t_en": "And what Allāh restored [of property] to His Messenger from them - you did not spur for it [in an expedition] any horses or camels, but Allāh gives His messengers power over whom He wills, and Allāh is over all things competent."
+   },
+   {
+    "t_en": "And what Allāh restored to His Messenger from the people of the towns - it is for Allāh and for the Messenger and for [his] near relatives and orphans and the needy and the [stranded] traveler - so that it will not be a perpetual distribution among the rich from among you. And whatever the Messenger has given you - take; and what he has forbidden you - refrain from. And fear Allāh; indeed, Allāh is severe in penalty."
+   },
+   {
+    "t_en": "For the poor emigrants who were expelled from their homes and their properties, seeking bounty from Allāh and [His] approval and supporting [the cause of] Allāh and His Messenger, [there is also a share]. Those are the truthful."
+   },
+   {
+    "t_en": "And [also for] those who were settled in the Home [i.e., al-Madīnah] and [adopted] the faith before them. They love those who emigrated to them and find not any want in their breasts of what they [i.e., the emigrants] were given but give [them] preference over themselves, even though they are in privation. And whoever is protected from the stinginess of his soul - it is those who will be the successful."
+   },
+   {
+    "t_en": "And [there is a share for] those who come after them, saying, \"Our Lord, forgive us and our brothers who preceded us in faith and put not in our hearts [any] resentment toward those who have believed. Our Lord, indeed You are Kind and Merciful.\""
+   },
+   {
+    "t_en": "Have you not considered those who practice hypocrisy, saying to their brothers [i.e., associates] who have disbelieved among the People of the Scripture, \"If you are expelled, we will surely leave with you, and we will not obey, in regard to you, anyone - ever; and if you are fought, we will surely aid you.\" But Allāh testifies that they are liars."
+   },
+   {
+    "t_en": "If they are expelled, they will not leave with them, and if they are fought, they will not aid them. And [even] if they should aid them, they will surely turn their backs; then [thereafter] they will not be aided."
+   },
+   {
+    "t_en": "You [believers] are more fearful within their breasts than Allāh. That is because they are a people who do not understand."
+   },
+   {
+    "t_en": "They will not fight you all except within fortified cities or from behind walls. Their violence [i.e., enmity] among themselves is severe. You think they are together, but their hearts are diverse. That is because they are a people who do not reason."
+   },
+   {
+    "t_en": "[Theirs is] like the example of those shortly before them: they tasted the bad consequence of their affair, and they will have a painful punishment."
+   },
+   {
+    "t_en": "[The hypocrites are] like the example of Satan when he says to man, \"Disbelieve.\" But when he disbelieves, he says, \"Indeed, I am disassociated from you. Indeed, I fear Allāh, Lord of the worlds.\""
+   },
+   {
+    "t_en": "So the outcome for both of them is that they will be in the Fire, abiding eternally therein. And that is the recompense of the wrongdoers."
+   },
+   {
+    "t_en": "O you who have believed, fear Allāh. And let every soul look to what it has put forth for tomorrow - and fear Allāh. Indeed, Allāh is Aware of what you do."
+   },
+   {
+    "t_en": "And be not like those who forgot Allāh, so He made them forget themselves. Those are the defiantly disobedient."
+   },
+   {
+    "t_en": "Not equal are the companions of the Fire and the companions of Paradise. The companions of Paradise - they are the attainers [of success]."
+   },
+   {
+    "t_en": "If We had sent down this Qur'ān upon a mountain, you would have seen it humbled and splitting from fear of Allāh. And these examples We present to the people that perhaps they will give thought."
+   },
+   {
+    "t_en": "He is Allāh, other than whom there is no deity, Knower of the unseen and the witnessed. He is the Entirely Merciful, the Especially Merciful."
+   },
+   {
+    "t_en": "He is Allāh, other than whom there is no deity, the Sovereign, the Pure, the Perfection, the Grantor of Security, the Overseer, the Exalted in Might, the Compeller, the Superior. Exalted is Allāh above whatever they associate with Him."
+   },
+   {
+    "t_en": "He is Allāh, the Creator, the Producer, the Fashioner; to Him belong the best names. Whatever is in the heavens and earth is exalting Him. And He is the Exalted in Might, the Wise."
+   }
+  ]
+ },
+ {
+  "id": "surah_saff",
+  "intro_en": "Surah As-Saff (The Ranks) is the 61st surah of the Qur’an, with 14 verses. It speaks of the glorification of Allah, the condemnation of saying what one does not do, fighting in His way in ranks, Jesus’ glad tidings of a messenger named Ahmad, the profitable trade, and being supporters of Allah.",
+  "sections": [
+   {
+    "t_en": "In the name of Allah, the Entirely Merciful, the Especially Merciful."
+   },
+   {
+    "t_en": "Whatever is in the heavens and whatever is on the earth exalts Allah, and He is the Exalted in Might, the Wise."
+   },
+   {
+    "t_en": "O you who have believed, why do you say what you do not do?"
+   },
+   {
+    "t_en": "Great is hatred in the sight of Allah that you say what you do not do."
+   },
+   {
+    "t_en": "Indeed, Allah loves those who fight in His cause in a row as though they are a [single] structure joined firmly."
+   },
+   {
+    "t_en": "And [mention, O Muhammad], when Moses said to his people, \"O my people, why do you harm me while you certainly know that I am the messenger of Allah to you?\" And when they deviated, Allah caused their hearts to deviate. And Allah does not guide the defiantly disobedient people."
+   },
+   {
+    "t_en": "And [mention] when Jesus, the son of Mary, said, \"O children of Israel, indeed I am the messenger of Allah to you confirming what came before me of the Torah and bringing good tidings of a messenger to come after me, whose name is Ahmad.\" But when he came to them with clear evidences, they said, \"This is obvious magic.\""
+   },
+   {
+    "t_en": "And who is more unjust than one who invents about Allah untruth while he is being invited to Islam. And Allah does not guide the wrongdoing people."
+   },
+   {
+    "t_en": "They want to extinguish the light of Allah with their mouths, but Allah will perfect His light, although the disbelievers dislike it."
+   },
+   {
+    "t_en": "It is He who sent His Messenger with guidance and the religion of truth to manifest it over all religion, although those who associate others with Allah dislike it."
+   },
+   {
+    "t_en": "O you who have believed, shall I guide you to a transaction that will save you from a painful punishment?"
+   },
+   {
+    "t_en": "[It is that] you believe in Allah and His Messenger and strive in the cause of Allah with your wealth and your lives. That is best for you, if you should know."
+   },
+   {
+    "t_en": "He will forgive for you your sins and admit you to gardens beneath which rivers flow and pleasant dwellings in gardens of perpetual residence. That is the great attainment."
+   },
+   {
+    "t_en": "And [you will obtain] another [favor] that you love - victory from Allah and an imminent conquest; and give good tidings to the believers."
+   },
+   {
+    "t_en": "O you who have believed, be supporters of Allah, as when Jesus, the son of Mary, said to the disciples, \"Who are my supporters for Allah?\" The disciples said, \"We are supporters of Allah.\" And a faction of the Children of Israel believed and a faction disbelieved. So We supported those who believed against their enemy, and they became dominant."
    }
   ]
  }

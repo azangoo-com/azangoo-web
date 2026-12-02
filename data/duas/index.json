@@ -101,26 +101,26 @@
   },
   {
    "file": "quran-ar.json",
-   "version": 3,
-   "size": 33004,
+   "version": 4,
+   "size": 54506,
    "lang": "ar"
   },
   {
    "file": "quran-fa.json",
-   "version": 3,
-   "size": 33914,
+   "version": 4,
+   "size": 55727,
    "lang": "fa"
   },
   {
    "file": "quran-en.json",
-   "version": 3,
-   "size": 23342,
+   "version": 4,
+   "size": 38058,
    "lang": "en"
   },
   {
    "file": "quran-ur.json",
-   "version": 3,
-   "size": 32624,
+   "version": 4,
+   "size": 54239,
    "lang": "ur"
   }
  ],
@@ -230,12 +230,44 @@
    "title_ar": "سُورَةُ الْحَدِيدِ"
   },
   {
+   "id": "surah_hashr",
+   "category": "quran",
+   "title": "سوره حشر",
+   "title_en": "Surah Al-Hashr",
+   "title_ur": "سورۃ الحشر",
+   "title_ar": "سُورَةُ الْحَشْرِ"
+  },
+  {
+   "id": "surah_saff",
+   "category": "quran",
+   "title": "سوره صف",
+   "title_en": "Surah As-Saff",
+   "title_ur": "سورۃ الصف",
+   "title_ar": "سُورَةُ الصَّفِّ"
+  },
+  {
    "id": "surah_jumua",
    "category": "quran",
    "title": "سوره جمعه",
    "title_en": "Surah Al-Jumu'ah",
    "title_ur": "سورۃ الجمعہ",
    "title_ar": "سُورَةُ الْجُمُعَةِ"
+  },
+  {
+   "id": "surah_taghabun",
+   "category": "quran",
+   "title": "سوره تغابن",
+   "title_en": "Surah At-Taghabun",
+   "title_ur": "سورۃ التغابن",
+   "title_ar": "سُورَةُ التَّغَابُنِ"
+  },
+  {
+   "id": "surah_ala",
+   "category": "quran",
+   "title": "سوره اعلی",
+   "title_en": "Surah Al-A'la",
+   "title_ur": "سورۃ الاعلیٰ",
+   "title_ar": "سُورَةُ الْأَعْلَى"
   },
   {
    "id": "surah_qadr",
