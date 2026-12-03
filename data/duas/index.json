@@ -101,26 +101,26 @@
   },
   {
    "file": "quran-ar.json",
-   "version": 3,
-   "size": 54148,
+   "version": 4,
+   "size": 68640,
    "lang": "ar"
   },
   {
    "file": "quran-fa.json",
-   "version": 3,
-   "size": 55469,
+   "version": 4,
+   "size": 69430,
    "lang": "fa"
   },
   {
    "file": "quran-en.json",
-   "version": 3,
-   "size": 37873,
+   "version": 4,
+   "size": 47282,
    "lang": "en"
   },
   {
    "file": "quran-ur.json",
-   "version": 3,
-   "size": 53967,
+   "version": 4,
+   "size": 68657,
    "lang": "ur"
   }
  ],
@@ -212,6 +212,14 @@
    "title_en": "Ayat al-Kursi",
    "title_ur": "آیت الکرسی",
    "title_ar": "آيَةُ الْكُرْسِيِّ"
+  },
+  {
+   "id": "surah_yasin",
+   "category": "quran",
+   "title": "سوره یس",
+   "title_en": "Surah Ya-Sin",
+   "title_ur": "سورۃ یٰسین",
+   "title_ar": "سُورَةُ يس"
   },
   {
    "id": "surah_waqia",
