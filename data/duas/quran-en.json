@@ -1,5 +1,32 @@
 [
  {
+  "id": "surah_fatiha",
+  "intro_en": "Surah Al-Fatiha (The Opening) is the 1st surah of the Qur’an, with 7 verses (counting the Basmala as the first). It praises Allah and asks for guidance to the straight way.",
+  "sections": [
+   {
+    "t_en": "In the name of Allah, Most Gracious, Most Merciful."
+   },
+   {
+    "t_en": "Praise be to Allah, the Cherisher and Sustainer of the worlds;"
+   },
+   {
+    "t_en": "Most Gracious, Most Merciful;"
+   },
+   {
+    "t_en": "Master of the Day of Judgment."
+   },
+   {
+    "t_en": "Thee do we worship, and Thine aid we seek."
+   },
+   {
+    "t_en": "Show us the straight way,"
+   },
+   {
+    "t_en": "The way of those on whom Thou hast bestowed Thy Grace, those whose (portion) is not wrath, and who go not astray."
+   }
+  ]
+ },
+ {
   "id": "ayat_kursi",
   "intro_en": "Ayat al-Kursi (the Throne Verse) is verse 255 of Surah al-Baqarah. It is given here together with the two verses that follow it (2:256–257), up to “they will abide in it forever”.",
   "sections": [

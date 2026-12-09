@@ -53,74 +53,74 @@
  "files": [
   {
    "file": "duas-ar.json",
-   "version": 1,
-   "size": 89743,
+   "version": 2,
+   "size": 90035,
    "lang": "ar"
   },
   {
    "file": "duas-fa.json",
-   "version": 1,
-   "size": 77552,
+   "version": 2,
+   "size": 77760,
    "lang": "fa"
   },
   {
    "file": "duas-en.json",
-   "version": 1,
-   "size": 62656,
+   "version": 2,
+   "size": 62900,
    "lang": "en"
   },
   {
    "file": "duas-ur.json",
-   "version": 1,
-   "size": 86285,
+   "version": 2,
+   "size": 86721,
    "lang": "ur"
   },
   {
    "file": "ziyarat-ar.json",
-   "version": 1,
-   "size": 39109,
+   "version": 2,
+   "size": 39328,
    "lang": "ar"
   },
   {
    "file": "ziyarat-fa.json",
-   "version": 1,
-   "size": 31812,
+   "version": 2,
+   "size": 31968,
    "lang": "fa"
   },
   {
    "file": "ziyarat-en.json",
-   "version": 1,
-   "size": 24967,
+   "version": 2,
+   "size": 25150,
    "lang": "en"
   },
   {
    "file": "ziyarat-ur.json",
-   "version": 1,
-   "size": 35684,
+   "version": 2,
+   "size": 36011,
    "lang": "ur"
   },
   {
    "file": "quran-ar.json",
-   "version": 5,
-   "size": 68640,
+   "version": 6,
+   "size": 69816,
    "lang": "ar"
   },
   {
    "file": "quran-fa.json",
-   "version": 5,
-   "size": 69430,
+   "version": 6,
+   "size": 70376,
    "lang": "fa"
   },
   {
    "file": "quran-en.json",
-   "version": 5,
-   "size": 47282,
+   "version": 6,
+   "size": 48058,
    "lang": "en"
   },
   {
    "file": "quran-ur.json",
-   "version": 5,
-   "size": 68657,
+   "version": 6,
+   "size": 69769,
    "lang": "ur"
   }
  ],
@@ -204,6 +204,14 @@
    "title_en": "Ziyarat Jami‘a Kabira",
    "title_ur": "زیارت جامعہ کبیرہ",
    "title_ar": "زِيَارَةُ الْجَامِعَةِ الْكَبِيرَةِ"
+  },
+  {
+   "id": "surah_fatiha",
+   "category": "quran",
+   "title": "سوره فاتحه",
+   "title_en": "Surah Al-Fatiha",
+   "title_ur": "سورۃ الفاتحہ",
+   "title_ar": "سُورَةُ الْفَاتِحَةِ"
   },
   {
    "id": "ayat_kursi",
