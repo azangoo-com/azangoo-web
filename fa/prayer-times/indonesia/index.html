@@ -9,25 +9,41 @@
 <meta property="og:title" content="اوقات شرعی شهرها: اندونزی | Azangoo">
 <meta property="og:description" content="اندونزی: فهرست کشورها و شهرهایی که اوقات شرعی‌شان در اذان گو هست.">
 <meta property="og:image" content="https://www.azangoo.com/images/og-image.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../../../icons/icon-32.png">
+<link rel="icon" href="../../../favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../icons/icon-32.png?v=4">
+<script>
+/* theme before first paint, the same as the main page */
+(function(){try{var s=JSON.parse(localStorage.getItem('azangoo-defaults'));
+  document.documentElement.setAttribute('data-theme',(s&&s.theme==='light')?'light':'dark');}
+  catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/azan.css?v=20270103">
 <style>
-body{font-family:Vazirmatn,Tahoma,sans-serif;margin:0;background:#0b2530;color:#f4ecd8;line-height:1.8}
-main{max-width:980px;margin:0 auto;padding:18px}
-h1{color:#f0d58a;font-size:1.5rem;margin:8px 0}
-h2{color:#f0d58a;font-size:1.1rem;margin:16px 0 4px}
-a{color:#f0d58a}
-.card{background:rgba(18,56,74,.82);border:1px solid rgba(210,169,75,.45);border-radius:14px;padding:12px 14px;margin:12px 0}
+/* list and text pages: the main page's look (css/azan.css); only what these pages add is here */
+main{max-width:980px;margin:0 auto;padding:6px 0 30px}
+h1{color:var(--heading);font-size:1.5rem;margin:8px 0;line-height:1.5}
+h2{color:var(--heading);font-size:1.1rem;margin:16px 0 4px}
+a{color:var(--heading)}
+.card{margin:12px 0}
 .list-tools{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.list-tools input,.list-tools select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #d2a94b;background:#fff;color:#13303a;min-width:0}
+.list-tools input,.list-tools select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--gold);background:#fff;color:#13303a;min-width:0}
 ul{list-style:none;padding:0;margin:0}
-li{padding:6px 0;border-bottom:1px solid rgba(210,169,75,.25)}
+li{padding:6px 0;border-bottom:1px solid var(--line)}
 .count{opacity:.7;font-size:.85rem}
 .home{display:inline-block;margin-bottom:6px}
+.page-logo{display:flex;justify-content:center;padding:14px 0 4px}
+.page-logo img{width:96px;height:96px}
+@media(max-width:600px){h1{font-size:1.25rem}h2{font-size:1rem}.card{padding:10px;margin:9px 0}li{padding:4px 0}.list-tools{gap:8px;margin:8px 0}.list-tools input,.list-tools select{padding:7px 10px}}
 </style>
 </head>
 <body>
+<div class="wrap">
+<a class="page-logo" href="../../../fa/index.html" aria-label="صفحهٔ اصلی اذان گو"><img src="../../../images/azangoo-logo-96.webp" alt="" width="96" height="96"></a>
 <main>
-<nav><a class="home" href="../../../index.html">صفحهٔ اصلی اذان گو</a></nav>
+<nav><a class="home" href="../../../fa/index.html">صفحهٔ اصلی اذان گو</a></nav>
 <h1>اوقات شرعی شهرها</h1>
 <p>اندونزی: فهرست کشورها و شهرهایی که اوقات شرعی‌شان در اذان گو هست.</p>
 <p><a href="../index.html">فهرست کشورها</a></p>
@@ -35,6 +51,7 @@ li{padding:6px 0;border-bottom:1px solid rgba(210,169,75,.25)}
 <section class="card"><h2>اندونزی <span class="count">(۳۵)</span></h2>
 <ul><li data-filter="جاکارتا"><a href="jakarta/index.html">جاکارتا</a></li><li data-filter="سورابایا"><a href="surabaya/index.html">سورابایا</a></li><li data-filter="بکاسی"><a href="bekasi/index.html">بکاسی</a></li><li data-filter="باندونگ"><a href="bandung/index.html">باندونگ</a></li><li data-filter="مدان"><a href="medan/index.html">مدان</a></li><li data-filter="تانگرانگ"><a href="tangerang/index.html">تانگرانگ</a></li><li data-filter="پالم‌بانگ"><a href="palembang/index.html">پالم‌بانگ</a></li><li data-filter="سمارانگ"><a href="semarang/index.html">سمارانگ</a></li><li data-filter="ماکاسار"><a href="makassar/index.html">ماکاسار</a></li><li data-filter="باتم"><a href="batam/index.html">باتم</a></li><li data-filter="پکانبارو"><a href="pekanbaru/index.html">پکانبارو</a></li><li data-filter="بندر لامپونگ"><a href="bandar-lampung/index.html">بندر لامپونگ</a></li><li data-filter="بوگور"><a href="bogor/index.html">بوگور</a></li><li data-filter="پادنگ، اندونزی"><a href="padang/index.html">پادنگ، اندونزی</a></li><li data-filter="مالنگ"><a href="malang/index.html">مالنگ</a></li><li data-filter="ساماریندا"><a href="samarinda/index.html">ساماریندا</a></li><li data-filter="بالیک‌پاپان"><a href="balikpapan/index.html">بالیک‌پاپان</a></li><li data-filter="پونتیاناک"><a href="pontianak/index.html">پونتیاناک</a></li><li data-filter="دنپاسار"><a href="denpasar/index.html">دنپاسار</a></li><li data-filter="سوراکارتا"><a href="surakarta/index.html">سوراکارتا</a></li><li data-filter="کوپانگ"><a href="kupang/index.html">کوپانگ</a></li><li data-filter="مانادو"><a href="manado/index.html">مانادو</a></li><li data-filter="ماتارام"><a href="mataram/index.html">ماتارام</a></li><li data-filter="بنگکولو، اندونزی"><a href="bengkulu/index.html">بنگکولو، اندونزی</a></li><li data-filter="یوگیاکارتا"><a href="yogyakarta/index.html">یوگیاکارتا</a></li><li data-filter="سوکابومی"><a href="sukabumi/index.html">سوکابومی</a></li><li data-filter="کندری، اندونزی"><a href="kendari/index.html">کندری، اندونزی</a></li><li data-filter="آمبون"><a href="ambon/index.html">آمبون</a></li><li data-filter="سیریبون"><a href="cirebon/index.html">سیریبون</a></li><li data-filter="تگال"><a href="tegal/index.html">تگال</a></li><li data-filter="باندا آسه"><a href="banda-aceh/index.html">باندا آسه</a></li><li data-filter="تاراکان"><a href="tarakan/index.html">تاراکان</a></li><li data-filter="تانجونگ پینانگ"><a href="tanjung-pinang/index.html">تانجونگ پینانگ</a></li><li data-filter="بیتونگ"><a href="bitung/index.html">بیتونگ</a></li><li data-filter="ماگلانگ"><a href="magelang/index.html">ماگلانگ</a></li></ul></section>
 </main>
+</div>
 <script src="../../../js/lists.js"></script>
 </body>
 </html>

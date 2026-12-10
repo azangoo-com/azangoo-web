@@ -9,25 +9,41 @@
 <meta property="og:title" content="أوقات الصلاة حسب المدينة: المملكة المتحدة | Azangoo">
 <meta property="og:description" content="المملكة المتحدة: الدول والمدن التي تتوفر فيها أوقات الصلاة في أذان گو.">
 <meta property="og:image" content="https://www.azangoo.com/images/og-image.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../../../icons/icon-32.png">
+<link rel="icon" href="../../../favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../icons/icon-32.png?v=4">
+<script>
+/* theme before first paint, the same as the main page */
+(function(){try{var s=JSON.parse(localStorage.getItem('azangoo-defaults'));
+  document.documentElement.setAttribute('data-theme',(s&&s.theme==='light')?'light':'dark');}
+  catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/azan.css?v=20270103">
 <style>
-body{font-family:Vazirmatn,Tahoma,sans-serif;margin:0;background:#0b2530;color:#f4ecd8;line-height:1.8}
-main{max-width:980px;margin:0 auto;padding:18px}
-h1{color:#f0d58a;font-size:1.5rem;margin:8px 0}
-h2{color:#f0d58a;font-size:1.1rem;margin:16px 0 4px}
-a{color:#f0d58a}
-.card{background:rgba(18,56,74,.82);border:1px solid rgba(210,169,75,.45);border-radius:14px;padding:12px 14px;margin:12px 0}
+/* list and text pages: the main page's look (css/azan.css); only what these pages add is here */
+main{max-width:980px;margin:0 auto;padding:6px 0 30px}
+h1{color:var(--heading);font-size:1.5rem;margin:8px 0;line-height:1.5}
+h2{color:var(--heading);font-size:1.1rem;margin:16px 0 4px}
+a{color:var(--heading)}
+.card{margin:12px 0}
 .list-tools{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.list-tools input,.list-tools select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #d2a94b;background:#fff;color:#13303a;min-width:0}
+.list-tools input,.list-tools select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--gold);background:#fff;color:#13303a;min-width:0}
 ul{list-style:none;padding:0;margin:0}
-li{padding:6px 0;border-bottom:1px solid rgba(210,169,75,.25)}
+li{padding:6px 0;border-bottom:1px solid var(--line)}
 .count{opacity:.7;font-size:.85rem}
 .home{display:inline-block;margin-bottom:6px}
+.page-logo{display:flex;justify-content:center;padding:14px 0 4px}
+.page-logo img{width:96px;height:96px}
+@media(max-width:600px){h1{font-size:1.25rem}h2{font-size:1rem}.card{padding:10px;margin:9px 0}li{padding:4px 0}.list-tools{gap:8px;margin:8px 0}.list-tools input,.list-tools select{padding:7px 10px}}
 </style>
 </head>
 <body>
+<div class="wrap">
+<a class="page-logo" href="../../../ar/index.html" aria-label="الصفحة الرئيسية"><img src="../../../images/azangoo-logo-96.webp" alt="" width="96" height="96"></a>
 <main>
-<nav><a class="home" href="../../../index.html">الصفحة الرئيسية</a></nav>
+<nav><a class="home" href="../../../ar/index.html">الصفحة الرئيسية</a></nav>
 <h1>أوقات الصلاة حسب المدينة</h1>
 <p>المملكة المتحدة: الدول والمدن التي تتوفر فيها أوقات الصلاة في أذان گو.</p>
 <p><a href="../index.html">كل الدول</a></p>
@@ -35,6 +51,7 @@ li{padding:6px 0;border-bottom:1px solid rgba(210,169,75,.25)}
 <section class="card"><h2>المملكة المتحدة <span class="count">(٦٣)</span></h2>
 <ul><li data-filter="لندن"><a href="london/index.html">لندن</a></li><li data-filter="برمينغهام"><a href="birmingham/index.html">برمينغهام</a></li><li data-filter="غلاسكو"><a href="glasgow/index.html">غلاسكو</a></li><li data-filter="مانشستر"><a href="manchester/index.html">مانشستر</a></li><li data-filter="شفيلد"><a href="sheffield/index.html">شفيلد</a></li><li data-filter="ليدز"><a href="leeds/index.html">ليدز</a></li><li data-filter="إدنبرة"><a href="edinburgh/index.html">إدنبرة</a></li><li data-filter="ليفربول"><a href="liverpool/index.html">ليفربول</a></li><li data-filter="بريستول"><a href="bristol/index.html">بريستول</a></li><li data-filter="كارديف"><a href="cardiff/index.html">كارديف</a></li><li data-filter="لايستر"><a href="leicester/index.html">لايستر</a></li><li data-filter="برادفورد"><a href="bradford/index.html">برادفورد</a></li><li data-filter="بلفاست"><a href="belfast/index.html">بلفاست</a></li><li data-filter="كوفنتري"><a href="coventry/index.html">كوفنتري</a></li><li data-filter="نوتنغهام"><a href="nottingham/index.html">نوتنغهام</a></li><li data-filter="برستون"><a href="preston/index.html">برستون</a></li><li data-filter="سوانزي"><a href="swansea/index.html">سوانزي</a></li><li data-filter="نيوكاسل أبون تاين"><a href="newcastle-upon-tyne/index.html">نيوكاسل أبون تاين</a></li><li data-filter="برايتون"><a href="brighton/index.html">برايتون</a></li><li data-filter="ديربي"><a href="derby/index.html">ديربي</a></li><li data-filter="ساوثهامبتون"><a href="southampton/index.html">ساوثهامبتون</a></li><li data-filter="وولفرهامبتون"><a href="wolverhampton/index.html">وولفرهامبتون</a></li><li data-filter="بليموث"><a href="plymouth/index.html">بليموث</a></li><li data-filter="ستوك-أون-ترينت"><a href="stoke-on-trent/index.html">ستوك-أون-ترينت</a></li><li data-filter="ميلتون كينز"><a href="milton-keynes/index.html">ميلتون كينز</a></li><li data-filter="نورثامبتون"><a href="northampton/index.html">نورثامبتون</a></li><li data-filter="أولدهام"><a href="oldham/index.html">أولدهام</a></li><li data-filter="لوتن"><a href="luton/index.html">لوتن</a></li><li data-filter="بورتسموث"><a href="portsmouth/index.html">بورتسموث</a></li><li data-filter="سويندون"><a href="swindon/index.html">سويندون</a></li><li data-filter="أبردين"><a href="aberdeen/index.html">أبردين</a></li><li data-filter="إبسوتش"><a href="ipswich/index.html">إبسوتش</a></li><li data-filter="سندرلاند"><a href="sunderland/index.html">سندرلاند</a></li><li data-filter="بورنموث"><a href="bournemouth/index.html">بورنموث</a></li><li data-filter="أكسفورد"><a href="oxford/index.html">أكسفورد</a></li><li data-filter="نيوبورت"><a href="newport/index.html">نيوبورت</a></li><li data-filter="يورك"><a href="york/index.html">يورك</a></li><li data-filter="هدرسفيلد"><a href="huddersfield/index.html">هدرسفيلد</a></li><li data-filter="دندي"><a href="dundee/index.html">دندي</a></li><li data-filter="كامبريدج"><a href="cambridge/index.html">كامبريدج</a></li><li data-filter="بلاكبول"><a href="blackpool/index.html">بلاكبول</a></li><li data-filter="نورويتش"><a href="norwich/index.html">نورويتش</a></li><li data-filter="ميدلزبرة"><a href="middlesbrough/index.html">ميدلزبرة</a></li><li data-filter="بولتن"><a href="bolton/index.html">بولتن</a></li><li data-filter="ستوكبورت"><a href="stockport/index.html">ستوكبورت</a></li><li data-filter="غلوستر"><a href="gloucester/index.html">غلوستر</a></li><li data-filter="إكزتر"><a href="exeter/index.html">إكزتر</a></li><li data-filter="كولشيستر"><a href="colchester/index.html">كولشيستر</a></li><li data-filter="توتنهام"><a href="tottenham/index.html">توتنهام</a></li><li data-filter="سالفورد"><a href="salford/index.html">سالفورد</a></li><li data-filter="سوليهل"><a href="solihull/index.html">سوليهل</a></li><li data-filter="شلتنهام"><a href="cheltenham/index.html">شلتنهام</a></li><li data-filter="دونكاستر"><a href="doncaster/index.html">دونكاستر</a></li><li data-filter="تشيلمسفورد"><a href="chelmsford/index.html">تشيلمسفورد</a></li><li data-filter="ويكفيلد"><a href="wakefield/index.html">ويكفيلد</a></li><li data-filter="داجنهام"><a href="dagenham/index.html">داجنهام</a></li><li data-filter="باسينجستوك"><a href="basingstoke/index.html">باسينجستوك</a></li><li data-filter="بيدفورد"><a href="bedford/index.html">بيدفورد</a></li><li data-filter="لنكولن"><a href="lincoln/index.html">لنكولن</a></li><li data-filter="ويست بروميتش"><a href="west-bromwich/index.html">ويست بروميتش</a></li><li data-filter="إيست بورن"><a href="eastbourne/index.html">إيست بورن</a></li><li data-filter="وستر"><a href="worcester/index.html">وستر</a></li><li data-filter="باث"><a href="bath/index.html">باث</a></li></ul></section>
 </main>
+</div>
 <script src="../../../js/lists.js"></script>
 </body>
 </html>

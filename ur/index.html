@@ -7,6 +7,14 @@
 <meta charset="utf-8">
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-53CEZQEGTB"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-53CEZQEGTB');
+</script>
 <title>اذان گو - اوقات نماز، رویت ہلال اور اوقات نماز کا کیلنڈر</title>
 <script>
 /* theme before first paint: saved defaults if any, otherwise dark */
@@ -28,7 +36,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
-<link rel="manifest" href="manifest-ur.json">
+<link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="اذان گو">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="اذان گو">
@@ -48,7 +56,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
-<link rel="stylesheet" href="css/azan.css?v=20261209">
+<link rel="stylesheet" href="css/azan.css?v=20270103">
 <link rel="stylesheet" href="css/moon.css?v=20261225">
 <link rel="stylesheet" href="css/muharram.css?v=6">
 </head>
@@ -76,9 +84,9 @@
     <div class="date"><b id="d-g-day">۱۱</b><span id="d-g-my">اکتبر ۲۰۲۶</span></div>
   </section>
 
-  <section class="hadith" id="hadithBar" hidden aria-label="آج کی حدیث">
+  <section class="hadith" id="hadithBar" hidden>
     <button type="button" class="hadith-btn" id="hadithOpen" aria-haspopup="dialog">
-      <span class="hadith-tag">آج کی حدیث</span>
+      <span class="hadith-tag">حدیث روز</span>
       <span class="hadith-view"><span class="hadith-track" id="hadithTrack"></span></span>
     </button>
   </section>
@@ -189,7 +197,7 @@
           <dt><span data-i18n="moon_set">چاند کا غروب</span></dt><dd id="mSet">—</dd>
           <dd class="sub" id="mSetDir"></dd>
           <dt><span data-i18n="moon_sunset">غروب کے وقت روشنی کا فیصد</span></dt><dd id="mSunset">—</dd>
-          <dt id="mHorizDt" hidden><span data-i18n="sky_vis_l"></span><button type="button" class="help-btn" id="horizHelpBtn" aria-expanded="false" aria-controls="horizHelp" data-i18n-attr="aria-label:sky_vis_help_label;title:sky_vis_help_label">?</button><span class="help-text" id="horizHelp" data-i18n="sky_vis_help" hidden></span></dt><dd id="mHoriz" hidden>—</dd>
+          <dt id="mHorizDt" hidden><span data-i18n="sky_vis_l">غروب کے وقت افق پر نظر آنے کی حد</span><button type="button" class="help-btn" id="horizHelpBtn" aria-expanded="false" aria-controls="horizHelp" data-i18n-attr="aria-label:sky_vis_help_label;title:sky_vis_help_label" aria-label="افق کی نظر آنے کی حد کی وضاحت" title="افق کی نظر آنے کی حد کی وضاحت">?</button><span class="help-text" id="horizHelp" data-i18n="sky_vis_help" hidden>افق کی نظر آنے کی حد سے مراد ہے کہ اس وقت ہوا میں کتنے کلومیٹر دور تک صاف نظر آتا ہے؛ عدد جتنا بڑا ہو ہوا اتنی صاف ہے اور دھند، گرد یا دھواں کم ہے۔ یہ عدد اس جگہ کے غروبِ آفتاب کے وقت کی موسمی پیش گوئی ہے اور چاند کی روشنی کی فیصد سے اس کا کوئی تعلق نہیں۔ اس کی سب سے زیادہ اہمیت ہجری مہینے کے آخری دن غروب کے وقت نئے ہلال کو دیکھنے میں ہے، جو باریک ہوتا ہے اور افق کے قریب نظر آتا ہے؛ مہینے کی دوسری راتوں میں یہ صرف ہوا کی صفائی کی اطلاع ہے۔ ۱۵ کلومیٹر یا زیادہ: اچھی؛ ۶ سے ۱۴ کلومیٹر: درمیانی؛ ۶ کلومیٹر سے کم: کمزور۔ یہ صرف موسم کی پیش گوئی ہے اور ہلال کے فیصلے کو نہیں بدلتی۔</span></dt><dd id="mHoriz" hidden>—</dd>
         </dl>
         </div>
         <div class="moon-more" id="moonMore" role="tabpanel" aria-labelledby="mtab-next" hidden>
@@ -205,7 +213,7 @@
             <section class="moon-card"><h3 class="moon-card-t" data-i18n="moon_lbl_odeh">معیار کے بارے میں</h3><p class="moon-card-b" id="mNote" data-i18n="moon_odeh">ہلال کی رؤیت کا اندازہ معیارِ عودہ (Odeh V-criterion) سے لگایا جاتا ہے؛ یہ اندازہ ہے، سرکاری اعلان نہیں۔</p></section>
           </div>
           <button type="button" class="moon-toggle" id="moonToggle" aria-expanded="false" aria-controls="moonClip" hidden></button>
-          <a class="moon-cta" href="ur/widget/index.html?type=moon" data-i18n="moon_widget_cta">یہ کارڈ اپنی ویب سائٹ پر لگائیں</a>
+          <a class="moon-cta" href="fa/widget/index.html?type=moon" data-i18n="moon_widget_cta">یہ کارڈ اپنی ویب سائٹ پر لگائیں</a>
         </div>
       </section>
 
@@ -296,14 +304,14 @@
       <p class="msg" id="copyMsg" role="status"></p>
     </dialog>
     <p class="copyright">© 2026 azangoo.com · All rights reserved</p>
-    <p class="terms-line"><button type="button" class="link-btn" id="aboutBtn" data-i18n="about_btn">ہمارے بارے میں</button> · <button type="button" class="link-btn" id="contactBtn" data-i18n="contact_btn">ہم سے رابطہ کریں</button> · <a class="terms-link" href="ur/terms/index.html" data-i18n="terms_link">شرائط استعمال</a> · <a class="terms-link privacy-link" href="ur/privacy/index.html" data-i18n="privacy_link">رازداری</a> · <a class="terms-link widget-link" href="ur/widget/index.html" data-i18n="widget_link">اپنی ویب سائٹ پر اوقاتِ نماز لگائیں</a></p>
+    <p class="terms-line"><button type="button" class="link-btn" id="aboutBtn" data-i18n="about_btn">ہمارے بارے میں</button> · <button type="button" class="link-btn" id="contactBtn" data-i18n="contact_btn">ہم سے رابطہ کریں</button> · <a class="terms-link" href="ur/terms/index.html" data-i18n="terms_link">شرائط استعمال</a> · <a class="terms-link privacy-link" href="ur/privacy/index.html" data-i18n="privacy_link">رازداری</a> · <a class="terms-link widget-link" href="ur/widget/index.html" data-i18n="widget_link">اپنی ویب سائٹ پر اوقاتِ نماز اور رؤیتِ ہلال لگائیں</a><span class="app-foot-link"> · <a class="app-link-a" href="fa/app/index.html"><span class="ap-dot" aria-hidden="true"></span>دانلود اپلیکیشن اندروید اذان گو<span class="ap-dot ap-dot-end" aria-hidden="true"></span></a></span></p>
   </footer>
 </div>
 
 <div class="hadith-modal" id="hadithModal" role="dialog" aria-modal="true" aria-labelledby="hadithModalT" hidden>
   <div class="hadith-card">
     <button type="button" class="hadith-x" id="hadithClose" data-i18n-attr="aria-label:hadith_close" aria-label="بند کریں">×</button>
-    <h3 id="hadithModalT">آج کی حدیث</h3>
+    <h3 id="hadithModalT">حدیث روز</h3>
     <p class="hadith-narr" id="hadithN"></p>
     <p class="hadith-ar" id="hadithA" lang="ar" dir="rtl"></p>
     <p class="hadith-t" id="hadithT"></p>
@@ -313,7 +321,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>window.L||document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>')</script>
-<script src="js/lang.js?v=20261226"></script>
+<script src="js/lang.js?v=20270104"></script>
 <script src="js/muharram.js?v=6"></script>
 <script src="js/official.js?v=20261120"></script>
 <script src="js/azangoo-prayer-times.js?v=20261231"></script>
@@ -323,7 +331,7 @@
 <script src="js/theme.js"></script>
 <script src="js/header-menu.js?v=2"></script>
 <script src="js/calendar.js?v=20261190"></script>
-<script src="js/azan.js?v=20261190"></script>
+<script src="js/azan.js?v=20270104"></script>
 <script src="js/hadith.js?v=20261174"></script>
 <script src="js/ayah.js?v=20261212"></script>
 </body>

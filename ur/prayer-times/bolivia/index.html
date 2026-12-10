@@ -9,25 +9,41 @@
 <meta property="og:title" content="شہروں کے اوقات نماز: بولیویا | Azangoo">
 <meta property="og:description" content="بولیویا: اذان گو پر اوقات نماز والے ممالک اور شہر۔">
 <meta property="og:image" content="https://www.azangoo.com/images/og-image.png">
-<link rel="icon" type="image/png" sizes="32x32" href="../../../icons/icon-32.png">
+<link rel="icon" href="../../../favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../icons/icon-32.png?v=4">
+<script>
+/* theme before first paint, the same as the main page */
+(function(){try{var s=JSON.parse(localStorage.getItem('azangoo-defaults'));
+  document.documentElement.setAttribute('data-theme',(s&&s.theme==='light')?'light':'dark');}
+  catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/azan.css?v=20270103">
 <style>
-body{font-family:Vazirmatn,Tahoma,sans-serif;margin:0;background:#0b2530;color:#f4ecd8;line-height:1.8}
-main{max-width:980px;margin:0 auto;padding:18px}
-h1{color:#f0d58a;font-size:1.5rem;margin:8px 0}
-h2{color:#f0d58a;font-size:1.1rem;margin:16px 0 4px}
-a{color:#f0d58a}
-.card{background:rgba(18,56,74,.82);border:1px solid rgba(210,169,75,.45);border-radius:14px;padding:12px 14px;margin:12px 0}
+/* list and text pages: the main page's look (css/azan.css); only what these pages add is here */
+main{max-width:980px;margin:0 auto;padding:6px 0 30px}
+h1{color:var(--heading);font-size:1.5rem;margin:8px 0;line-height:1.5}
+h2{color:var(--heading);font-size:1.1rem;margin:16px 0 4px}
+a{color:var(--heading)}
+.card{margin:12px 0}
 .list-tools{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.list-tools input,.list-tools select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #d2a94b;background:#fff;color:#13303a;min-width:0}
+.list-tools input,.list-tools select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--gold);background:#fff;color:#13303a;min-width:0}
 ul{list-style:none;padding:0;margin:0}
-li{padding:6px 0;border-bottom:1px solid rgba(210,169,75,.25)}
+li{padding:6px 0;border-bottom:1px solid var(--line)}
 .count{opacity:.7;font-size:.85rem}
 .home{display:inline-block;margin-bottom:6px}
+.page-logo{display:flex;justify-content:center;padding:14px 0 4px}
+.page-logo img{width:96px;height:96px}
+@media(max-width:600px){h1{font-size:1.25rem}h2{font-size:1rem}.card{padding:10px;margin:9px 0}li{padding:4px 0}.list-tools{gap:8px;margin:8px 0}.list-tools input,.list-tools select{padding:7px 10px}}
 </style>
 </head>
 <body>
+<div class="wrap">
+<a class="page-logo" href="../../../ur/index.html" aria-label="اذان گو کا صفحہ"><img src="../../../images/azangoo-logo-96.webp" alt="" width="96" height="96"></a>
 <main>
-<nav><a class="home" href="../../../index.html">اذان گو کا صفحہ</a></nav>
+<nav><a class="home" href="../../../ur/index.html">اذان گو کا صفحہ</a></nav>
 <h1>شہروں کے اوقات نماز</h1>
 <p>بولیویا: اذان گو پر اوقات نماز والے ممالک اور شہر۔</p>
 <p><a href="../index.html">تمام ممالک</a></p>
@@ -35,6 +51,7 @@ li{padding:6px 0;border-bottom:1px solid rgba(210,169,75,.25)}
 <section class="card"><h2>بولیویا <span class="count">(۹)</span></h2>
 <ul><li data-filter="لا پاز"><a href="la-paz/index.html">لا پاز</a></li><li data-filter="سانتا کروز دے لا سیئرا"><a href="santa-cruz-de-la-sierra/index.html">سانتا کروز دے لا سیئرا</a></li><li data-filter="کوچابامبا"><a href="cochabamba/index.html">کوچابامبا</a></li><li data-filter="سکرے"><a href="sucre/index.html">سکرے</a></li><li data-filter="اورورو، بولیویا"><a href="oruro/index.html">اورورو، بولیویا</a></li><li data-filter="ساکبہ"><a href="sacaba/index.html">ساکبہ</a></li><li data-filter="قویلاکولو"><a href="quillacollo/index.html">قویلاکولو</a></li><li data-filter="تاریخا"><a href="tarija/index.html">تاریخا</a></li><li data-filter="پوتوسی"><a href="potosi/index.html">پوتوسی</a></li></ul></section>
 </main>
+</div>
 <script src="../../../js/lists.js"></script>
 </body>
 </html>

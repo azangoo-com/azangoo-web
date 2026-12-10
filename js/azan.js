@@ -257,6 +257,7 @@
     if(zoom)map.setView(ll,zoom);
     latEl.value=window.AzanLang.num(ll.lat.toFixed(6));
     lngEl.value=window.AzanLang.num(ll.lng.toFixed(6));
+    window.dispatchEvent(new CustomEvent("azan:placechange",{detail:{lat:ll.lat,lng:ll.lng}}));   /* used by city pages to keep their heading true */
     updateQibla();
     showPlace();
     recalc();
@@ -279,6 +280,7 @@
         if(toSearchBox)qEl.value=name;
         if(done)done(name);
         showPlace();
+        window.dispatchEvent(new CustomEvent("azan:placename",{detail:{lat:ll.lat,lng:ll.lng,name:name}}));
       })
       .catch(function(){});
   }
@@ -308,6 +310,7 @@
       .then(function(list){
         if(!list||!list.length){say(window.AzanLang.t("not_found"));return}
         var p=list[0],ll=L.latLng(parseFloat(p.lat),parseFloat(p.lon)),a=p.address||{};
+        if(window.AzanCity){ var AP3=window.AzanCity; goMainFromCityPage(ll,placeName(p,p.name||q),a.country_code,{lat:AP3.lat,lng:AP3.lng,name:AP3.city}); return; }
         rememberRegion(ll,a.country_code);
         setPos(ll,14);
         cityEl.value=placeName(p,p.name||q);
@@ -1280,11 +1283,32 @@
   }
   function saveAutoLang(){ if(firstVisit)saveAuto({lang:window.AzanLang.current()}); }
   function saveAutoPlace(ll,name){ saveAuto({place:{lat:ll.lat,lng:ll.lng,city:name||""}}); }
+  /* City pages (window.AzanCity): the first search, typed or GPS, leaves the city page for the main page of the same language,
+     opened on what the visitor asked for (go=1, so it shows that place without touching what they saved).
+     If nothing was saved before, a place is saved for them first: their own place after GPS, the page's own city after a typed search.
+     A place saved earlier is never changed. */
+  function goMainFromCityPage(ll,name,cc,toSave){
+    var AP2=window.AzanCity;
+    try{
+      var cur=JSON.parse(localStorage.getItem(DEF_KEY));
+      var has=cur&&cur.place&&isFinite(cur.place.lat)&&isFinite(cur.place.lng);
+      if(!has&&toSave){
+        var fresh=!cur; cur=cur||{};
+        cur.place={lat:toSave.lat,lng:toSave.lng,city:toSave.name||""};
+        if(fresh)cur.autoPlace=true;
+        localStorage.setItem(DEF_KEY,JSON.stringify(cur));
+      }
+    }catch(e){}
+    var q=new URLSearchParams({lat:ll.lat.toFixed(6),lng:ll.lng.toFixed(6),city:name||"",cc:cc||"",go:"1"});
+    var lang=String(AP2.self||"").split("/")[0];
+    window.location.href=(/^(fa|en|ur|ar)$/.test(lang)?lang+"/":"")+"index.html?"+q.toString();
+  }
   function requestGps(){
     if(!navigator.geolocation){say(window.AzanLang.t("geo_denied"));return}
     say(window.AzanLang.t("locating"));
     navigator.geolocation.getCurrentPosition(function(pos){
       var ll=L.latLng(pos.coords.latitude,pos.coords.longitude);
+      if(window.AzanCity){ goMainFromCityPage(ll,"","",{lat:ll.lat,lng:ll.lng,name:""}); return; }
       var auto=firstVisit&&canAutoSave();
       setPos(ll,14);
       if(auto){ firstVisit=false; saveAutoPlace(ll,""); }
@@ -1315,6 +1339,10 @@
   if(!placed&&timeEls){for(var k1 in timeEls)timeEls[k1].textContent="—";}
 
   var qs=new URLSearchParams(window.location.search||"");
+  /* a city page (/lang/prayer-times/country/city/) is this same page opened on that city: it names the place in window.AzanCity
+     and it wins over a saved place, exactly like a link with go=1 */
+  var AP=window.AzanCity;
+  if(AP&&isFinite(AP.lat)&&isFinite(AP.lng)){qs=new URLSearchParams({lat:String(AP.lat),lng:String(AP.lng),city:AP.city||"",cc:AP.cc||"",go:"1"});}
   var qLat=parseFloat(qs.get("lat")), qLng=parseFloat(qs.get("lng")||qs.get("long")||qs.get("lon"));
   var qOk=isFinite(qLat)&&isFinite(qLng)&&Math.abs(qLat)<=90&&Math.abs(qLng)<=180;
   var forced=qOk&&qs.get("go")==="1";

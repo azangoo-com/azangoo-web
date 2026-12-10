@@ -911,3 +911,15 @@ html:not([lang="fa"]) .app-foot-link{display:none}
 @keyframes ap-blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.75)}}
 @media(prefers-reduced-motion:reduce){.ap-dot{animation:none}}
 .ap-dot-end{margin-inline-end:0;margin-inline-start:6px}
+
+/* City pages (/lang/prayer-times/country/city/): the main page opened on a city, with a heading and a text block for search engines */
+.city-h1{font:700 1.35rem Vazirmatn,Tahoma,sans-serif;color:var(--heading);text-align:center;margin:6px 0 4px}
+.city-seo{margin-top:14px}
+.city-seo table{width:100%;border-collapse:collapse;margin:8px 0}
+.city-seo th,.city-seo td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.city-seo th[scope=row]{text-align:start}
+.city-seo .city-note{font-size:.88rem;color:var(--muted)}
+.city-seo .city-links{margin-top:6px;font-size:.92rem}
+.city-seo a{color:var(--heading)}
+@media(max-width:600px){.city-h1{font-size:1.15rem}.city-seo th,.city-seo td{padding:4px 6px;font-size:.9rem}}
+.logo-box a.logo-home{display:block}

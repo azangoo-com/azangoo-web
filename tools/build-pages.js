@@ -5,6 +5,7 @@
 /* Builds static city pages (HTML with today's times and the month table) for search engines.
    Usage: node tools/build-pages.js [outputDir]
           HOME_ONLY=1 node tools/build-pages.js [outputDir]   (only the home page of each language, added to the sitemap)
+          PAGES_ONLY=1 node tools/build-pages.js [outputDir]  (the city pages and country lists only; the safe mode: sitemap, app pages, terms, privacy and widget pages stay as they are)
    The calculations are the same modules the interactive page uses (js/*.js). */
 'use strict';
 const fs = require('fs');
@@ -209,6 +210,56 @@ ${todayRows(data.today)}
 }
 
 
+/* ---------- a city page = the main page (homePage) opened on this city ----------
+   Same design and same app as the main page; window.AzanCity (read by js/azan.js) opens it on the city.
+   The static text below the app (heading, today's times, links) is what search engines read. */
+function cityPage(c, lang, data) {
+  const T = TXT[lang], name = c.name[lang], country = c.country[lang];
+  const la = c.lat.toFixed(4), lo = c.lng.toFixed(4);
+  const url = urlFor(lang, c);
+  const title = T.title(name, country), desc = T.desc(name, country);
+  let h = homePage(lang);
+  h = h.replace('<base href="../">', '<base href="' + ROOT_REL + '">');           /* the page is 4 folders deep */
+  h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
+  h = setMeta(h, /(<meta name="description" content=")[^"]*(")/, desc);
+  h = setMeta(h, /(<meta property="og:title" content=")[^"]*(")/, title);
+  h = setMeta(h, /(<meta property="og:description" content=")[^"]*(")/, desc);
+  h = setMeta(h, /(<meta name="twitter:title" content=")[^"]*(")/, title);
+  h = setMeta(h, /(<meta name="twitter:description" content=")[^"]*(")/, desc);
+  h = setMeta(h, /(<meta property="og:url" content=")[^"]*(")/, url);
+  const alternates = langsOf(c).map(l => `<link rel="alternate" hreflang="${l}" href="${urlFor(l, c)}">`).join('\n') +
+    `\n<link rel="alternate" hreflang="x-default" href="${urlFor('en', c)}">`;
+  h = h.replace(/<link rel="canonical" href="[^"]*">(\n<link rel="alternate" hreflang="[^"]*" href="[^"]*">)*/, `<link rel="canonical" href="${url}">\n${alternates}`);
+  /* the place and the address of this city in each language it has (the language menu opens the same city in another language) */
+  const alt = {};
+  for (const l of langsOf(c)) alt[l] = pathFor(l, c) + 'index.html';   /* the page has <base href> at the site root: addresses are written from the root */
+  const h1tpl = T.h1('{c}', '').replace(/\{c\}[،,]\s*/, '{c} ').trim();   /* heading for another place the visitor moves to */
+  const place = { lat: c.lat, lng: c.lng, city: name, cc: c.cc, self: alt[lang], alt, h1: h1tpl };
+  const inject = `<script type="application/ld+json">${schema(c, lang)}</script>\n<script>window.AzanCity=${JSON.stringify(place).replace(/</g, '\\u003c')};</script>\n`;
+  h = h.replace('</head>', inject + '</head>');
+  /* the logo leads to the main page of this language (the main page itself has no such link) */
+  h = h.replace(/(<div class="logo-box">)(\s*<img[^>]*>)(\s*<\/div>)/, `$1<a class="logo-home" href="${lang}/index.html" aria-label="${esc(T_HOME[lang])}">$2</a>$3`);
+  /* visible heading: tells the visitor which city this page is */
+  h = h.replace('</header>', `</header>\n  <h1 class="city-h1">${esc(T.h1(name, country))}</h1>`);
+  /* text for search engines, after the app: introduction, today's times, links (city.js keeps the times current) */
+  const otherLangs = langsOf(c).filter(l => l !== lang).map(l =>
+    `<a href="${esc(pathFor(l, c) + 'index.html')}" lang="${l}" hreflang="${l}">${esc(c.name[l] + (l === 'en' ? ', ' : '، ') + c.country[l])}</a>`).join(' · ');
+  const seo = `
+    <section class="card city-seo" id="cityInfo" data-lat="${c.lat}" data-lng="${c.lng}" data-zone="${esc(c.zone)}" data-lang="${lang}">
+      <h2>${esc(A.t('times_title'))} — ${esc(name)}</h2>
+      <p>${esc(T.intro(name, country, la, lo, c.zone))}</p>
+      <table><tbody>
+${todayRows(data.today)}
+      </tbody></table>
+      <p class="city-note">${esc(T.note)}</p>
+      <p class="city-links"><a href="${esc(lang + '/index.html')}">${esc(T_HOME[lang])}</a> · <a href="${esc(lang + '/prayer-times/' + c.countrySlug + '/index.html')}">${esc(LIST[lang].back)}</a>${otherLangs ? ' · ' + esc(OTHER_LABEL[lang]) + ': ' + otherLangs : ''}</p>
+    </section>
+`;
+  h = h.replace(/\n  <\/main>\n/, '\n  </main>\n' + seo);   /* after the app grid, before the footer */
+  h = h.replace('</body>', `<script src="js/city.js?v=20270104"></script>\n</body>`);
+  return h;
+}
+
 /* ---------- list pages ---------- */
 const countriesOf = (lang) => {
   const map = {};
@@ -235,23 +286,37 @@ function listHead(lang, title, desc, rootRel) {
 <meta property="og:image" content="${BASE}/images/og-image.png">
 <link rel="icon" href="${rootRel}favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="${rootRel}icons/icon-32.png?v=4">
+<script>
+/* theme before first paint, the same as the main page */
+(function(){try{var s=JSON.parse(localStorage.getItem('azangoo-defaults'));
+  document.documentElement.setAttribute('data-theme',(s&&s.theme==='light')?'light':'dark');}
+  catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${rootRel}css/azan.css?v=20270103">
 <style>
-body{font-family:Vazirmatn,Tahoma,sans-serif;margin:0;background:#0b2530;color:#f4ecd8;line-height:1.8}
-main{max-width:980px;margin:0 auto;padding:18px}
-h1{color:#f0d58a;font-size:1.5rem;margin:8px 0}
-h2{color:#f0d58a;font-size:1.1rem;margin:16px 0 4px}
-a{color:#f0d58a}
-.card{background:rgba(18,56,74,.82);border:1px solid rgba(210,169,75,.45);border-radius:14px;padding:12px 14px;margin:12px 0}
+/* list and text pages: the main page's look (css/azan.css); only what these pages add is here */
+main{max-width:980px;margin:0 auto;padding:6px 0 30px}
+h1{color:var(--heading);font-size:1.5rem;margin:8px 0;line-height:1.5}
+h2{color:var(--heading);font-size:1.1rem;margin:16px 0 4px}
+a{color:var(--heading)}
+.card{margin:12px 0}
 .list-tools{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.list-tools input,.list-tools select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #d2a94b;background:#fff;color:#13303a;min-width:0}
+.list-tools input,.list-tools select{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--gold);background:#fff;color:#13303a;min-width:0}
 ul{list-style:none;padding:0;margin:0}
-li{padding:6px 0;border-bottom:1px solid rgba(210,169,75,.25)}
+li{padding:6px 0;border-bottom:1px solid var(--line)}
 .count{opacity:.7;font-size:.85rem}
 .home{display:inline-block;margin-bottom:6px}
-@media(max-width:600px){body{line-height:1.7}main{padding:12px}h1{font-size:1.25rem}h2{font-size:1rem}.card{padding:9px 10px;margin:9px 0}li{padding:4px 0}.list-tools{gap:8px;margin:8px 0}.list-tools input,.list-tools select{padding:7px 10px}}
+.page-logo{display:flex;justify-content:center;padding:14px 0 4px}
+.page-logo img{width:96px;height:96px}
+@media(max-width:600px){h1{font-size:1.25rem}h2{font-size:1rem}.card{padding:10px;margin:9px 0}li{padding:4px 0}.list-tools{gap:8px;margin:8px 0}.list-tools input,.list-tools select{padding:7px 10px}}
 </style>
 </head>
 <body>
+<div class="wrap">
+<a class="page-logo" href="${rootRel}${lang}/index.html" aria-label="${esc(T_HOME[lang])}"><img src="${rootRel}images/azangoo-logo-96.webp" alt="" width="96" height="96"></a>
 <main>
 <nav><a class="home" href="${rootRel}${lang}/index.html">${esc(T_HOME[lang])}</a></nav>
 <h1>${esc(L.h1)}</h1>
@@ -260,6 +325,7 @@ li{padding:6px 0;border-bottom:1px solid rgba(210,169,75,.25)}
 }
 const T_HOME = { fa: 'صفحهٔ اصلی اذان گو', en: 'Azangoo home', ur: 'اذان گو کا صفحہ', ar: 'الصفحة الرئيسية' };
 const LIST_TAIL = `</main>
+</div>
 <script src="__ROOT__js/lists.js"></script>
 </body>
 </html>
@@ -396,7 +462,7 @@ ${rows}
   h = h.replace('</style>', WIDGET_CSS + '</style>');
   /* listHead already writes the description under the title: the page has its own intro */
   h = h.replace(`<p>${esc(W.desc)}</p>\n`, '');
-  return h + body + `</main>\n</body>\n</html>\n`;
+  return h + body + `</main>\n</div>\n</body>\n</html>\n`;
 }
 /* [label](https://address) inside a text paragraph becomes a link that opens in a new tab */
 const withLinks = (escaped) => escaped.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
@@ -406,7 +472,7 @@ function textPage(lang, T2) {
     `<section class="card"><h2>${esc(s.h)}</h2>${s.p.map(p => `<p>${withLinks(esc(p))}</p>`).join('\n')}</section>`).join('\n');
   return listHead(lang, T2.title + ' | Azangoo', T2.desc, '../../').replace(`<h1>${esc(LIST[lang].h1)}</h1>`, `<h1>${esc(T2.title)}</h1>`) +
     `<p>${esc(T2.intro)}</p>\n${body}\n<p class="count">${esc(T2.updated)}</p>\n` +
-    `</main>\n</body>\n</html>\n`;
+    `</main>\n</div>\n</body>\n</html>\n`;
 }
 
 
@@ -514,6 +580,36 @@ function buildTermsOnly() {
   console.log('terms, privacy and widget pages written:', urls.length);
 }
 
+/* quick mode: only the city pages and the country lists (prayer-times folders). Nothing else is touched:
+   not fa/app, not app-privacy, not the sitemap or robots.txt. */
+function buildPagesOnly() {
+  const now = Date.now();
+  for (const l of LANGS) fs.rmSync(path.join(OUT, l, 'prayer-times'), { recursive: true, force: true });
+  let n = 0;
+  for (const c of CITIES) {
+    for (const lang of langsOf(c)) {
+      const data = cityData(c, lang, now);
+      const file = path.join(OUT, pathFor(lang, c), 'index.html');
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, cityPage(c, lang, data), 'utf8');
+      n++;
+    }
+  }
+  let m = 0;
+  for (const lang of LANGS) {
+    A.set(lang);
+    const dir = path.join(OUT, lang, 'prayer-times');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), countriesPage(lang), 'utf8'); m++;
+    for (const k of countriesOf(lang)) {
+      const kd = path.join(dir, k.slug);
+      fs.mkdirSync(kd, { recursive: true });
+      fs.writeFileSync(path.join(kd, 'index.html'), countryPage(lang, k), 'utf8'); m++;
+    }
+  }
+  console.log('city pages written:', n, ', list pages written:', m);
+}
+
 function build() {
   const now = Date.now();
   const urls = [];
@@ -524,7 +620,7 @@ function build() {
       const data = cityData(c, lang, now);
       const file = path.join(OUT, pathFor(lang, c), 'index.html');
       fs.mkdirSync(path.dirname(file), { recursive: true });
-      fs.writeFileSync(file, page(c, lang, data, now), 'utf8');
+      fs.writeFileSync(file, cityPage(c, lang, data), 'utf8');
       urls.push({ c, lang });
       n++;
       if (n % 1000 === 0) console.log('pages written:', n);
@@ -580,4 +676,4 @@ function build() {
   console.log('done:', urls.length, 'city pages,', listUrls.length, 'list pages, sitemap parts:', parts.length);
 }
 
-if (process.env.HOME_ONLY) buildHomeOnly(); else if (process.env.TERMS_ONLY) buildTermsOnly(); else build();
+if (process.env.PAGES_ONLY) buildPagesOnly(); else if (process.env.HOME_ONLY) buildHomeOnly(); else if (process.env.TERMS_ONLY) buildTermsOnly(); else build();

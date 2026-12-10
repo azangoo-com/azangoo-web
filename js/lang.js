@@ -719,6 +719,8 @@
   function syncUrl(code) {
     try {
       if (typeof document === 'undefined' || !document.documentElement.getAttribute('data-page-lang')) return;
+      var ap = window.AzanCity;   /* city page: open the same city in the chosen language (the city has its own page per language) */
+      if (ap && ap.alt && ap.alt[code] && ap.alt[code] !== ap.self) { location.href = ap.alt[code]; return; }
       var m = /^(.*\/)(fa|en|ur|ar)\/(index\.html)?$/.exec(location.pathname);
       if (!m || !history.replaceState) return;
       history.replaceState(null, '', m[1] + code + '/' + (m[3] || '') + location.search);
@@ -800,12 +802,12 @@
       }
       sel.value = '';
     }
-    document.title = t('page_title');
+    if (!window.AzanCity) document.title = t('page_title');   /* a city page keeps its own title and description (written at build time) */
     /* description and share texts follow the language too */
     [['meta[name="description"]', 'page_desc'], ['meta[property="og:title"]', 'page_title'], ['meta[property="og:description"]', 'page_desc'],
      ['meta[name="twitter:title"]', 'page_title'], ['meta[name="twitter:description"]', 'page_desc']].forEach(function (x) {
       var m = document.querySelector(x[0]);
-      if (m) m.setAttribute('content', t(x[1]));
+      if (m && !window.AzanCity) m.setAttribute('content', t(x[1]));
     });
   }
 
