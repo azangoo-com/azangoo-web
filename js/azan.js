@@ -224,7 +224,9 @@
     qiblaEl.textContent=window.AzanLang.t("qibla",{deg:window.AzanLang.num(Math.round(b))});
   }
 
-  function say(t){msgEl.textContent=t||""}
+  var sayText="", placeLine="";
+  function renderMsg(){msgEl.textContent=sayText||placeLine;msgEl.classList.toggle("is-place",!sayText&&!!placeLine)}
+  function say(t){sayText=t||"";renderMsg()}
 
   var regionSeq=0, regionCache={};
   function regionKey(ll){return ll.lat.toFixed(1)+","+ll.lng.toFixed(1)}
@@ -295,8 +297,8 @@
   map.on("zoomend resize",updateQibla);
   updateQibla();
   map.doubleClickZoom.disable();
-  map.on("dblclick",function(e){setPos(e.latlng);reverse(e.latlng,true)});
-  marker.on("dragend",function(){var ll=marker.getLatLng();setPos(ll);reverse(ll,true)});
+  map.on("dblclick",function(e){cityEl.value="";setPos(e.latlng);reverse(e.latlng,true)});
+  marker.on("dragend",function(){var ll=marker.getLatLng();cityEl.value="";setPos(ll);reverse(ll,true)});
 
   function showMapNow(){ if(window.AzanStage)window.AzanStage.showMap(); }
 
@@ -331,10 +333,12 @@
 
   function showPlace(){
     var A=window.AzanLang, p=marker.getLatLng();
-    if(!placed){placeEl.textContent=A.t("pick_place");return}
+    if(!placed){placeEl.textContent=A.t("pick_place");placeLine="";renderMsg();return}
     var ns=p.lat>=0?A.t("dir_n"):A.t("dir_s"), ew=p.lng>=0?A.t("dir_e"):A.t("dir_w");
-    placeEl.textContent=(cityEl.value?cityEl.value+" \u00B7 ":"")+
-      A.num(Math.abs(p.lat).toFixed(4))+" "+ns+", "+A.num(Math.abs(p.lng).toFixed(4))+" "+ew;
+    var coords=A.num(Math.abs(p.lat).toFixed(4))+" "+ns+", "+A.num(Math.abs(p.lng).toFixed(4))+" "+ew;
+    placeEl.textContent=(cityEl.value?cityEl.value+" \u00B7 ":"")+coords;
+    /* the same place, in the message line under the search box (that line was empty anyway), so a visitor sees what GPS or a search just did */
+    placeLine="\uD83D\uDCCD "+(cityEl.value||coords);renderMsg();
   }
 
   function fetchJson(url){
@@ -1310,6 +1314,7 @@
       var ll=L.latLng(pos.coords.latitude,pos.coords.longitude);
       if(window.AzanCity){ goMainFromCityPage(ll,"","",{lat:ll.lat,lng:ll.lng,name:""}); return; }
       var auto=firstVisit&&canAutoSave();
+      cityEl.value="";
       setPos(ll,14);
       if(auto){ firstVisit=false; saveAutoPlace(ll,""); }
       reverse(ll,true,auto?function(name){ var p=marker.getLatLng(); if(Math.abs(p.lat-ll.lat)<1e-9&&Math.abs(p.lng-ll.lng)<1e-9)saveAutoPlace(ll,name); }:null);

@@ -923,3 +923,6 @@ html:not([lang="fa"]) .app-foot-link{display:none}
 .city-seo a{color:var(--heading)}
 @media(max-width:600px){.city-h1{font-size:1.15rem}.city-seo th,.city-seo td{padding:4px 6px;font-size:.9rem}}
 .logo-box a.logo-home{display:block}
+
+/* the current place shows in the message line under the search box (no extra line) */
+.msg.is-place{font-weight:700;font-size:.88rem;unicode-bidi:plaintext;overflow-wrap:anywhere}

@@ -256,7 +256,7 @@ ${todayRows(data.today)}
     </section>
 `;
   h = h.replace(/\n  <\/main>\n/, '\n  </main>\n' + seo);   /* after the app grid, before the footer */
-  h = h.replace('</body>', `<script src="js/city.js?v=20270104"></script>\n</body>`);
+  h = h.replace('</body>', `<script src="js/city.js?v=20270105"></script>\n</body>`);
   return h;
 }
 
@@ -295,7 +295,7 @@ function listHead(lang, title, desc, rootRel) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${rootRel}css/azan.css?v=20270103">
+<link rel="stylesheet" href="${rootRel}css/azan.css?v=20270105">
 <style>
 /* list and text pages: the main page's look (css/azan.css); only what these pages add is here */
 main{max-width:980px;margin:0 auto;padding:6px 0 30px}
