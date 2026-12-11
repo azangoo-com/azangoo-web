@@ -1,6 +1,20 @@
 /* Copyright (c) 2026 azangoo.com. All rights reserved.
    Copying, reuse, modification or redistribution of this code, or of its calculations,
    is prohibited without written permission. See the Terms and conditions page. */
+
+  /* Domain lock: this file only runs on azangoo.com's own pages (and the hosts below, for local testing).
+     A copy hosted elsewhere stops here instead of running the full app. */
+  (function(){
+    if(typeof location==="undefined")return;   /* required in Node (build-pages.js); the browser check below does not apply there */
+    var h=location.hostname||"";
+    var ok = h==="azangoo.com" || h==="www.azangoo.com" || h==="localhost" || h==="127.0.0.1" || /\.pages\.dev$/.test(h);
+    if(!ok){
+      document.addEventListener("DOMContentLoaded",function(){
+        document.body.innerHTML='<p style="font-family:sans-serif;text-align:center;margin-top:20%">This content belongs to azangoo.com and cannot be used on this site.</p>';
+      });
+      throw new Error("azangoo.com: unauthorized host");
+    }
+  })();
 /*
  * AzanGoo prayer-time module: a line-by-line port of the legacy PrayerTimes.cs
  * (praytimes.org algorithm with the AzanGoo settings), including its date and

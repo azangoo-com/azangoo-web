@@ -1,6 +1,20 @@
 /* Copyright (c) 2026 azangoo.com. All rights reserved.
    Copying, reuse, modification or redistribution of this code, or of its calculations,
    is prohibited without written permission. See the Terms and conditions page. */
+
+  /* Domain lock: this file only runs on azangoo.com's own pages (and the hosts below, for local testing).
+     A copy hosted elsewhere stops here instead of running the full app. */
+  (function(){
+    if(typeof location==="undefined")return;   /* required in Node (build-pages.js); the browser check below does not apply there */
+    var h=location.hostname||"";
+    var ok = h==="azangoo.com" || h==="www.azangoo.com" || h==="localhost" || h==="127.0.0.1" || /\.pages\.dev$/.test(h);
+    if(!ok){
+      document.addEventListener("DOMContentLoaded",function(){
+        document.body.innerHTML='<p style="font-family:sans-serif;text-align:center;margin-top:20%">This content belongs to azangoo.com and cannot be used on this site.</p>';
+      });
+      throw new Error("azangoo.com: unauthorized host");
+    }
+  })();
 (function(){
   var lastOffset=-new Date().getTimezoneOffset()/60,shownDay="",onNewDay=null;
   var lastZone=null,zoneChecked=0;
@@ -174,12 +188,20 @@
     }
     return next();
   }
+  var OPENMETEO_GEO="https://geocoding-api.open-meteo.com/v1/";
+  function openMeteoShape(o){
+    return {lat:o.latitude,lon:o.longitude,name:o.name||"",namedetails:{},
+      address:{city:o.name||undefined,country_code:String(o.country_code||"").toLowerCase()}};
+  }
   function geoSearch(q,lang){
     return geoTry([
       {id:"nominatim",url:NOMINATIM+"search?format=jsonv2&limit=1&addressdetails=1&namedetails=1&accept-language="+encodeURIComponent(lang)+"&q="+encodeURIComponent(q),
        conv:function(d){return d||[]},miss:function(r){return !r.length}},
       {id:"photon",url:PHOTON+"api/?limit=1&q="+encodeURIComponent(q)+(lang==="en"?"&lang=en":""),
-       conv:function(d){return ((d&&d.features)||[]).slice(0,1).map(photonShape)},miss:function(r){return !r.length}}
+       conv:function(d){return ((d&&d.features)||[]).slice(0,1).map(photonShape)},miss:function(r){return !r.length}},
+      /* third source, search only (no reverse lookup exists for it): GeoNames data, already translated in many languages */
+      {id:"openmeteo",url:OPENMETEO_GEO+"search?count=1&format=json&language="+encodeURIComponent(lang)+"&name="+encodeURIComponent(q),
+       conv:function(d){return ((d&&d.results)||[]).slice(0,1).map(openMeteoShape)},miss:function(r){return !r.length}}
     ],[]);
   }
   function geoReverse(ll,lang,zoom){
@@ -267,6 +289,12 @@
 
   function placeName(d,fallback){
     var L=window.AzanLang.current(), nd=(d&&d.namedetails)||{}, a=(d&&d.address)||{};
+    /* the built-in list first: the city's own name in namedetails ("name:en" or "name") locates it, then its hand-checked
+       name in the current language is used instead of whatever OpenStreetMap happens to return for that language */
+    var english=nd["name:en"]||nd.name||d&&d.name||"";
+    var lat=parseFloat(d&&d.lat), lng=parseFloat(d&&(d.lon!==undefined?d.lon:d.lng));
+    var local=localCityName(english,lat,lng,L,30);
+    if(local)return local;
     return nd["name:"+L]||a.city||a.town||a.village||a.county||a.state||fallback||"";
   }
 
@@ -349,6 +377,35 @@
       if(!r.ok)throw new Error("http "+r.status);
       return r.json();
     },function(err){clearTimeout(timer);throw err});
+  }
+
+  /* Built-in list of well-known cities (data/city-names.json: the same hand-checked fa/ur/ar names used for azangoo.com's own
+     city pages and for the Android app), so a search or GPS match on one of these never falls back to the raw OpenStreetMap
+     name. Each row is [en,fa,ur,ar,lat,lng]. Loaded once, in the background, and reused for every lookup on this page. */
+  var cityIndex=null;
+  fetchJson("data/city-names.json").then(function(rows){cityIndex=rows}).catch(function(){});
+
+  function normName(s){
+    return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064B-\u0652\u0640]/g,"")
+      .replace(/[\u064A\u0649]/g,"\u06CC").replace(/\u0643/g,"\u06A9").replace(/[\u0623\u0625\u0622]/g,"\u0627")
+      .replace(/[^\p{L}\p{N}]/gu,"");
+  }
+  var CITY_LANG_IDX={en:0,fa:1,ur:2,ar:3};
+  /* the row of the built-in list that is this very place: same English name (accents/case ignored) and not farther than maxKm
+     (two cities can share a name; distance tells which one). Null when there is none, or the name has no translation for lang,
+     or the index has not loaded yet. */
+  function localCityName(english,lat,lng,lang,maxKm){
+    if(!cityIndex||!english||!isFinite(lat)||!isFinite(lng))return null;
+    var key=normName(english), idx=CITY_LANG_IDX[lang]; if(idx===undefined)return null;
+    var best=null,bd=maxKm||30;
+    for(var i=0;i<cityIndex.length;i++){
+      var row=cityIndex[i];
+      if(normName(row[0])!==key||!row[idx])continue;
+      var dy=(row[4]-lat)*111.32, dx=(row[5]-lng)*111.32*Math.cos((lat+row[4])/2*Math.PI/180);
+      var d=Math.sqrt(dx*dx+dy*dy);
+      if(d<=bd){bd=d;best=row[idx]}
+    }
+    return best;
   }
 
   var zoneServices=[
