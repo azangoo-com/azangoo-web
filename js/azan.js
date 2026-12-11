@@ -195,7 +195,7 @@
   }
   function geoSearch(q,lang){
     return geoTry([
-      {id:"nominatim",url:NOMINATIM+"search?format=jsonv2&limit=1&addressdetails=1&namedetails=1&accept-language="+encodeURIComponent(lang)+"&q="+encodeURIComponent(q),
+      {id:"nominatim",url:NOMINATIM+"search?format=jsonv2&limit=1&addressdetails=1&namedetails=1&extratags=1&accept-language="+encodeURIComponent(lang)+"&q="+encodeURIComponent(q),
        conv:function(d){return d||[]},miss:function(r){return !r.length}},
       {id:"photon",url:PHOTON+"api/?limit=1&q="+encodeURIComponent(q)+(lang==="en"?"&lang=en":""),
        conv:function(d){return ((d&&d.features)||[]).slice(0,1).map(photonShape)},miss:function(r){return !r.length}},
@@ -206,7 +206,7 @@
   }
   function geoReverse(ll,lang,zoom){
     return geoTry([
-      {id:"nominatim",url:NOMINATIM+"reverse?format=jsonv2&zoom="+zoom+(zoom>5?"&namedetails=1":"&addressdetails=1")+"&accept-language="+encodeURIComponent(lang)+"&lat="+ll.lat+"&lon="+ll.lng,
+      {id:"nominatim",url:NOMINATIM+"reverse?format=jsonv2&zoom="+zoom+(zoom>5?"&namedetails=1&addressdetails=1&extratags=1":"&addressdetails=1")+"&accept-language="+encodeURIComponent(lang)+"&lat="+ll.lat+"&lon="+ll.lng,
        conv:function(d){return d&&!d.error?d:null},miss:function(r){return !r}},
       {id:"photon",url:PHOTON+"reverse?limit=1&lat="+ll.lat+"&lon="+ll.lng+(zoom>5?"&layer=city&layer=locality":"")+(lang==="en"?"&lang=en":""),
        conv:function(d){var f=d&&d.features&&d.features[0];return f?photonShape(f):null},miss:function(r){return !r}}
@@ -287,15 +287,52 @@
     recalc();
   }
 
+  /* the country in the current language, from the browser's own CLDR names (offline, no service); null when unknown */
+  function countryName(cc,lang){
+    cc=String(cc||"").toUpperCase();
+    if(cc.length!==2)return null;
+    try{
+      var n=new Intl.DisplayNames([lang],{type:"region"}).of(cc);
+      return n&&n.toUpperCase()!==cc?n:null;
+    }catch(e){return null}
+  }
+  function hasLatin(s){return /[A-Za-z]/.test(s)}
+  function nameSep(L){return L==="en"?", ":"\u060C "}
+
+  /* "city, country" like the Android app: the hand-checked built-in name first (it already carries the state/province where
+     two cities share a name, e.g. "Aurora, Colorado"), then the city's own name in the language (OpenStreetMap), then city,
+     town, village, county, state; the country is added in the language (Intl, offline), else the one the service gave. */
   function placeName(d,fallback){
     var L=window.AzanLang.current(), nd=(d&&d.namedetails)||{}, a=(d&&d.address)||{};
-    /* the built-in list first: the city's own name in namedetails ("name:en" or "name") locates it, then its hand-checked
-       name in the current language is used instead of whatever OpenStreetMap happens to return for that language */
     var english=nd["name:en"]||nd.name||d&&d.name||"";
     var lat=parseFloat(d&&d.lat), lng=parseFloat(d&&(d.lon!==undefined?d.lon:d.lng));
-    var local=localCityName(english,lat,lng,L,30);
-    if(local)return local;
-    return nd["name:"+L]||a.city||a.town||a.village||a.county||a.state||fallback||"";
+    var city=localCityName(english,lat,lng,L,30)||nd["name:"+L]||a.city||a.town||a.village||a.county||a.state||fallback||"";
+    if(!city)return "";
+    var country=countryName(a.country_code,L)||a.country||"";
+    return country&&country!==city?city+nameSep(L)+country:city;
+  }
+
+  /* the label of a Wikidata item in a language (null when none or the service fails) */
+  function wikidataLabel(qid,lang){
+    return fetchJson("https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels&format=json&origin=*&languages="+encodeURIComponent(lang)+"&ids="+encodeURIComponent(qid))
+      .then(function(o){var l=o&&o.entities&&o.entities[qid]&&o.entities[qid].labels&&o.entities[qid].labels[lang];return l&&l.value||null})
+      .catch(function(){return null});
+  }
+  /* placeName, and for Persian, Arabic and Urdu a city name that is still in Latin letters is looked up on Wikidata (the same place,
+     by its Wikidata id, never by distance); the Latin name stays next to it in brackets, as in the app. Always resolves. */
+  function resolveName(d,fallback){
+    var L=window.AzanLang.current(), base=placeName(d,fallback);
+    var qid=d&&d.extratags&&d.extratags.wikidata;
+    if(L==="en"||!base||!/^Q\d+$/.test(qid||""))return Promise.resolve(base);
+    var nd=(d&&d.namedetails)||{}, a=d.address||{};
+    var english=nd["name:en"]||nd.name||d.name||"";
+    if(localCityName(english,parseFloat(d.lat),parseFloat(d.lon!==undefined?d.lon:d.lng),L,30))return Promise.resolve(base);
+    var city=nd["name:"+L]||a.city||a.town||a.village||a.county||a.state||fallback||"";
+    if(!hasLatin(city))return Promise.resolve(base);
+    return wikidataLabel(qid,L).then(function(label){
+      if(!label||label===city)return base;
+      return base.replace(city,label+" ("+city+")");
+    });
   }
 
   var qEl=document.getElementById("q"), revSeq=0;
@@ -305,12 +342,14 @@
     geoReverse(ll,window.AzanLang.current(),10)
       .then(function(d){
         if(id!==revSeq)return;
-        var name=placeName(d,"");
-        cityEl.value=name;
-        if(toSearchBox)qEl.value=name;
-        if(done)done(name);
-        showPlace();
-        window.dispatchEvent(new CustomEvent("azan:placename",{detail:{lat:ll.lat,lng:ll.lng,name:name}}));
+        return resolveName(d,"").then(function(name){
+          if(id!==revSeq)return;
+          cityEl.value=name;
+          if(toSearchBox)qEl.value=name;
+          if(done)done(name);
+          showPlace();
+          window.dispatchEvent(new CustomEvent("azan:placename",{detail:{lat:ll.lat,lng:ll.lng,name:name}}));
+        });
       })
       .catch(function(){});
   }
@@ -340,12 +379,14 @@
       .then(function(list){
         if(!list||!list.length){say(window.AzanLang.t("not_found"));return}
         var p=list[0],ll=L.latLng(parseFloat(p.lat),parseFloat(p.lon)),a=p.address||{};
-        if(window.AzanCity){ var AP3=window.AzanCity; goMainFromCityPage(ll,placeName(p,p.name||q),a.country_code,{lat:AP3.lat,lng:AP3.lng,name:AP3.city}); return; }
-        rememberRegion(ll,a.country_code);
-        setPos(ll,14);
-        cityEl.value=placeName(p,p.name||q);
-        showPlace();
-        say("");
+        return resolveName(p,p.name||q).then(function(nm){
+          if(window.AzanCity){ var AP3=window.AzanCity; goMainFromCityPage(ll,nm,a.country_code,{lat:AP3.lat,lng:AP3.lng,name:AP3.city}); return; }
+          rememberRegion(ll,a.country_code);
+          setPos(ll,14);
+          cityEl.value=nm;
+          showPlace();
+          say("");
+        });
       })
       .catch(function(){say(window.AzanLang.t("search_failed"))});
   });
