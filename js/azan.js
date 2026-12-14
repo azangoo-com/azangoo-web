@@ -404,8 +404,12 @@
     var A=window.AzanLang, p=marker.getLatLng();
     if(!placed){placeEl.textContent=A.t("pick_place");placeLine="";renderMsg();return}
     var ns=p.lat>=0?A.t("dir_n"):A.t("dir_s"), ew=p.lng>=0?A.t("dir_e"):A.t("dir_w");
-    var coords=A.num(Math.abs(p.lat).toFixed(4))+" "+ns+", "+A.num(Math.abs(p.lng).toFixed(4))+" "+ew;
-    placeEl.textContent=(cityEl.value?cityEl.value+" \u00B7 ":"")+coords;
+    var coords=A.num(Math.abs(p.lat).toFixed(4))+" "+ns+(A.current()==="en"?", ":"\u060C ")+A.num(Math.abs(p.lng).toFixed(4))+" "+ew;
+    /* the city name stands out; the coordinates sit beside it in a small, quiet pill */
+    placeEl.textContent="";
+    if(cityEl.value){var pc=document.createElement("span");pc.className="place-city";pc.textContent=cityEl.value;placeEl.appendChild(pc)}
+    var pk=document.createElement("span");pk.className="place-coords";
+    var pb=document.createElement("bdi");pb.textContent=coords;pk.appendChild(pb);placeEl.appendChild(pk);
     /* the same place, in the message line under the search box (that line was empty anyway), so a visitor sees what GPS or a search just did */
     placeLine="\uD83D\uDCCD "+(cityEl.value||coords);renderMsg();
   }
@@ -1186,7 +1190,12 @@
       if(!d)return;
       e.preventDefault();e.stopPropagation();
       var dlg=document.getElementById("aboutDlg");
-      if(dlg){if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")}
+      if(dlg){
+        if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+        /* "More details" explains the Azangoo method: open the About box at that paragraph, not at the top */
+        var tgt=dlg.querySelector('[data-i18n="about_calc"]');
+        if(tgt)setTimeout(function(){try{tgt.scrollIntoView({block:"start"})}catch(x){tgt.scrollIntoView()}},0);
+      }
     });
     if(changeLink)changeLink.addEventListener("click",function(e){
       e.preventDefault();

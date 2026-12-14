@@ -78,9 +78,17 @@ html:not([lang="fa"]) .date-shamsi{display:none}
 .grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .card{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}
 .card h2{
-  font:700 1.05rem Vazirmatn;color:var(--heading);margin-bottom:10px;display:flex;align-items:center;gap:8px
+  font:700 1.28rem Vazirmatn;color:var(--heading);display:flex;align-items:center;gap:9px;
+  padding-bottom:9px;margin-bottom:12px;border-bottom:2px solid transparent;
+  border-image:linear-gradient(to left,var(--gold),rgba(210,169,75,.05)) 1
 }
-.card h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,var(--line),transparent)}
+html[dir="ltr"] .card h2{border-image:linear-gradient(to right,var(--gold),rgba(210,169,75,.05)) 1}
+.card h2::after{display:none}
+/* card titles: gold gradient text over a gold rule that fades out (the icon keeps the plain heading colour) */
+.card h2>span:not(.unsaved):not(.count){background:linear-gradient(180deg,#fff2c2,#e0b04f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:root[data-theme="light"] .card h2{border-image:linear-gradient(to left,var(--gold),rgba(160,120,40,.05)) 1}
+:root[data-theme="light"][dir="ltr"] .card h2,html[dir="ltr"][data-theme="light"] .card h2{border-image:linear-gradient(to right,var(--gold),rgba(160,120,40,.05)) 1}
+:root[data-theme="light"] .card h2>span:not(.unsaved):not(.count){background:linear-gradient(180deg,#b78a25,#7a5a14);-webkit-background-clip:text;background-clip:text}
 
 /* prayer times */
 .times{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;list-style:none;padding:0}
@@ -92,7 +100,9 @@ html:not([lang="fa"]) .date-shamsi{display:none}
 /* the next prayer: turquoise, so it is not mistaken for the gold buttons (gold = "tap me") */
 .times li.next{background:linear-gradient(135deg,#146d68,#1b837d);color:#fff;border-color:#7fe0d8;font-weight:700;box-shadow:0 0 0 1px #7fe0d8,0 3px 10px rgba(20,109,104,.35)}
 .times li.next time{color:#fff}
-.place{font-size:.85rem;opacity:.85;margin-bottom:8px;direction:ltr;text-align:right}
+.place{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:10px;text-align:start}
+.place-city{font-weight:700;font-size:1.05rem;color:var(--text)}
+.place-coords{font-size:.74rem;color:var(--muted);background:var(--panel);border:1px solid rgba(210,169,75,.25);border-radius:999px;padding:0 10px;line-height:1.9}
 
 /* map */
 .mapframe{
@@ -647,7 +657,7 @@ html.hadith-open{overflow:hidden}
   .logo-img{height:clamp(84px,25vw,104px)}
   .grid,.right-col,.main-col,.side{gap:10px}
   .card{padding:10px;border-radius:12px}
-  .card h2{font-size:.95rem;margin-bottom:8px;gap:6px}
+  .card h2{font-size:1.15rem;padding-bottom:7px;margin-bottom:10px;gap:6px}
   .card h2::before{width:1.1em;height:1.1em;margin-inline-end:.4em}
 
   /* date tiles: all four in one row, small and short */
@@ -670,7 +680,9 @@ html.hadith-open{overflow:hidden}
   .hadith-view{line-height:32px}
 
   /* prayer times: smaller rows; the last (odd) row, tomorrow's fajr, takes the full width */
-  .place{font-size:.76rem;margin-bottom:6px}
+  .place{margin-bottom:6px}
+  .place-city{font-size:.98rem}
+  .place-coords{font-size:.7rem}
   .times{gap:6px}
   .times li{padding:4px 8px;border-radius:9px;font-size:.84rem;gap:4px}
   .times li>span{min-width:0}
