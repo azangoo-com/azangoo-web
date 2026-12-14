@@ -39,24 +39,37 @@ if (LIMIT) CITIES.length = Math.min(CITIES.length, LIMIT);
 const langsOf = (c) => LANGS.filter(l => l === 'en' || !!c.name[l]);
 
 /* ---------- page text (only the parts that are not in the shared dictionary) ---------- */
+/* City titles with "moon sighting" (T.titleMoon) are used only for the countries listed here (country slugs, as in the address).
+   Put '*' to use it for every country. Start small, check Search Console, then widen. Can also be set with MOON_TITLE_COUNTRIES=iran,iraq */
+const MOON_TITLE_COUNTRIES = (process.env.MOON_TITLE_COUNTRIES || 'iran').split(',').map(s => s.trim()).filter(Boolean);
+const moonTitleFor = (c) => MOON_TITLE_COUNTRIES.includes('*') || MOON_TITLE_COUNTRIES.includes(c.countrySlug);
+
 const TXT = {
   fa: { title: (c, k) => `اوقات شرعی ${c}، ${k} | اذان گو`,
-        desc: (c, k) => `اوقات شرعی امروز و جدول ماه در ${c}، ${k}. ماه قمری، رؤیت هلال و زمان اذان به وقت محلی.`,
+        titleMoon: (c, k) => `اوقات شرعی و رؤیت ماه ${c}، ${k} | اذان گو`,
+        desc: (c, k) => `اوقات شرعی امروز در ${c}، ${k} به وقت محلی، همراه با ماه قمری و رؤیت هلال.`,
+        moon: (c) => `رؤیت هلال برای ${c} با معیار عودة (Odeh) برآورد می‌شود؛ این برآورد علمی است و اعلام رسمی نیست.`,
         intro: (c, k, la, lo, z) => `اوقات شرعی امروز در ${c}، ${k}. محاسبه برای مختصات ${la}، ${lo} و منطقهٔ زمانی ${z}.`,
         h1: (c, k) => `اوقات شرعی ${c}، ${k}`, month: 'جدول ماه', home: 'صفحهٔ اصلی اذان گو',
         open: 'باز کردن صفحه اصلی', note: 'اوقات امروز با ساعت شما به‌روز می‌شوند.' },
   en: { title: (c, k) => `Prayer times in ${c}, ${k} | Azangoo`,
-        desc: (c, k) => `Today's prayer times for ${c}, ${k}, in local time.`,
+        titleMoon: (c, k) => `Prayer times and moon sighting in ${c}, ${k} | Azangoo`,
+        desc: (c, k) => `Today's prayer times for ${c}, ${k}, in local time, with the Hijri month and moon sighting.`,
+        moon: (c) => `Moon sighting for ${c} is estimated with the Odeh criterion; it is a scientific estimate, not an official announcement.`,
         intro: (c, k, la, lo, z) => `Prayer times today in ${c}, ${k}. Calculated for coordinates ${la}, ${lo} in the ${z} time zone.`,
         h1: (c, k) => `Prayer times in ${c}, ${k}`, month: 'Monthly table', home: 'Azangoo home',
         open: 'Open the main page', note: 'Today’s times update with your clock.' },
   ur: { title: (c, k) => `${c}، ${k} کے اوقات نماز | Azangoo`,
-        desc: (c, k) => `${c}، ${k} کے آج کے اوقات نماز اور مہینے کا جدول۔ ہجری مہینہ، چاند کا مشاہدہ اور اذان کے اوقات مقامی وقت کے مطابق۔`,
+        titleMoon: (c, k) => `${c}، ${k} کے اوقات نماز اور رؤیتِ ہلال | Azangoo`,
+        desc: (c, k) => `${c}، ${k} کے آج کے اوقات نماز مقامی وقت کے مطابق، ہجری مہینے اور چاند کے مشاہدے کے ساتھ۔`,
+        moon: (c) => `${c} کے لیے چاند کا مشاہدہ عودہ (Odeh) معیار سے تخمینہ کیا جاتا ہے؛ یہ سائنسی تخمینہ ہے، سرکاری اعلان نہیں۔`,
         intro: (c, k, la, lo, z) => `${c}، ${k} کے آج کے اوقات نماز۔ مقام ${la}، ${lo}، ٹائم زون ${z}۔`,
         h1: (c, k) => `${c}، ${k} کے اوقات نماز`, month: 'مہینے کا جدول', home: 'اذان گو کا صفحہ',
         open: 'مرکزی صفحہ کھولیں', note: 'آج کے اوقات آپ کی گھڑی کے مطابق اپ ڈیٹ ہوتے ہیں۔' },
   ar: { title: (c, k) => `أوقات الصلاة في ${c}، ${k} | Azangoo`,
-        desc: (c, k) => `أوقات الصلاة اليوم وجدول الشهر في ${c}، ${k}. الشهر الهجري وتوقيت رؤية الهلال والأذان بالتوقيت المحلي.`,
+        titleMoon: (c, k) => `أوقات الصلاة ورؤية الهلال في ${c}، ${k} | Azangoo`,
+        desc: (c, k) => `أوقات الصلاة اليوم في ${c}، ${k} بالتوقيت المحلي، مع الشهر الهجري ورؤية الهلال.`,
+        moon: (c) => `تُقدَّر رؤية الهلال في ${c} بمعيار عودة (Odeh)؛ وهو تقدير علمي وليس إعلانًا رسميًا.`,
         intro: (c, k, la, lo, z) => `أوقات الصلاة اليوم في ${c}، ${k}. محسوبة للإحداثيات ${la}، ${lo} والمنطقة الزمنية ${z}.`,
         h1: (c, k) => `أوقات الصلاة في ${c}، ${k}`, month: 'جدول الشهر', home: 'الصفحة الرئيسية',
         open: 'افتح الصفحة الرئيسية', note: 'تتحدث أوقات اليوم حسب ساعتك.' }
@@ -128,7 +141,7 @@ function schema(c, lang) {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'WebPage', '@id': urlFor(lang, c), url: urlFor(lang, c), inLanguage: lang,
-        name: TXT[lang].title(name, country), description: TXT[lang].desc(name, country),
+        name: (moonTitleFor(c) ? TXT[lang].titleMoon : TXT[lang].title)(name, country), description: TXT[lang].desc(name, country),
         about: { '@id': urlFor(lang, c) + '#place' } },
       { '@type': 'Place', '@id': urlFor(lang, c) + '#place', name: name,
         address: { '@type': 'PostalAddress', addressCountry: c.cc },
@@ -217,7 +230,7 @@ function cityPage(c, lang, data) {
   const T = TXT[lang], name = c.name[lang], country = c.country[lang];
   const la = c.lat.toFixed(4), lo = c.lng.toFixed(4);
   const url = urlFor(lang, c);
-  const title = T.title(name, country), desc = T.desc(name, country);
+  const title = (moonTitleFor(c) ? T.titleMoon : T.title)(name, country), desc = T.desc(name, country);
   let h = homePage(lang);
   h = h.replace('<base href="../">', '<base href="' + ROOT_REL + '">');           /* the page is 4 folders deep */
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
@@ -252,6 +265,7 @@ function cityPage(c, lang, data) {
 ${todayRows(data.today)}
       </tbody></table>
       <p class="city-note">${esc(T.note)}</p>
+      <p class="city-moon">${esc(T.moon(name))}</p>
       <p class="city-links"><a href="${esc(lang + '/')}">${esc(T_HOME[lang])}</a> · <a href="${esc(lang + '/prayer-times/' + c.countrySlug + '/')}">${esc(LIST[lang].back)}</a>${otherLangs ? ' · ' + esc(OTHER_LABEL[lang]) + ': ' + otherLangs : ''}</p>
     </section>
 `;
