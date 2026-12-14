@@ -774,20 +774,20 @@
     });
     /* city links: only the current language, with the city and country in that language */
     document.querySelectorAll('a.city-link').forEach(function (a) {
-      a.setAttribute('href', lang + '/prayer-times/' + a.getAttribute('data-country') + '/' + a.getAttribute('data-slug') + '/index.html');
+      a.setAttribute('href', lang + '/prayer-times/' + a.getAttribute('data-country') + '/' + a.getAttribute('data-slug') + '/');
       a.setAttribute('lang', lang);
       a.textContent = a.getAttribute('data-' + lang) || a.getAttribute('data-fa');
     });
     var termsLink = document.querySelector('a.terms-link');
-    if (termsLink) termsLink.setAttribute('href', lang + '/terms/index.html');
+    if (termsLink) termsLink.setAttribute('href', lang + '/terms/');
     var privLink = document.querySelector('a.privacy-link');
-    if (privLink) privLink.setAttribute('href', lang + '/privacy/index.html');
+    if (privLink) privLink.setAttribute('href', lang + '/privacy/');
     var widgetLink = document.querySelector('a.widget-link');
-    if (widgetLink) widgetLink.setAttribute('href', lang + '/widget/index.html');
+    if (widgetLink) widgetLink.setAttribute('href', lang + '/widget/');
     var moonCta = document.querySelector('a.moon-cta');
-    if (moonCta) moonCta.setAttribute('href', lang + '/widget/index.html?type=moon');
+    if (moonCta) moonCta.setAttribute('href', lang + '/widget/?type=moon');
     var listBtn = document.getElementById('cityListLink');
-    if (listBtn) listBtn.setAttribute('href', lang + '/prayer-times/index.html');
+    if (listBtn) listBtn.setAttribute('href', lang + '/prayer-times/');
     var sel = document.getElementById('langSelect');
     if (sel) {
       if (!sel.options.length) {

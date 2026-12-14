@@ -176,8 +176,8 @@
   /* the footer of a widget: the site, and a link to the page that explains how to put the widget on one's own site */
   function footerOf(lang, type) {
     var L = LANGS[lang] || LANGS.en, f = document.createElement('div'); f.className = 'ft';
-    var a = document.createElement('a'); a.href = BASE + lang + '/index.html'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'azangoo.com';
-    var b = document.createElement('a'); b.href = BASE + lang + '/widget/index.html' + (type === 'moon' ? '?type=moon' : ''); b.target = '_blank'; b.rel = 'noopener'; b.textContent = L.get;
+    var a = document.createElement('a'); a.href = BASE + lang + '/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'azangoo.com';
+    var b = document.createElement('a'); b.href = BASE + lang + '/widget/' + (type === 'moon' ? '?type=moon' : ''); b.target = '_blank'; b.rel = 'noopener'; b.textContent = L.get;
     f.appendChild(a); f.appendChild(document.createTextNode(' · ')); f.appendChild(b);
     return f;
   }
@@ -281,7 +281,7 @@
       var m = document.createElement('div'); m.className = 'msg'; m.textContent = text; box.appendChild(m);
       box.appendChild(footer());
     }
-    var siteLink = BASE + lang + '/index.html';
+    var siteLink = BASE + lang + '/';
     function header(city, place) {
       var a = document.createElement('a');
       a.className = 'hd'; a.target = '_blank'; a.rel = 'noopener';

@@ -1,0 +1,39 @@
+name: Build city pages
+
+# Run it by hand: GitHub > Actions > "Build city pages" > Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # city pages and country lists (the safe mode: sitemap, app and text pages stay as they are)
+      - name: Build city pages
+        run: PAGES_ONLY=1 node tools/build-pages.js
+
+      # the four language home pages (fa/ en/ ur/ ar/), built from index.html
+      - name: Build home pages
+        run: HOME_ONLY=1 node tools/build-pages.js
+
+      - name: Commit the result
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A fa en ur ar sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            git commit -m "Rebuild city pages: folder links"
+            git push
+          fi

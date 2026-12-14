@@ -1403,7 +1403,7 @@
     }catch(e){}
     var q=new URLSearchParams({lat:ll.lat.toFixed(6),lng:ll.lng.toFixed(6),city:name||"",cc:cc||"",go:"1"});
     var lang=String(AP2.self||"").split("/")[0];
-    window.location.href=(/^(fa|en|ur|ar)$/.test(lang)?lang+"/":"")+"index.html?"+q.toString();
+    window.location.href=(/^(fa|en|ur|ar)$/.test(lang)?lang+"/":"")+"?"+q.toString();
   }
   function requestGps(){
     if(!navigator.geolocation){say(window.AzanLang.t("geo_denied"));return}
@@ -1445,6 +1445,12 @@
   /* a city page (/lang/prayer-times/country/city/) is this same page opened on that city: it names the place in window.AzanCity
      and it wins over a saved place, exactly like a link with go=1 */
   var AP=window.AzanCity;
+  /* First visit through a city page (nothing saved yet): remember this city and this page's language for the next visit.
+     No redirect, and every visitor (and crawler) gets the same page. A place saved earlier is never changed. */
+  if(AP&&isFinite(AP.lat)&&isFinite(AP.lng)&&!(defaults&&defaults.place)){
+    var apLang=String(AP.self||"").split("/")[0];
+    saveAuto({place:{lat:AP.lat,lng:AP.lng,city:AP.city||""},lang:/^(fa|en|ur|ar)$/.test(apLang)?apLang:window.AzanLang.current()});
+  }
   if(AP&&isFinite(AP.lat)&&isFinite(AP.lng)){qs=new URLSearchParams({lat:String(AP.lat),lng:String(AP.lng),city:AP.city||"",cc:AP.cc||"",go:"1"});}
   var qLat=parseFloat(qs.get("lat")), qLng=parseFloat(qs.get("lng")||qs.get("long")||qs.get("lon"));
   var qOk=isFinite(qLat)&&isFinite(qLng)&&Math.abs(qLat)<=90&&Math.abs(qLng)<=180;

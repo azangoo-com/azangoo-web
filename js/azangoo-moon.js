@@ -105,7 +105,7 @@
       var d = new Date(ms + off * 3600000);
       return X.fmtTime(p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()), L0, clock, latin ? 'latin' : 'native');
     }
-    var siteLink = X.BASE + lang + '/index.html';
+    var siteLink = X.BASE + lang + '/';
     function head(name, place) {
       var a = document.createElement('a');
       a.className = 'hd'; a.target = '_blank'; a.rel = 'noopener';

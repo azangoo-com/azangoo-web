@@ -88,7 +88,7 @@ const pathFor = (lang, c) => `${lang}/prayer-times/${c.countrySlug}/${c.slug}/`;
 const urlFor = (lang, c) => `${BASE}/${pathFor(lang, c)}`;
 /* a page is 4 folders deep (lang/prayer-times/country/city/), so the site root is 4 levels up */
 const ROOT_REL = '../../../../';
-const linkFor = (lang, c) => ROOT_REL + pathFor(lang, c) + 'index.html';   /* explicit file name: some servers do not open folders */
+const linkFor = (lang, c) => ROOT_REL + pathFor(lang, c);   /* folder address, the same as the canonical and the sitemap (index.html would redirect) */
 
 /* local date and times of a city right now, and the month table */
 function cityData(c, lang, now) {
@@ -184,8 +184,8 @@ th[scope=row]{text-align:${DIR[lang] === 'rtl' ? 'right' : 'left'}}
 </head>
 <body>
 <main data-lat="${c.lat}" data-lng="${c.lng}" data-zone="${esc(c.zone)}" data-lang="${lang}">
-<nav class="links"><a href="${ROOT_REL}${lang}/index.html">${esc(T.home)}</a><a href="../index.html">${esc(LIST[lang].back)}</a><a href="${esc(interactive)}">${esc(T.open)}</a></nav>
-<nav class="links terms-nav"><a href="${ROOT_REL}${lang}/terms/index.html">${esc(TERMS_LABEL[lang])}</a><a href="${ROOT_REL}${lang}/privacy/index.html">${esc(PRIVACY_LABEL[lang])}</a><a href="${ROOT_REL}${lang}/widget/index.html">${esc(WIDGET_LABEL[lang])}</a></nav>
+<nav class="links"><a href="${ROOT_REL}${lang}/">${esc(T.home)}</a><a href="../">${esc(LIST[lang].back)}</a><a href="${esc(interactive)}">${esc(T.open)}</a></nav>
+<nav class="links terms-nav"><a href="${ROOT_REL}${lang}/terms/">${esc(TERMS_LABEL[lang])}</a><a href="${ROOT_REL}${lang}/privacy/">${esc(PRIVACY_LABEL[lang])}</a><a href="${ROOT_REL}${lang}/widget/">${esc(WIDGET_LABEL[lang])}</a></nav>
 <nav class="langs-other" aria-label="${esc(OTHER_LABEL[lang])}"><span>${esc(OTHER_LABEL[lang])}:</span> ${langsOf(c).map(l => l === lang ? `<span aria-current="page">${esc(c.name[l] + (l === 'en' ? ', ' : '، ') + c.country[l])}</span>` : `<a href="${linkFor(l, c)}" lang="${l}" hreflang="${l}">${esc(c.name[l] + (l === 'en' ? ', ' : '، ') + c.country[l])}</a>`).join(' · ')}</nav>
 <h1>${esc(T.h1(name, country))}</h1>
 <aside class="cta"><p>${esc(CTA[lang].text)}</p><a class="cta-btn" href="${esc(interactive)}">${esc(CTA[lang].btn)}</a></aside>
@@ -232,18 +232,18 @@ function cityPage(c, lang, data) {
   h = h.replace(/<link rel="canonical" href="[^"]*">(\n<link rel="alternate" hreflang="[^"]*" href="[^"]*">)*/, `<link rel="canonical" href="${url}">\n${alternates}`);
   /* the place and the address of this city in each language it has (the language menu opens the same city in another language) */
   const alt = {};
-  for (const l of langsOf(c)) alt[l] = pathFor(l, c) + 'index.html';   /* the page has <base href> at the site root: addresses are written from the root */
+  for (const l of langsOf(c)) alt[l] = pathFor(l, c);   /* the page has <base href> at the site root: addresses are written from the root */
   const h1tpl = T.h1('{c}', '').replace(/\{c\}[،,]\s*/, '{c} ').trim();   /* heading for another place the visitor moves to */
   const place = { lat: c.lat, lng: c.lng, city: name, cc: c.cc, self: alt[lang], alt, h1: h1tpl };
   const inject = `<script type="application/ld+json">${schema(c, lang)}</script>\n<script>window.AzanCity=${JSON.stringify(place).replace(/</g, '\\u003c')};</script>\n`;
   h = h.replace('</head>', inject + '</head>');
   /* the logo leads to the main page of this language (the main page itself has no such link) */
-  h = h.replace(/(<div class="logo-box">)(\s*<img[^>]*>)(\s*<\/div>)/, `$1<a class="logo-home" href="${lang}/index.html" aria-label="${esc(T_HOME[lang])}">$2</a>$3`);
+  h = h.replace(/(<div class="logo-box">)(\s*<img[^>]*>)(\s*<\/div>)/, `$1<a class="logo-home" href="${lang}/" aria-label="${esc(T_HOME[lang])}">$2</a>$3`);
   /* visible heading: tells the visitor which city this page is */
   h = h.replace('</header>', `</header>\n  <h1 class="city-h1">${esc(T.h1(name, country))}</h1>`);
   /* text for search engines, after the app: introduction, today's times, links (city.js keeps the times current) */
   const otherLangs = langsOf(c).filter(l => l !== lang).map(l =>
-    `<a href="${esc(pathFor(l, c) + 'index.html')}" lang="${l}" hreflang="${l}">${esc(c.name[l] + (l === 'en' ? ', ' : '، ') + c.country[l])}</a>`).join(' · ');
+    `<a href="${esc(pathFor(l, c))}" lang="${l}" hreflang="${l}">${esc(c.name[l] + (l === 'en' ? ', ' : '، ') + c.country[l])}</a>`).join(' · ');
   const seo = `
     <section class="card city-seo" id="cityInfo" data-lat="${c.lat}" data-lng="${c.lng}" data-zone="${esc(c.zone)}" data-lang="${lang}">
       <h2>${esc(A.t('times_title'))} — ${esc(name)}</h2>
@@ -252,7 +252,7 @@ function cityPage(c, lang, data) {
 ${todayRows(data.today)}
       </tbody></table>
       <p class="city-note">${esc(T.note)}</p>
-      <p class="city-links"><a href="${esc(lang + '/index.html')}">${esc(T_HOME[lang])}</a> · <a href="${esc(lang + '/prayer-times/' + c.countrySlug + '/index.html')}">${esc(LIST[lang].back)}</a>${otherLangs ? ' · ' + esc(OTHER_LABEL[lang]) + ': ' + otherLangs : ''}</p>
+      <p class="city-links"><a href="${esc(lang + '/')}">${esc(T_HOME[lang])}</a> · <a href="${esc(lang + '/prayer-times/' + c.countrySlug + '/')}">${esc(LIST[lang].back)}</a>${otherLangs ? ' · ' + esc(OTHER_LABEL[lang]) + ': ' + otherLangs : ''}</p>
     </section>
 `;
   h = h.replace(/\n  <\/main>\n/, '\n  </main>\n' + seo);   /* after the app grid, before the footer */
@@ -316,9 +316,9 @@ li{padding:6px 0;border-bottom:1px solid var(--line)}
 </head>
 <body>
 <div class="wrap">
-<a class="page-logo" href="${rootRel}${lang}/index.html" aria-label="${esc(T_HOME[lang])}"><img src="${rootRel}images/azangoo-logo-96.webp" alt="" width="96" height="96"></a>
+<a class="page-logo" href="${rootRel}${lang}/" aria-label="${esc(T_HOME[lang])}"><img src="${rootRel}images/azangoo-logo-96.webp" alt="" width="96" height="96"></a>
 <main>
-<nav><a class="home" href="${rootRel}${lang}/index.html">${esc(T_HOME[lang])}</a></nav>
+<nav><a class="home" href="${rootRel}${lang}/">${esc(T_HOME[lang])}</a></nav>
 <h1>${esc(L.h1)}</h1>
 <p>${esc(desc)}</p>
 `;
@@ -338,7 +338,7 @@ function countriesPage(lang) {
   const options = countries.map(k => `<option value="${esc(k.slug)}">${esc(k.name[lang])}</option>`).join('');
   const rows = countries.map(k =>
     `<div class="card country-row" data-filter="${esc(k.name[lang])}" data-country="${esc(k.slug)}">
-<h2><a href="${esc(k.slug)}/index.html">${esc(k.name[lang])}</a> <span class="count">(${esc(A.num(k.cities.length))})</span></h2>
+<h2><a href="${esc(k.slug)}/">${esc(k.name[lang])}</a> <span class="count">(${esc(A.num(k.cities.length))})</span></h2>
 </div>`).join('\n');
   const title = L.h1 + ' | ' + 'Azangoo';
   return listHead(lang, title, L.desc, '../../') +
@@ -352,11 +352,11 @@ ${rows}
 function countryPage(lang, k) {
   const L = LIST[lang];
   const name = k.name[lang];
-  const items = k.cities.map(c => `<li data-filter="${esc(c.name[lang])}"><a href="${esc(c.slug)}/index.html">${esc(c.name[lang])}</a></li>`).join('');
+  const items = k.cities.map(c => `<li data-filter="${esc(c.name[lang])}"><a href="${esc(c.slug)}/">${esc(c.name[lang])}</a></li>`).join('');
   const title = `${L.h1}: ${name} | Azangoo`;
   const desc = `${name}: ${L.desc}`;
   return listHead(lang, title, desc, '../../../') +
-    `<p><a href="../index.html">${esc(L.back)}</a></p>
+    `<p><a href="../">${esc(L.back)}</a></p>
 <div class="list-tools"><input id="listSearch" type="search" placeholder="${esc(L.search)}" aria-label="${esc(L.search)}"></div>
 <section class="card"><h2>${esc(name)} <span class="count">(${esc(A.num(k.cities.length))})</span></h2>
 <ul>${items}</ul></section>
@@ -512,10 +512,10 @@ function homePage(lang) {
   });
   h = h.replace(/<[a-zA-Z0-9]+\b[^>]*\sdata-i18n-ph="([^"]+)"[^>]*>/g, (tag, key) => setAttr(tag, 'placeholder', T(key)));
   /* links that depend on the language */
-  h = h.replace(/(id="cityListLink" href=")[^"]*(")/, `$1${lang}/prayer-times/index.html$2`);
-  h = h.replace(/(class="terms-link" href=")[^"]*(")/, `$1${lang}/terms/index.html$2`);
-  h = h.replace(/(class="terms-link privacy-link" href=")[^"]*(")/, `$1${lang}/privacy/index.html$2`);
-  h = h.replace(/(class="terms-link widget-link" href=")[^"]*(")/, `$1${lang}/widget/index.html$2`);
+  h = h.replace(/(id="cityListLink" href=")[^"]*(")/, `$1${lang}/prayer-times/$2`);
+  h = h.replace(/(class="terms-link" href=")[^"]*(")/, `$1${lang}/terms/$2`);
+  h = h.replace(/(class="terms-link privacy-link" href=")[^"]*(")/, `$1${lang}/privacy/$2`);
+  h = h.replace(/(class="terms-link widget-link" href=")[^"]*(")/, `$1${lang}/widget/$2`);
   return h;
 }
 
