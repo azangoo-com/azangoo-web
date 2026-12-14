@@ -1,7 +1,7 @@
 {
  "source": "GeoNames (CC BY 4.0)",
  "minPop": 100000,
- "count": 34117,
+ "count": 16536,
  "cities": [
   {
    "id": "1796236",
@@ -346283,21 +346283,6 @@
    "lng": 71.99276,
    "zone": "Asia/Karachi",
    "pop": 36074
-  },
-  {
-   "id": "11549948",
-   "group": 2,
-   "cc": "ES",
-   "country": {
-    "en": "Spain",
-    "fa": "اسپانیا",
-    "ur": "ہسپانیہ",
-    "ar": "إسبانيا"
-   },
-   "name": {
-    "en": "Acacias"
-   },
-   "slug": "acacias",
-   "countrySlug": "spain",
-   "lat": 40.40107,
-   "lng": -3.70
+  }
+ ]
+}
