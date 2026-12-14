@@ -938,3 +938,29 @@ html:not([lang="fa"]) .app-foot-link{display:none}
 
 /* the current place shows in the message line under the search box (no extra line) */
 .msg.is-place{font-weight:700;font-size:.88rem;unicode-bidi:plaintext;overflow-wrap:anywhere}
+
+/* ===== light theme, second pass: more contrast and a clearer hierarchy (closer to the Android app) ===== */
+:root[data-theme="light"]{
+  --bg-a:#cbdadf; --bg-b:#c3d4db;
+  --tile:#d3e1e6; --line:rgba(190,143,45,.55);
+  --text:#0c2832; --ivory:#0c2832; --heading:#7a5a14; --muted:rgba(12,40,50,.62);
+  --panel:#edf1f2; --panel-strong:#edf1f2; --panel-soft:#e3ecee;
+}
+:root[data-theme="light"] .card{box-shadow:0 2px 12px rgba(12,40,50,.12),0 0 0 1px rgba(190,143,45,.18)}
+:root[data-theme="light"] .times li{background:#ebf1f1;border:1px solid rgba(12,40,50,.10);box-shadow:0 1px 4px rgba(12,40,50,.08)}
+:root[data-theme="light"] .times time{color:#0c2832}
+/* the next prayer: light mint with a gold frame (as in the app) */
+:root[data-theme="light"] .times li.next{background:linear-gradient(135deg,#d6efeb,#c8e6e1);color:#0c3a3a;border:2px solid #c9982f;box-shadow:0 3px 12px rgba(20,109,104,.25)}
+:root[data-theme="light"] .times li.next time{color:#0c3a3a}
+/* the date tiles: arch-shaped tops; the small icon moves to the middle of the arch */
+:root[data-theme="light"] .date{background:#d8e3e7;border-color:rgba(190,143,45,.55);box-shadow:0 2px 8px rgba(12,40,50,.12)}
+:root[data-theme="light"] .date::before{border-color:rgba(190,143,45,.25)}
+/* date tiles in the Android-app style (both themes): arch top, double frame, small gold label above a bold value */
+:root[data-theme="light"] .date,:root[data-theme="dark"] .date{border-radius:46px 46px 14px 14px;padding:12px 4px 8px}
+:root[data-theme="light"] .date::before,:root[data-theme="dark"] .date::before{border-style:solid;border-radius:42px 42px 10px 10px}
+:root[data-theme="light"] .date::after,:root[data-theme="dark"] .date::after{display:none}
+:root[data-theme="dark"] .date{box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.date .dl{display:block;font-size:clamp(.66rem,2.8vw,.8rem);line-height:1.4;color:var(--gold);font-weight:500;margin-bottom:1px}
+:root[data-theme="light"] .date .dl{color:#b8862a}
+.date #d-week{font-size:clamp(.7rem,2.8vw,.8rem);font-weight:400}
+:root[data-theme="light"] .date b{color:#0c2832}
