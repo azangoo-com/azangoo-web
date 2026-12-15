@@ -224,7 +224,6 @@ gtag('config','G-53CEZQEGTB');
           <button type="button" role="tab" id="tab-sol" aria-selected="true" aria-controls="panel-cal" class="tab active"><span data-i18n="cal_shamsi">شمسي</span></button>
         </div>
         <form class="cal-panel" id="panel-cal" role="tabpanel" aria-labelledby="tab-sol">
-          <p class="cal-label" id="calLabel">انتخاب سال و ماه:</p>
           <div class="cal-nav">
             <button type="button" class="cal-step" id="calPrevYear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
             <button type="button" class="cal-step" id="calPrevMonth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -235,12 +234,17 @@ gtag('config','G-53CEZQEGTB');
             <button type="button" class="cal-step next" id="calNextMonth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
             <button type="button" class="cal-step next" id="calNextYear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
           </div>
-          <label class="cal-all"><input type="checkbox" id="calAll"> <span id="calAllText"></span></label>
-          <button type="submit" class="btn cal-ok"><span data-i18n="cal_ok">تأكيد</span></button>
-          <p class="msg" id="calMsg" role="status"></p>
+          <div class="cal-grid-wrap"><div class="cal-sub" id="calSub"></div><div class="cal-grid" id="calGrid" role="grid"></div>
+            <p class="cal-tap" data-i18n="cal_tap_hint">برای دیدن اوقات شرعی هر روز، روی همان روز بزنید</p>
+            <button type="button" class="cal-today" id="calToday" data-i18n="cal_today">امروز</button></div>
+          <div class="cal-pdf">
+            <p class="cal-pdf-title" data-i18n="cal_pdf_title">دریافت PDF اوقات شرعی</p>
+            <p class="cal-pdf-hint" data-i18n="cal_pdf_hint">اوقات شرعی ماه نمایش‌داده‌شده برای مکان انتخاب‌شده</p>
+            <label class="cal-all"><input type="checkbox" id="calAll"> <span id="calAllText"></span></label>
+            <button type="submit" class="btn cal-ok cal-pdf-btn"><span data-i18n="cal_pdf_btn">دانلود PDF</span></button>
+            <p class="msg" id="calMsg" role="status"></p>
+          </div>
         </form>
-        <button type="button" class="btn cal-ok annual-btn" id="annualBtn" aria-expanded="false" aria-controls="annualBox" data-i18n="annual_btn">التقويم السنوي</button>
-        <div class="annual-box" id="annualBox"></div>
       </section>
       
     </aside>

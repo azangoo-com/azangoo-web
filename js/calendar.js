@@ -54,10 +54,10 @@
     btn.nm.setAttribute('aria-label', A.t('cal_next_m')); btn.nm.title = A.t('cal_next_m');
     yearEl.setAttribute('aria-label', A.t('cal_year'));
     var allText = document.getElementById('calAllText');
-    if (allText) allText.textContent = A.t('months_all');
+    if (allText) allText.textContent = A.t('cal_pdf_all');
     var el = document.getElementById('calLabel');            /* the label names the calendar in use */
     if (el) el.textContent = A.t(mode === 'greg' ? 'cal_pick_greg' : 'cal_pick_shamsi');
-    refreshAnnual();
+    renderGrid();
   }
 
   function stepMonth(d) {
@@ -123,45 +123,149 @@
       .catch(function (err) { msgEl.textContent = A.t('cal_fail'); console.error(err); });
   });
 
-  /* annual calendar: the Hijri months of the chosen year for the chosen place */
-  var annualBtn = document.getElementById('annualBtn'), annualBox = document.getElementById('annualBox');
-  var annualYear = null;
-  function offsetNow(place) {
-    if (place.zoneName && window.AzangooPrayerTimes) return window.AzangooPrayerTimes.offsetAt(place.zoneName, Date.now());
-    return place.fallbackOffsetHours;
+  /* the month grid: the chosen calendar in big numbers, the other two as small numbers in each cell.
+     Gregorian: Sunday first, Saturday and Sunday are the weekend. Solar Hijri: Saturday first, Friday is the weekend.
+     All three dates come from the browser's own calendar data (Intl), the Hijri one the same way as the date tile on top. */
+  var gridEl = document.getElementById('calGrid'), subEl = document.getElementById('calSub'), todayBtn = document.getElementById('calToday');
+  var DAYMS = 86400000;
+  var fPersian = new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' });
+  var fHijri = new Intl.DateTimeFormat('en-US-u-ca-islamic-tbla-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' });
+  var SHORT = {
+    fa: ['ی', 'د', 'س', 'چ', 'پ', 'ج', 'ش'],
+    en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    ar: ['أحد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'],
+    ur: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ']
+  };
+  function parts(fmt, ms) {
+    var o = {}; fmt.formatToParts(new Date(ms)).forEach(function (x) { if (x.type !== 'literal') o[x.type] = parseInt(x.value, 10); });
+    return o;
   }
-  function renderAnnual() {
-    if (!annualBox) return;
-    var place = window.AzanPlace;
-    if (!place || !window.MoonInfo) { annualBox.innerHTML = '<p class="msg">' + A.t('cal_need_place') + '</p>'; return; }
-    var year = annualYear || state[mode][0];
-    var rows = window.MoonInfo.yearMonths(mode, year, place.latitude, place.longitude, offsetNow(place));
-    var html = '<p class="annual-title">' + A.t('ann_title') + ' ' + A.num(year) + '</p>' +
-      '<div class="annual-scroll"><table class="annual"><thead><tr>' +
-      '<th>' + A.t('ann_hijri') + '</th><th>' + A.t('ann_greg') + '</th><th>' + A.t('ann_shamsi') + '</th><th>' + A.t('ann_len') + '</th>' +
-      '</tr></thead><tbody>';
-    rows.forEach(function (r) {
-      html += '<tr><td>' + r.hijriName + ' ' + A.num(r.hijriYear) + (r.official ? ' ' + A.t('official_mark') : '') + '</td>' +
-        '<td>' + A.num(r.greg.d) + ' ' + A.names('greg')[r.greg.m - 1] + ' ' + A.num(r.greg.y) + '</td>' +
-        '<td>' + A.num(r.shamsi.d) + ' ' + A.names('shamsi')[r.shamsi.m - 1] + ' ' + A.num(r.shamsi.y) + '</td>' +
-        '<td>' + A.num(r.len) + ' ' + A.t('ann_days') + '</td></tr>';
-    });
-    annualBox.innerHTML = html + '</tbody></table></div>';
-  }
-  function refreshAnnual() { annualYear = null; if (annualBox && annualBox.innerHTML) renderAnnual(); }
-  /* one button opens and closes the annual calendar: open -> close it, closed -> open it */
-  if (annualBtn) annualBtn.addEventListener('click', function () {
-    if (annualBox && annualBox.innerHTML) {
-      annualBox.innerHTML = '';
-      annualBtn.setAttribute('aria-expanded', 'false');
-      return;
+  /* a day at noon UTC from a Gregorian y-m-d */
+  function utc(y, m, d) { var t = new Date(0); t.setUTCFullYear(y, m - 1, d); t.setUTCHours(12, 0, 0, 0); return t.getTime(); }
+  /* the days of the shown month: [{ms, g:{y,m,d}, s:{y,m,d}, h:{y,m,d}, dow(0=Sunday)}] */
+  function monthDays(md, y, m) {
+    var start, out = [], ms;
+    if (md === 'greg') start = utc(y, m, 1);
+    else {                       /* Solar Hijri: Nowruz is about 21 March; walk from a little before the estimate to the 1st */
+      start = utc(y + 621, 3, 21) + Math.round((m - 1) * 30.4) * DAYMS - 8 * DAYMS;
+      for (var i = 0; i < 20; i++, start += DAYMS) { var p = parts(fPersian, start); if (p.year === y && p.month === m && p.day === 1) break; }
     }
-    annualBtn.setAttribute('aria-expanded', 'true');
-    annualYear = null;
-    renderAnnual();
+    for (ms = start; ; ms += DAYMS) {
+      var g = new Date(ms), sp = parts(fPersian, ms), hp = parts(fHijri, ms);
+      var cur = md === 'greg' ? (g.getUTCFullYear() === y && g.getUTCMonth() + 1 === m) : (sp.year === y && sp.month === m);
+      if (!cur || out.length > 31) break;
+      out.push({ ms: ms, g: { y: g.getUTCFullYear(), m: g.getUTCMonth() + 1, d: g.getUTCDate() },
+                 s: { y: sp.year, m: sp.month, d: sp.day }, h: { y: hp.year, m: hp.month, d: hp.day }, dow: g.getUTCDay() });
+    }
+    return out;
+  }
+  function rangeText(kind, list) {      /* "Dec 2026 - Jan 2027" style line for one calendar */
+    var nm = A.names(kind), k = kind === 'greg' ? 'g' : (kind === 'shamsi' ? 's' : 'h'), seen = [], txt = [];
+    list.forEach(function (d) { var key = d[k].y + '-' + d[k].m; if (seen.indexOf(key) < 0) { seen.push(key); txt.push(nm[d[k].m - 1] + ' ' + A.num(d[k].y)); } });
+    return txt.join(' - ');
+  }
+  var shownDays = [];
+  function renderGrid() {
+    if (!gridEl) return;
+    var s = state[mode], list = monthDays(mode, s[0], s[1]);
+    if (!list.length) { gridEl.innerHTML = ''; return; }
+    var first = mode === 'greg' ? 0 : 6;                          /* first column: Sunday or Saturday */
+    var weekend = mode === 'greg' ? [0, 6] : [5];
+    var lang = SHORT[A.current()] ? A.current() : 'en';
+    var now = new Date(), todayMs = utc(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    var html = '';
+    for (var i = 0; i < 7; i++) {
+      var dw = (first + i) % 7;
+      html += '<div class="cal-dow' + (weekend.indexOf(dw) >= 0 ? ' we' : '') + '">' + SHORT[lang][dw] + '</div>';
+    }
+    var lead = (list[0].dow - first + 7) % 7, k;
+    for (k = 0; k < lead; k++) html += '<div class="cal-cell empty" aria-hidden="true"></div>';
+    var big = mode === 'greg' ? 'g' : 's';
+    var o1 = mode === 'greg' ? 's' : 'g', o2 = 'h';               /* the two small dates */
+    list.forEach(function (d, idx) {
+      var cls = 'cal-cell' + (weekend.indexOf(d.dow) >= 0 ? ' we' : '') + (d.ms === todayMs ? ' today' : '');
+      var kinds = { g: 'greg', s: 'shamsi', h: 'hijri' };
+      var tip = A.num(d.g.d) + ' ' + A.names('greg')[d.g.m - 1] + ' ' + A.num(d.g.y) + ' · ' + A.num(d.s.d) + ' ' + A.names('shamsi')[d.s.m - 1] + ' ' + A.num(d.s.y) +
+        ' · ' + A.num(d.h.d) + ' ' + A.names('hijri')[d.h.m - 1] + ' ' + A.num(d.h.y);
+      function small(c) {                                          /* on the 1st of that calendar's month show a short month name */
+        var v = d[c], t = A.num(v.d);
+        if (v.d === 1 || idx === 0) t += '<i>' + A.names(kinds[c])[v.m - 1].slice(0, 3) + '</i>';
+        return '<span class="sm sm-' + c + '">' + t + '</span>';
+      }
+      html += '<button type="button" class="' + cls + '" data-i="' + idx + '" title="' + tip + '"' + (d.ms === todayMs ? ' aria-current="date"' : '') + '>' +
+        '<b>' + A.num(d[big].d) + '</b><span class="sub">' + small(o1) + small(o2) + '</span></button>';
+    });
+    gridEl.innerHTML = html;
+    shownDays = list;
+    gridEl.setAttribute('aria-label', A.names(mode === 'greg' ? 'greg' : 'shamsi')[s[1] - 1] + ' ' + A.num(s[0]));
+    if (subEl) subEl.innerHTML = '<span>' + rangeText(o1 === 's' ? 'shamsi' : 'greg', list) + '</span><span>' + rangeText('hijri', list) + '</span>';
+    if (todayBtn) todayBtn.textContent = A.t('cal_today');
+  }
+  if (todayBtn) todayBtn.addEventListener('click', function () {
+    var now = new Date();
+    if (mode === 'greg') state.greg = [now.getFullYear(), now.getMonth() + 1];
+    else { var p = parts(fPersian, utc(now.getFullYear(), now.getMonth() + 1, now.getDate())); state.shamsi = [p.year, p.month]; }
+    msgEl.textContent = ''; render();
   });
-  window.addEventListener('azan:langchange', function () { if (annualBox && annualBox.innerHTML) renderAnnual(); });
-  window.addEventListener('azan:methodchange', refreshAnnual);                    /* the calculation method changed: the year table is calculated again */
+  /* swipe left / right on the grid moves a month (rtl pages: the same finger direction means the same arrow) */
+  (function () {
+    if (!gridEl) return;
+    var x0 = null;
+    gridEl.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    gridEl.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) < 50) return;
+      var rtl = document.documentElement.dir === 'rtl';
+      stepMonth((dx < 0) === rtl ? -1 : 1);                        /* the arrows point forward to the end side of the page */
+    }, { passive: true });
+  })();
+  window.addEventListener('azan:langchange', renderGrid);
+
+  /* a tap on a day opens a small card with that day's prayer times for the selected place (the same calculation as the PDF) */
+  var dayDlg = null;
+  function dayDialog() {
+    if (dayDlg) return dayDlg;
+    dayDlg = document.createElement('dialog');
+    dayDlg.className = 'day-dlg';
+    dayDlg.addEventListener('click', function (e) { if (e.target === dayDlg || e.target.closest('[data-close]')) dayDlg.close(); });
+    document.body.appendChild(dayDlg);
+    return dayDlg;
+  }
+  /* the city and country if the page has them, the coordinates only when there is no name */
+  function placeName() {
+    var box = document.getElementById('place'); if (!box) return '';
+    var c = box.querySelector('.place-city'), k = box.querySelector('.place-coords');
+    var t = c && c.textContent.trim() ? c.textContent : (k ? k.textContent : '');
+    return t.replace(/</g, '&lt;');
+  }
+  function openDay(d) {
+    var place = window.AzanPlace, P = window.AzangooPrayerTimes, dlg = dayDialog();
+    var nm = function (k) { return A.names(k); };
+    var fmt = function (c, k) { return A.num(d[c].d) + ' ' + nm(k)[d[c].m - 1] + ' ' + A.num(d[c].y); };
+    var big = mode === 'greg' ? ['g', 'greg'] : ['s', 'shamsi'];                 /* the title follows the calendar being shown */
+    var rest = (mode === 'greg' ? [['s', 'shamsi'], ['h', 'hijri']] : [['g', 'greg'], ['h', 'hijri']])
+      .map(function (x) { return fmt(x[0], x[1]); }).join(' · ');
+    var head = '<p class="dd-week">' + nm('weekdays')[d.dow] + '</p>' +
+      '<p class="dd-main">' + fmt(big[0], big[1]) + '</p>' +
+      '<p class="dd-other">' + rest + '</p>';
+    var body;
+    if (!place || !P) body = '<p class="msg">' + A.t('cal_need_place') + '</p>';
+    else {
+      var tz = place.zoneName ? P.offsetAt(place.zoneName, d.ms) : place.fallbackOffsetHours;
+      var t = P.calculatePrayerTimes({ latitude: place.latitude, longitude: place.longitude, year: d.g.y, month: d.g.m, day: d.g.d, timeZoneOffsetHours: tz });
+      var rows = [['fajr', 'fajr'], ['sunrise', 'sunrise'], ['dhuhr', 'dhuhr'], ['sunset', 'sunset'], ['maghrib', 'maghrib'], ['midnight', 'midnight']];
+      body = '<p class="dd-place">' + A.t('cal_day_title') + (placeName() ? ' · ' + placeName() : '') + '</p><ul class="dd-times">' +
+        rows.map(function (r) { return '<li class="dd-' + r[0] + '"><span>' + A.t(r[1]) + '</span><time>' + A.num(t[r[0]]) + '</time></li>'; }).join('') + '</ul>';
+    }
+    dlg.setAttribute('dir', document.documentElement.dir || 'ltr');
+    dlg.innerHTML = '<div class="dd-card">' + head + body + '<button type="button" class="dd-close" data-close>' + A.t('cal_close') + '</button></div>';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  if (gridEl) gridEl.addEventListener('click', function (e) {
+    var c = e.target.closest('.cal-cell[data-i]');
+    if (c && shownDays[+c.getAttribute('data-i')]) openDay(shownDays[+c.getAttribute('data-i')]);
+  });
   window.addEventListener('azan:langchange', syncLang);
   syncLang();
 })();

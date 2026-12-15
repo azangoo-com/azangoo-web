@@ -162,7 +162,7 @@
       pdf_title: 'اوقات شرعی', pdf_note: 'محاسبات ماه قمری بر اساس پیش‌بینی سایت اذان گو می‌باشد و ممکن است با دفاتر مراجع تقلید متفاوت باشد؛ جهت اطلاعات بیشتر با دفتر مرجع تقلید خود تماس بگیرید.', pdf_day: 'روز', pdf_greg: 'میلادی', pdf_shamsi: 'شمسی', pdf_hijri: 'قمری',
       pdf_fajr: 'فجر', pdf_sunrise: 'طلوع', pdf_dhuhr: 'ظهر', pdf_asr: 'عصر', pdf_sunset: 'غروب',
       pdf_maghrib: 'مغرب', pdf_isha: 'عشا', pdf_midnight: 'نیمه‌شب',
- dates_label: 'تاریخ و ساعت', dl_clock: 'ساعت محلی', dl_shamsi: 'شمسی', dl_hijri: 'قمری', dl_greg: 'میلادی', tiles_label: 'تاریخ و ساعت'
+ dates_label: 'تاریخ و ساعت', cal_today: 'امروز', cal_tap_hint: 'برای دیدن اوقات شرعی هر روز، روی همان روز بزنید', cal_day_title: 'اوقات شرعی', cal_close: 'بستن', cal_pdf_title: 'دریافت PDF اوقات شرعی', cal_pdf_hint: 'اوقات شرعی ماه نمایش‌داده‌شده برای مکان انتخاب‌شده', cal_pdf_all: 'کل سال', cal_pdf_btn: 'دانلود PDF', dl_clock: 'ساعت محلی', dl_shamsi: 'شمسی', dl_hijri: 'قمری', dl_greg: 'میلادی', tiles_label: 'تاریخ و ساعت'
     },
     en: {
       dua_timer_sahar: 'Ramadan Sahar dua starts at {start}, before the {adhan}.',
@@ -303,7 +303,7 @@
       pdf_title: 'Prayer times', pdf_note: 'Hijri lunar month calculations are based on the Azangoo site’s own prediction and may differ from the offices of the maraji‘ (sources of emulation); for more information, please contact your marja‘’s office.', pdf_day: 'Day', pdf_greg: 'Gregorian', pdf_shamsi: 'Solar Hijri', pdf_hijri: 'Hijri',
       pdf_fajr: 'Fajr', pdf_sunrise: 'Sunrise', pdf_dhuhr: 'Dhuhr', pdf_asr: 'Asr', pdf_sunset: 'Sunset',
       pdf_maghrib: 'Maghrib', pdf_isha: 'Isha', pdf_midnight: 'Midnight',
- dates_label: 'Date and time', dl_clock: 'Local time', dl_shamsi: 'Solar Hijri', dl_hijri: 'Hijri', dl_greg: 'Gregorian', tiles_label: 'Date and time'
+ dates_label: 'Date and time', cal_today: 'Today', cal_tap_hint: 'Tap any day to see its prayer times', cal_day_title: 'Prayer times', cal_close: 'Close', cal_pdf_title: 'Download prayer times PDF', cal_pdf_hint: 'Prayer times of the month shown, for the selected place', cal_pdf_all: 'The whole year', cal_pdf_btn: 'Download PDF', dl_clock: 'Local time', dl_shamsi: 'Solar Hijri', dl_hijri: 'Hijri', dl_greg: 'Gregorian', tiles_label: 'Date and time'
     },
     ur: {
       dua_timer_sahar: 'رمضان کی سحری کی دعا {start} پر {adhan} سے پہلے شروع ہوگی۔',
@@ -440,7 +440,7 @@
       clock_zone: 'مقامی وقت', lang_toggle: 'فارسی',
       qibla_tag: 'قبلہ', logo_alt: 'اذان گو', page_title: 'اذان گو - اوقات نماز، رویت ہلال اور اوقات نماز کا کیلنڈر',
       page_desc: 'ہر شہر کے مقامی وقت کے مطابق اوقات نماز، ہجری اور شمسی کیلنڈر، ہلال کی رویت اور اذان کی آواز۔',
-      dates_label: 'تاریخ اور وقت', dl_clock: 'مقامی وقت', dl_shamsi: 'شمسی', dl_hijri: 'قمری', dl_greg: 'عیسوی', tiles_label: 'تاریخ اور وقت',
+      dates_label: 'تاریخ اور وقت', cal_today: 'آج', cal_tap_hint: 'کسی بھی دن پر ٹیپ کریں تاکہ اس کے اوقاتِ نماز دکھائی دیں', cal_day_title: 'اوقاتِ نماز', cal_close: 'بند کریں', cal_pdf_title: 'اوقاتِ نماز PDF ڈاؤن لوڈ کریں', cal_pdf_hint: 'دکھائے گئے مہینے کے اوقات، منتخب مقام کے لیے', cal_pdf_all: 'پورا سال', cal_pdf_btn: 'PDF ڈاؤن لوڈ کریں', dl_clock: 'مقامی وقت', dl_shamsi: 'شمسی', dl_hijri: 'قمری', dl_greg: 'عیسوی', tiles_label: 'تاریخ اور وقت',
       pdf_title: 'اوقات نماز', pdf_note: 'قمری مہینے کا حساب اذان گو سائٹ کی اپنی پیش گوئی کے مطابق ہے اور ممکن ہے مراجعِ تقلید کے دفاتر سے مختلف ہو؛ مزید معلومات کے لیے اپنے مرجعِ تقلید کے دفتر سے رابطہ کریں۔', pdf_day: 'دن', pdf_greg: 'عیسوی', pdf_shamsi: 'شمسی', pdf_hijri: 'ہجری',
       pdf_fajr: 'فجر', pdf_sunrise: 'طلوع', pdf_dhuhr: 'ظہر', pdf_asr: 'عصر', pdf_sunset: 'غروب',
       pdf_maghrib: 'مغرب', pdf_isha: 'عشا', pdf_midnight: 'نصف شب'
@@ -641,7 +641,7 @@
       pdf_maghrib: 'المغرب',
       pdf_isha: 'العشاء',
       pdf_midnight: 'منتصف الليل',
-      dates_label: 'التاريخ والوقت', dl_clock: 'الوقت المحلي', dl_shamsi: 'الشمسي', dl_hijri: 'الهجري', dl_greg: 'الميلادي',
+      dates_label: 'التاريخ والوقت', cal_today: 'اليوم', cal_tap_hint: 'اضغط على أي يوم لعرض أوقات الصلاة', cal_day_title: 'أوقات الصلاة', cal_close: 'إغلاق', cal_pdf_title: 'تنزيل أوقات الصلاة PDF', cal_pdf_hint: 'أوقات الشهر المعروض للمكان المحدد', cal_pdf_all: 'السنة كاملة', cal_pdf_btn: 'تنزيل PDF', dl_clock: 'الوقت المحلي', dl_shamsi: 'الشمسي', dl_hijri: 'الهجري', dl_greg: 'الميلادي',
       tiles_label: 'التاريخ والوقت',
       asr: 'أذان العصر',
       isha: 'أذان العشاء',

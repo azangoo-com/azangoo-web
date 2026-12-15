@@ -964,3 +964,66 @@ html:not([lang="fa"]) .app-foot-link{display:none}
 :root[data-theme="light"] .date .dl{color:#b8862a}
 .date #d-week{font-size:clamp(.7rem,2.8vw,.8rem);font-weight:400}
 :root[data-theme="light"] .date b{color:#0c2832}
+
+/* ===== month calendar grid (replaces the annual table): big numbers of the chosen calendar, two small dates of the others ===== */
+.cal-grid-wrap{width:100%;display:grid;gap:8px;justify-items:center}
+.cal-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:.74rem;color:var(--muted);text-align:center}
+.cal-grid{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;direction:inherit}
+.cal-dow{text-align:center;font-size:.72rem;font-weight:700;color:var(--heading);padding:2px 0;overflow:hidden;white-space:nowrap}
+.cal-dow.we{color:#e0786d}
+.cal-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;min-height:52px;padding:3px 2px;
+  border:1px solid rgba(210,169,75,.22);border-radius:8px;background:var(--panel);color:var(--text)}
+.cal-cell.empty{border-color:transparent;background:transparent}
+.cal-cell b{font-size:1.02rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.cal-cell.we b{color:#e0786d}
+.cal-cell.we{background:rgba(224,120,109,.10)}
+.cal-cell .sub{display:flex;justify-content:space-between;gap:2px;width:100%;padding:0 2px;font-size:.6rem;line-height:1.2;color:var(--muted);font-variant-numeric:tabular-nums}
+.cal-cell .sm{display:flex;flex-direction:column;align-items:center;min-width:0}
+.cal-cell .sm i{font-style:normal;font-size:.5rem;opacity:.85;white-space:nowrap;overflow:hidden;max-width:100%}
+.cal-cell.today{border:2px solid var(--gold);background:rgba(201,152,47,.20);box-shadow:0 0 0 1px rgba(201,152,47,.25)}
+.cal-cell.today b{color:var(--heading)}
+.cal-today{padding:5px 18px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--heading);font:inherit;font-size:.84rem;cursor:pointer}
+.cal-today:hover{background:rgba(201,152,47,.16)}
+:root[data-theme="light"] .cal-cell{background:#ebf1f1;border-color:rgba(12,40,50,.10)}
+:root[data-theme="light"] .cal-cell.we{background:#f3e4e1}
+:root[data-theme="light"] .cal-cell.today{background:#d6efeb;border-color:#c9982f}
+:root[data-theme="light"] .cal-dow.we,:root[data-theme="light"] .cal-cell.we b{color:#c0392b}
+@media(max-width:480px){
+  .cal-cell{min-height:46px}
+  .cal-cell b{font-size:.92rem}
+  .cal-cell .sub{font-size:.54rem}
+  .cal-cell .sm i{display:none}
+}
+:root[data-theme="light"] .cal-cell.empty{background:transparent;border-color:transparent}
+
+/* PDF box under the calendar */
+.cal-pdf{width:100%;display:grid;gap:8px;justify-items:center;margin-top:4px;padding:12px 8px;border:1px solid rgba(210,169,75,.3);border-radius:12px;text-align:center}
+.cal-pdf-title{font-weight:700;color:var(--heading)}
+.cal-pdf-hint{font-size:.78rem;color:var(--muted)}
+.cal-pdf-btn::before{--ic:var(--i-save) !important}
+:root[data-theme="light"] .cal-pdf{border-color:rgba(190,143,45,.45);background:rgba(255,255,255,.35)}
+
+/* day cells are buttons: say so, and show the prayer-times card on tap */
+.cal-cell{font:inherit;width:100%;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
+.cal-cell.empty{cursor:default}
+.cal-cell:not(.empty):hover{transform:translateY(-1px);border-color:var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.cal-cell:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.cal-tap{font-size:.76rem;color:var(--muted);text-align:center}
+.cal-tap::before{content:"";display:inline-block;width:.5em;height:.5em;margin-inline-end:.45em;border-radius:50%;background:var(--gold);vertical-align:.08em;animation:cal-pulse 1.8s ease-in-out infinite}
+@keyframes cal-pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.day-dlg{margin:auto;border:0;padding:0;background:transparent;max-width:92vw;width:300px;color:var(--text);overflow:visible}
+.day-dlg::backdrop{background:rgba(4,14,20,.55);backdrop-filter:blur(2px)}
+.dd-card{background:var(--night);border:1px solid var(--gold);border-radius:22px 22px 14px 14px;padding:16px 14px 12px;text-align:center;box-shadow:0 12px 36px rgba(0,0,0,.4);animation:dd-in .18s ease-out}
+@keyframes dd-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.dd-week{font-size:.85rem;color:var(--gold)}
+.dd-main{font-size:1.25rem;font-weight:800;color:var(--heading);line-height:1.4}
+.dd-other{font-size:.78rem;color:var(--muted);margin-bottom:6px}
+.dd-place{font-size:.8rem;color:var(--muted);margin:8px 0 6px;padding-top:8px;border-top:1px solid rgba(210,169,75,.3)}
+.dd-times{list-style:none;padding:0;display:grid;gap:5px}
+.dd-times li{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-radius:10px;background:var(--panel);border:1px solid rgba(210,169,75,.2)}
+.dd-times time{font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;color:var(--heading)}
+.dd-close{margin-top:10px;padding:5px 22px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--heading);font:inherit;font-size:.84rem;cursor:pointer}
+.dd-close:hover{background:rgba(201,152,47,.16)}
+:root[data-theme="light"] .dd-card{background:#f4f8f9;box-shadow:0 12px 30px rgba(12,40,50,.28)}
+:root[data-theme="light"] .dd-times li{background:#ebf1f1;border-color:rgba(12,40,50,.10)}
+:root[data-theme="light"] .dd-times time{color:#0c2832}
