@@ -29,14 +29,23 @@ const A = window.AzanLang;
 
 /* ---------- the cities: group 1 of data/cities.json (population above the limit) ---------- */
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cities.json'), 'utf8'));
-const CITIES = DATA.cities.filter(c => c.group === 1 && c.cc !== 'IL').map(c => ({   /* Israel is not published */
+/* Smaller cities (group 2, 36,000 to 100,000 people) that also get a page, only in the languages listed here (the English page always
+   exists: it is the x-default). Iran: Persian + English. Add a country code to publish its smaller cities too, e.g. PR: ['fa','en'].
+   Each city costs one file per language, and the host limit is 20,000 files (Cloudflare Pages, free). */
+const EXTRA_SMALL_CITIES = { IR: ['fa', 'en'] };
+const CITIES = DATA.cities.filter(c => c.cc !== 'IL' && (c.group === 1 || (c.group === 2 && EXTRA_SMALL_CITIES[c.cc]))).map(c => ({   /* Israel is not published */
   slug: c.slug, countrySlug: c.countrySlug, cc: c.cc, lat: c.lat, lng: c.lng, zone: c.zone,
-  name: c.name, country: c.country
+  name: c.name, country: c.country, onlyLangs: c.group === 2 ? EXTRA_SMALL_CITIES[c.cc] : null
 }));
+/* a safety stop: the free Cloudflare Pages plan allows 20,000 files in all (the other files of the site are about 1,900) */
+const MAX_PAGES = Number(process.env.MAX_PAGES || 18000);
 const LIMIT = Number(process.env.BUILD_LIMIT || 0);      /* for quick tests: build only the first N cities */
 if (LIMIT) CITIES.length = Math.min(CITIES.length, LIMIT);
 /* a city has a page in a language when it has a name in that language; English always exists */
-const langsOf = (c) => LANGS.filter(l => l === 'en' || !!c.name[l]);
+const langsOf = (c) => LANGS.filter(l => (l === 'en' || !!c.name[l]) && (!c.onlyLangs || c.onlyLangs.includes(l)));
+{ const total = CITIES.reduce((t, c) => t + langsOf(c).length, 0);
+  if (total > MAX_PAGES) { console.error('stopped: ' + total + ' city pages is above the limit of ' + MAX_PAGES + ' (MAX_PAGES). Lower the number of cities or raise the limit on purpose.'); process.exit(1); }
+  console.log('city pages to build:', total); }
 
 /* ---------- page text (only the parts that are not in the shared dictionary) ---------- */
 /* City titles with "moon sighting" (T.titleMoon) are used only for the countries listed here (country slugs, as in the address).
@@ -622,6 +631,34 @@ function buildPagesOnly() {
     }
   }
   console.log('city pages written:', n, ', list pages written:', m);
+  addCitiesToSitemap();
+}
+
+/* adds the city pages that are not in the sitemap yet (new cities) to the existing sitemap; the lines already there are left as they are,
+   so running it again adds nothing */
+function addCitiesToSitemap() {
+  let file = path.join(OUT, 'sitemap.xml');
+  if (!fs.existsSync(file)) { console.log('sitemap.xml not found: sitemap not changed'); return; }
+  let sm = fs.readFileSync(file, 'utf8');
+  if (!sm.includes('</urlset>')) {                                   /* a sitemap index: the new lines go into its last part */
+    const parts = fs.readdirSync(OUT).filter(f => /^sitemap-\d+\.xml$/.test(f)).sort((a, b) => parseInt(a.slice(8)) - parseInt(b.slice(8)));
+    if (!parts.length) { console.log('no sitemap part found: sitemap not changed'); return; }
+    file = path.join(OUT, parts[parts.length - 1]); sm = fs.readFileSync(file, 'utf8');
+  }
+  const known = new Set((sm.match(/<loc>[^<]*<\/loc>/g) || []));
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const fresh = [];
+  for (const c of CITIES) for (const lang of langsOf(c)) {
+    if (known.has(`<loc>${urlFor(lang, c)}</loc>`)) continue;
+    fresh.push(`  <url>\n    <loc>${urlFor(lang, c)}</loc>\n    <lastmod>${lastmod}</lastmod>\n` +
+      langsOf(c).map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${urlFor(l, c)}"/>`).join('\n') + `\n  </url>`);
+  }
+  if (fresh.length) {
+    if (!sm.includes('xmlns:xhtml')) sm = sm.replace('<urlset ', '<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" ');
+    sm = sm.replace('</urlset>', fresh.join('\n') + '\n</urlset>');
+    fs.writeFileSync(file, sm, 'utf8');
+  }
+  console.log('sitemap lines added for new city pages:', fresh.length, '(' + path.basename(file) + ')');
 }
 
 function build() {
