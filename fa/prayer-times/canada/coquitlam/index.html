@@ -56,7 +56,7 @@ gtag('config','G-53CEZQEGTB');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
-<link rel="stylesheet" href="css/azan.css?v=20270106">
+<link rel="stylesheet" href="css/azan.css?v=20270215">
 <link rel="stylesheet" href="css/moon.css?v=20261225">
 <link rel="stylesheet" href="css/muharram.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.azangoo.com/fa/prayer-times/canada/coquitlam/","url":"https://www.azangoo.com/fa/prayer-times/canada/coquitlam/","inLanguage":"fa","name":"اوقات شرعی کوکیتلام، کانادا | اذان گو","description":"اوقات شرعی امروز در کوکیتلام، کانادا به وقت محلی، همراه با ماه قمری و رؤیت هلال.","about":{"@id":"https://www.azangoo.com/fa/prayer-times/canada/coquitlam/#place"}},{"@type":"Place","@id":"https://www.azangoo.com/fa/prayer-times/canada/coquitlam/#place","name":"کوکیتلام","address":{"@type":"PostalAddress","addressCountry":"CA"},"geo":{"@type":"GeoCoordinates","latitude":49.2846,"longitude":-122.78217}}]}</script>
@@ -81,10 +81,10 @@ gtag('config','G-53CEZQEGTB');
   <h1 class="city-h1">اوقات شرعی کوکیتلام، کانادا</h1>
 
   <section class="dates" data-i18n-attr="aria-label:dates_label" aria-label="تاریخ و ساعت">
-    <div class="date"><b id="d-week">یکشنبه</b><b class="clock" id="clock">12:56:06</b><span id="d-zone"></span></div>
-    <div class="date date-shamsi"><b id="d-j-day">۱۹</b><span id="d-j-my">مهر ۱۴۰۵</span></div>
-    <div class="date"><b id="d-h-day">۲۹</b><span id="d-h-my">ربیع الثانی ۱۴۴۸</span></div>
-    <div class="date"><b id="d-g-day">۱۱</b><span id="d-g-my">اکتبر ۲۰۲۶</span></div>
+    <div class="date"><small class="dl" data-i18n="dl_clock">ساعت محلی</small><b class="clock" id="clock">12:56:06</b><span id="d-week">یکشنبه</span><span id="d-zone"></span></div>
+    <div class="date date-shamsi"><small class="dl" data-i18n="dl_shamsi">شمسی</small><b id="d-j-day">۱۹</b><span id="d-j-my">مهر ۱۴۰۵</span></div>
+    <div class="date"><small class="dl" data-i18n="dl_hijri">قمری</small><b id="d-h-day">۲۹</b><span id="d-h-my">ربیع الثانی ۱۴۴۸</span></div>
+    <div class="date"><small class="dl" data-i18n="dl_greg">میلادی</small><b id="d-g-day">۱۱</b><span id="d-g-my">اکتبر ۲۰۲۶</span></div>
   </section>
 
   <section class="hadith" id="hadithBar" hidden>
@@ -227,7 +227,6 @@ gtag('config','G-53CEZQEGTB');
           <button type="button" role="tab" id="tab-sol" aria-selected="true" aria-controls="panel-cal" class="tab active"><span data-i18n="cal_shamsi">شمسی</span></button>
         </div>
         <form class="cal-panel" id="panel-cal" role="tabpanel" aria-labelledby="tab-sol">
-          <p class="cal-label" id="calLabel">انتخاب سال و ماه:</p>
           <div class="cal-nav">
             <button type="button" class="cal-step" id="calPrevYear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
             <button type="button" class="cal-step" id="calPrevMonth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -238,12 +237,17 @@ gtag('config','G-53CEZQEGTB');
             <button type="button" class="cal-step next" id="calNextMonth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
             <button type="button" class="cal-step next" id="calNextYear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
           </div>
-          <label class="cal-all"><input type="checkbox" id="calAll"> <span id="calAllText"></span></label>
-          <button type="submit" class="btn cal-ok"><span data-i18n="cal_ok">تایید</span></button>
-          <p class="msg" id="calMsg" role="status"></p>
+          <div class="cal-grid-wrap"><div class="cal-sub" id="calSub"></div><div class="cal-grid" id="calGrid" role="grid"></div>
+            <p class="cal-tap" data-i18n="cal_tap_hint">برای دیدن اوقات شرعی هر روز، روی همان روز بزنید</p>
+            <button type="button" class="cal-today" id="calToday" data-i18n="cal_today">امروز</button></div>
+          <div class="cal-pdf">
+            <p class="cal-pdf-title" data-i18n="cal_pdf_title">دریافت PDF اوقات شرعی</p>
+            <p class="cal-pdf-hint" data-i18n="cal_pdf_hint">اوقات شرعی ماه نمایش‌داده‌شده برای مکان انتخاب‌شده</p>
+            <label class="cal-all"><input type="checkbox" id="calAll"> <span id="calAllText"></span></label>
+            <button type="submit" class="btn cal-ok cal-pdf-btn"><span data-i18n="cal_pdf_btn">دانلود PDF</span></button>
+            <p class="msg" id="calMsg" role="status"></p>
+          </div>
         </form>
-        <button type="button" class="btn cal-ok annual-btn" id="annualBtn" aria-expanded="false" aria-controls="annualBox" data-i18n="annual_btn">تقویم سالانه</button>
-        <div class="annual-box" id="annualBox"></div>
       </section>
       
     </aside>
@@ -254,12 +258,12 @@ gtag('config','G-53CEZQEGTB');
       <h2>اوقات شرعی امروز — کوکیتلام</h2>
       <p>اوقات شرعی امروز در کوکیتلام، کانادا. محاسبه برای مختصات 49.2846، -122.7822 و منطقهٔ زمانی America/Vancouver.</p>
       <table><tbody>
-<tr><th scope="row">اذان صبح</th><td data-t="fajr">۶:۲۹</td></tr>
-<tr><th scope="row">طلوع آفتاب</th><td data-t="sunrise">۷:۵۸</td></tr>
-<tr><th scope="row">اذان ظهر</th><td data-t="dhuhr">۱۲:۰۵</td></tr>
-<tr><th scope="row">غروب آفتاب</th><td data-t="sunset">۱۶:۱۲</td></tr>
+<tr><th scope="row">اذان صبح</th><td data-t="fajr">۶:۳۱</td></tr>
+<tr><th scope="row">طلوع آفتاب</th><td data-t="sunrise">۸:۰۰</td></tr>
+<tr><th scope="row">اذان ظهر</th><td data-t="dhuhr">۱۲:۰۶</td></tr>
+<tr><th scope="row">غروب آفتاب</th><td data-t="sunset">۱۶:۱۳</td></tr>
 <tr><th scope="row">اذان مغرب</th><td data-t="maghrib">۱۶:۳۶</td></tr>
-<tr><th scope="row">نیمه شب</th><td data-t="midnight">۲۳:۲۱</td></tr>
+<tr><th scope="row">نیمه شب</th><td data-t="midnight">۲۳:۲۲</td></tr>
       </tbody></table>
       <p class="city-note">اوقات امروز با ساعت شما به‌روز می‌شوند.</p>
       <p class="city-moon">رؤیت هلال برای کوکیتلام با معیار عودة (Odeh) برآورد می‌شود؛ این برآورد علمی است و اعلام رسمی نیست.</p>
@@ -340,7 +344,7 @@ gtag('config','G-53CEZQEGTB');
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>window.L||document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>')</script>
-<script src="js/lang.js?v=20270113"></script>
+<script src="js/lang.js?v=20270215"></script>
 <script src="js/muharram.js?v=6"></script>
 <script src="js/official.js?v=20261120"></script>
 <script src="js/azangoo-prayer-times.js?v=20270107"></script>
@@ -349,8 +353,8 @@ gtag('config','G-53CEZQEGTB');
 <script src="js/contact.js?v=20261146"></script>
 <script src="js/theme.js"></script>
 <script src="js/header-menu.js?v=2"></script>
-<script src="js/calendar.js?v=20261190"></script>
-<script src="js/azan.js?v=20270113"></script>
+<script src="js/calendar.js?v=20270215"></script>
+<script src="js/azan.js?v=20270216"></script>
 <script src="js/hadith.js?v=20261174"></script>
 <script src="js/ayah.js?v=20261212"></script>
 <script src="js/city.js?v=20270106"></script>
