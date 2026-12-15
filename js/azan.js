@@ -1467,7 +1467,9 @@
   if(!forced&&defaults&&defaults.place&&isFinite(defaults.place.lat)&&isFinite(defaults.place.lng)){
     cityEl.value=defaults.place.city||"";
     setPos(L.latLng(defaults.place.lat,defaults.place.lng),15);
-    reverse(L.latLng(defaults.place.lat,defaults.place.lng));
+    /* a saved place keeps the name the person saved ("Aurora, Ontario, Canada"); the name is looked up again only when none was saved,
+       or when it was saved in another language than the page is in now (a fresh lookup could otherwise word it differently on every visit) */
+    if(!cityEl.value||(defaults.lang&&defaults.lang!==window.AzanLang.current()))reverse(L.latLng(defaults.place.lat,defaults.place.lng));
   }else if(qOk){
     cityEl.value=qs.get("city")||"";
     rememberRegion(L.latLng(qLat,qLng),qs.get("cc"));
