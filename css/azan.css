@@ -533,6 +533,16 @@ img,select,input,button{max-width:100%}
   --i-mail:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%225.5%22 width=%2218%22 height=%2213%22 rx=%222%22/%3E%3Cpath d=%22M3.5 7l8.5 6.2L20.5 7%22/%3E%3C/svg%3E");
   --i-heart:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z%22/%3E%3C/svg%3E");
   --i-globe:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18%22/%3E%3C/svg%3E");
+  /* the Azangoo prayer-time icons (the same ones as in the Android app) - see Terms: not to be copied */
+  --ip-fajr:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20,14.5A8,8 0 0,1 9.5,4A8,8 0 1,0 20,14.5z M17.5,3v4 M15.5,5h4%22/%3E%3C/svg%3E");
+  --ip-imsak:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12,3L13.95,7.55L18.5,9.5L13.95,11.45L12,16L10.05,11.45L5.5,9.5L10.05,7.55z M3.5,19.5h17%22/%3E%3C/svg%3E");
+  --ip-sunrise:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3,20h18 M6.5,20a5.5,5.5 0 0,1 11,0 M12,3.5v7 M8.8,6.7L12,3.5l3.2,3.2%22/%3E%3C/svg%3E");
+  --ip-dhuhr:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8,12a4,4 0 1,0 8,0a4,4 0 1,0 -8,0 M12,2.5v2.5 M12,19v2.5 M2.5,12H5 M19,12h2.5 M5.3,5.3l1.8,1.8 M16.9,16.9l1.8,1.8 M5.3,18.7l1.8,-1.8 M16.9,7.1l1.8,-1.8%22/%3E%3C/svg%3E");
+  --ip-asr:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7.8,13a4.2,4.2 0 1,0 8.4,0a4.2,4.2 0 1,0 -8.4,0 M12,3.5v2.5 M3,13h2.5 M18.5,13H21 M5.8,6.8l1.8,1.8 M18.2,6.8l-1.8,1.8 M3,20.5h18%22/%3E%3C/svg%3E");
+  --ip-sunset:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3,20h18 M6.5,20a5.5,5.5 0 0,1 11,0 M12,3.5v7 M8.8,7.3L12,10.5l3.2,-3.2%22/%3E%3C/svg%3E");
+  --ip-maghrib:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M18.5,9.7A4.2,4.2 0 0,1 12.9,4.2A4.2,4.2 0 1,0 18.5,9.7z M4.5,20a4.5,4.5 0 0,1 9,0 M3,20h18%22/%3E%3C/svg%3E");
+  --ip-isha:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20,14.5A8,8 0 0,1 9.5,4A8,8 0 1,0 20,14.5z M16,6.5h.01 M19.5,10h.01%22/%3E%3C/svg%3E");
+  --ip-midnight:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12,4.5a7.5,7.5 0 0,0 0,15z M17,6.5h.01 M19.5,11h.01 M16.5,16h.01%22/%3E%3C/svg%3E");
 }
 /* one rule gives every icon its size and its place at the start of the text (right side in RTL pages) */
 .times li>span::before,
@@ -545,13 +555,13 @@ img,select,input,button{max-width:100%}
 }
 .card h2::before{width:1.25em;height:1.25em;vertical-align:baseline;margin-inline-end:.55em}
 /* 1) prayer times, in the order of the list */
-.times li:nth-child(1)>span::before{--ic:var(--i-moonstar)}
-.times li:nth-child(2)>span::before{--ic:var(--i-sunrise)}
-.times li:nth-child(3)>span::before{--ic:var(--i-sun)}
-.times li:nth-child(4)>span::before{--ic:var(--i-sunset)}
-.times li:nth-child(5)>span::before{--ic:var(--i-sunset)}
-.times li:nth-child(6)>span::before{--ic:var(--i-moon)}
-.times li:nth-child(7)>span::before{--ic:var(--i-moonstar)}
+.times li:nth-child(1)>span::before{--ic:var(--ip-fajr)}
+.times li:nth-child(2)>span::before{--ic:var(--ip-sunrise)}
+.times li:nth-child(3)>span::before{--ic:var(--ip-dhuhr)}
+.times li:nth-child(4)>span::before{--ic:var(--ip-sunset)}
+.times li:nth-child(5)>span::before{--ic:var(--ip-maghrib)}
+.times li:nth-child(6)>span::before{--ic:var(--ip-midnight)}
+.times li:nth-child(7)>span::before{--ic:var(--ip-fajr)}
 /* 2) card titles and qibla */
 #t-h::before{--ic:var(--i-clock)}
 #sv-h::before{--ic:var(--i-save)}
@@ -750,7 +760,7 @@ html.hadith-open{overflow:hidden}
   .card{padding:8px}
   .times li{padding:4px 6px;font-size:.78rem}
   .times time{font-size:.84rem}
-  .times li>span::before{display:none}
+  .times li>span::before{width:.95em;height:.95em;margin-inline-end:.25em;vertical-align:-.15em}
   .date b{font-size:.88rem}
   .date::after{display:none}
   .reciters{font-size:.8rem}
@@ -1027,3 +1037,10 @@ html:not([lang="fa"]) .app-foot-link{display:none}
 :root[data-theme="light"] .dd-card{background:#f4f8f9;box-shadow:0 12px 30px rgba(12,40,50,.28)}
 :root[data-theme="light"] .dd-times li{background:#ebf1f1;border-color:rgba(12,40,50,.10)}
 :root[data-theme="light"] .dd-times time{color:#0c2832}
+
+/* prayer icons in the day card */
+.dd-times li>span::before{content:"";display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;margin-inline-end:.5em;background:var(--gold);
+  -webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.dd-fajr>span::before{--ic:var(--ip-fajr)}.dd-sunrise>span::before{--ic:var(--ip-sunrise)}.dd-dhuhr>span::before{--ic:var(--ip-dhuhr)}
+.dd-sunset>span::before{--ic:var(--ip-sunset)}.dd-maghrib>span::before{--ic:var(--ip-maghrib)}.dd-midnight>span::before{--ic:var(--ip-midnight)}
+:root[data-theme="light"] .dd-times li>span::before{background:#b8862a}
