@@ -32,8 +32,13 @@ const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cities.json'), 'ut
 /* Smaller cities (group 2, 36,000 to 100,000 people) that also get a page, only in the languages listed here (the English page always
    exists: it is the x-default). Iran: Persian + English. Add a country code to publish its smaller cities too, e.g. PR: ['fa','en'].
    Each city costs one file per language, and the host limit is 20,000 files (Cloudflare Pages, free). */
-const EXTRA_SMALL_CITIES = { IR: ['fa', 'en'] };
-const CITIES = DATA.cities.filter(c => c.cc !== 'IL' && (c.group === 1 || (c.group === 2 && EXTRA_SMALL_CITIES[c.cc]))).map(c => ({   /* Israel is not published */
+const FA_EN = ['fa', 'en'];
+const EXTRA_SMALL_CITIES = {
+  IR: FA_EN,                                                                   /* Iran */
+  DE: FA_EN, NL: FA_EN, SE: FA_EN, AT: FA_EN, NO: FA_EN, DK: FA_EN, CH: FA_EN, BE: FA_EN, FI: FA_EN, GB: FA_EN, FR: FA_EN,   /* Europe: where Persian speakers live */
+  CA: FA_EN, AU: FA_EN, US: FA_EN                                                /* Canada, Australia, USA */
+};
+const CITIES = DATA.cities.filter(c => c.cc !== 'IL' && (c.group === 1 || (c.group === 2 && EXTRA_SMALL_CITIES[c.cc] && (c.name.fa || c.cc === 'IR')))).map(c => ({   /* Israel is not published */
   slug: c.slug, countrySlug: c.countrySlug, cc: c.cc, lat: c.lat, lng: c.lng, zone: c.zone,
   name: c.name, country: c.country, onlyLangs: c.group === 2 ? EXTRA_SMALL_CITIES[c.cc] : null
 }));
@@ -42,7 +47,18 @@ const MAX_PAGES = Number(process.env.MAX_PAGES || 18000);
 const LIMIT = Number(process.env.BUILD_LIMIT || 0);      /* for quick tests: build only the first N cities */
 if (LIMIT) CITIES.length = Math.min(CITIES.length, LIMIT);
 /* a city has a page in a language when it has a name in that language; English always exists */
-const langsOf = (c) => LANGS.filter(l => (l === 'en' || !!c.name[l]) && (!c.onlyLangs || c.onlyLangs.includes(l)));
+/* Urdu and Arabic city pages exist only in the countries where those languages are used (where people search for them); a page that had
+   at least one Google click in the 28 days up to 2026-12-15 is also kept (data/keep-pages.json). English and Persian have no such limit. */
+const LANG_REGIONS = {
+  ur: new Set('PK IN AE SA AF BD'.split(' ')),
+  ar: new Set(('SA AE EG IQ JO KW LB LY MA DZ TN OM QA BH SY YE SD PS MR SO DJ KM IR TR ' +   /* the Arab world, Iran, Turkey */
+               'US CA ' +                                                                         /* North America: Arabic-speaking communities */
+               'AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO RU SM RS SK SI ES SE CH UA GB').split(' '))   /* all of Europe */
+};
+let KEEP_PAGES = new Set();
+try { KEEP_PAGES = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/keep-pages.json'), 'utf8')).keep); } catch (e) { /* no list: only the countries above */ }
+const langAllowed = (c, l) => !LANG_REGIONS[l] || LANG_REGIONS[l].has(c.cc) || KEEP_PAGES.has(`${l}/${c.countrySlug}/${c.slug}`);
+const langsOf = (c) => LANGS.filter(l => (l === 'en' || !!c.name[l]) && (!c.onlyLangs || c.onlyLangs.includes(l)) && langAllowed(c, l));
 { const total = CITIES.reduce((t, c) => t + langsOf(c).length, 0);
   if (total > MAX_PAGES) { console.error('stopped: ' + total + ' city pages is above the limit of ' + MAX_PAGES + ' (MAX_PAGES). Lower the number of cities or raise the limit on purpose.'); process.exit(1); }
   console.log('city pages to build:', total); }
@@ -634,32 +650,35 @@ function buildPagesOnly() {
   addCitiesToSitemap();
 }
 
-/* adds the city pages that are not in the sitemap yet (new cities) to the existing sitemap; the lines already there are left as they are,
-   so running it again adds nothing */
+/* keeps the sitemap in step with the pages: all city pages and country lists are taken out of the existing sitemap and written again from the
+   cities that are built now (so removed pages and removed language versions disappear, new ones appear); the other lines (home, terms,
+   privacy, widget, app pages) are left exactly as they are */
 function addCitiesToSitemap() {
-  let file = path.join(OUT, 'sitemap.xml');
+  const file = path.join(OUT, 'sitemap.xml');
   if (!fs.existsSync(file)) { console.log('sitemap.xml not found: sitemap not changed'); return; }
   let sm = fs.readFileSync(file, 'utf8');
-  if (!sm.includes('</urlset>')) {                                   /* a sitemap index: the new lines go into its last part */
-    const parts = fs.readdirSync(OUT).filter(f => /^sitemap-\d+\.xml$/.test(f)).sort((a, b) => parseInt(a.slice(8)) - parseInt(b.slice(8)));
-    if (!parts.length) { console.log('no sitemap part found: sitemap not changed'); return; }
-    file = path.join(OUT, parts[parts.length - 1]); sm = fs.readFileSync(file, 'utf8');
-  }
-  const known = new Set((sm.match(/<loc>[^<]*<\/loc>/g) || []));
+  if (!sm.includes('</urlset>')) { console.log('sitemap.xml is an index: sitemap not changed (update it with a full build)'); return; }
   const lastmod = new Date().toISOString().slice(0, 10);
-  const fresh = [];
+  const cityLines = [], listLines = [];
   for (const c of CITIES) for (const lang of langsOf(c)) {
-    if (known.has(`<loc>${urlFor(lang, c)}</loc>`)) continue;
-    fresh.push(`  <url>\n    <loc>${urlFor(lang, c)}</loc>\n    <lastmod>${lastmod}</lastmod>\n` +
+    cityLines.push(`  <url>\n    <loc>${urlFor(lang, c)}</loc>\n    <lastmod>${lastmod}</lastmod>\n` +
       langsOf(c).map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${urlFor(l, c)}"/>`).join('\n') + `\n  </url>`);
   }
-  if (fresh.length) {
-    if (!sm.includes('xmlns:xhtml')) sm = sm.replace('<urlset ', '<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" ');
-    sm = sm.replace('</urlset>', fresh.join('\n') + '\n</urlset>');
-    fs.writeFileSync(file, sm, 'utf8');
+  for (const lang of LANGS) {
+    listLines.push(`  <url>\n    <loc>${BASE}/${lang}/prayer-times/</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`);
+    for (const k of countriesOf(lang)) listLines.push(`  <url>\n    <loc>${BASE}/${lang}/prayer-times/${k.slug}/</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`);
   }
-  console.log('sitemap lines added for new city pages:', fresh.length, '(' + path.basename(file) + ')');
+  const first = sm.indexOf('<url>');
+  const head = first < 0 ? sm.slice(0, sm.indexOf('</urlset>')) : sm.slice(0, first);
+  const managed = new RegExp('<loc>' + BASE.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') + '/(fa|en|ur|ar)/prayer-times/');
+  const others = (sm.match(/<url>[\s\S]*?<\/url>/g) || []).filter(b => !managed.test(b));
+  const out = (head.includes('xmlns:xhtml') ? head : head.replace('<urlset ', '<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" ')) +
+    others.concat(cityLines, listLines).join('\n') + '\n</urlset>\n';
+  const before = (sm.match(/<loc>/g) || []).length;
+  fs.writeFileSync(file, out, 'utf8');
+  console.log('sitemap: city pages and lists written again (' + cityLines.length + ' city pages, ' + listLines.length + ' lists); addresses before:', before, ', now:', others.length + cityLines.length + listLines.length);
 }
+
 
 function build() {
   const now = Date.now();
