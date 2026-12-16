@@ -101,26 +101,26 @@
   },
   {
    "file": "quran-ar.json",
-   "version": 6,
-   "size": 69816,
+   "version": 8,
+   "size": 77601,
    "lang": "ar"
   },
   {
    "file": "quran-fa.json",
-   "version": 6,
-   "size": 70376,
+   "version": 8,
+   "size": 77697,
    "lang": "fa"
   },
   {
    "file": "quran-en.json",
-   "version": 6,
-   "size": 48058,
+   "version": 8,
+   "size": 53217,
    "lang": "en"
   },
   {
    "file": "quran-ur.json",
-   "version": 6,
-   "size": 69769,
+   "version": 8,
+   "size": 77261,
    "lang": "ur"
   }
  ],
@@ -310,12 +310,28 @@
    "title_ar": "سُورَةُ التَّغَابُنِ"
   },
   {
+   "id": "surah_mulk",
+   "category": "quran",
+   "title": "سوره ملک",
+   "title_en": "Surah Al-Mulk",
+   "title_ur": "سورۃ الملک",
+   "title_ar": "سُورَةُ الْمُلْكِ"
+  },
+  {
    "id": "surah_ala",
    "category": "quran",
    "title": "سوره اعلی",
    "title_en": "Surah Al-A'la",
    "title_ur": "سورۃ الاعلیٰ",
    "title_ar": "سُورَةُ الْأَعْلَى"
+  },
+  {
+   "id": "surah_inshirah",
+   "category": "quran",
+   "title": "سوره انشراح",
+   "title_en": "Surah Al-Inshirah (Ash-Sharh)",
+   "title_ur": "سورۃ الانشراح (الشرح)",
+   "title_ar": "سُورَةُ الشَّرْحِ"
   },
   {
    "id": "surah_qadr",

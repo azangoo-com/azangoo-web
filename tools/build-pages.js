@@ -40,7 +40,7 @@ const EXTRA_SMALL_CITIES = {
 };
 const CITIES = DATA.cities.filter(c => c.cc !== 'IL' && (c.group === 1 || (c.group === 2 && EXTRA_SMALL_CITIES[c.cc] && (c.name.fa || c.cc === 'IR')))).map(c => ({   /* Israel is not published */
   slug: c.slug, countrySlug: c.countrySlug, cc: c.cc, lat: c.lat, lng: c.lng, zone: c.zone,
-  name: c.name, country: c.country, onlyLangs: c.group === 2 ? EXTRA_SMALL_CITIES[c.cc] : null
+  pop: c.pop || 0, name: c.name, country: c.country, onlyLangs: c.group === 2 ? EXTRA_SMALL_CITIES[c.cc] : null
 }));
 /* a safety stop: the free Cloudflare Pages plan allows 20,000 files in all (the other files of the site are about 1,900) */
 const MAX_PAGES = Number(process.env.MAX_PAGES || 18000);
@@ -648,6 +648,24 @@ function buildPagesOnly() {
   }
   console.log('city pages written:', n, ', list pages written:', m);
   addCitiesToSitemap();
+  writeOldUrlMap();
+}
+
+/* lookup table for the old ASP addresses (Default.aspx?cityFa=..&cityEn=..): functions/Default.aspx.js reads it and sends every old
+   address with a 301 to the page of the same city. Written to en/ so that the workflow's "git add" picks it up. */
+function normEn(x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+function normFa(x) { return String(x || '').replace(/[\u064a\u0649]/g, '\u06cc').replace(/\u0643/g, '\u06a9').replace(/[\u064b-\u065f\u200c\u200d\s,\u060c\u061b.\-()]/g, ''); }
+function writeOldUrlMap() {
+  const list = CITIES.map(c => ({ c, langs: langsOf(c) })).filter(x => x.langs.length).sort((a, b) => b.c.pop - a.c.pop);
+  const C = [], E = {}, F = {};
+  list.forEach(({ c, langs }, i) => {
+    C.push([c.countrySlug, c.slug, langs.join(','), normFa(c.country.fa), normEn(c.country.en)]);
+    (E[normEn(c.name.en)] = E[normEn(c.name.en)] || []).push(i);
+    if (c.name.fa) (F[normFa(c.name.fa)] = F[normFa(c.name.fa)] || []).push(i);
+  });
+  fs.mkdirSync(path.join(OUT, 'en'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'en', 'old-url-map.json'), JSON.stringify({ C, E, F }), 'utf8');
+  console.log('old-url map written: en/old-url-map.json (' + C.length + ' cities)');
 }
 
 /* keeps the sitemap in step with the pages: all city pages and country lists are taken out of the existing sitemap and written again from the
