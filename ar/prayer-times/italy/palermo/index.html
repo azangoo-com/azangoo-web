@@ -55,7 +55,7 @@ gtag('config','G-53CEZQEGTB');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
-<link rel="stylesheet" href="css/azan.css?v=20270215">
+<link rel="stylesheet" href="css/azan.css?v=20270217">
 <link rel="stylesheet" href="css/moon.css?v=20261225">
 <link rel="stylesheet" href="css/muharram.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.azangoo.com/ar/prayer-times/italy/palermo/","url":"https://www.azangoo.com/ar/prayer-times/italy/palermo/","inLanguage":"ar","name":"أوقات الصلاة في بلرم، إيطاليا | Azangoo","description":"أوقات الصلاة اليوم في بلرم، إيطاليا بالتوقيت المحلي، مع الشهر الهجري ورؤية الهلال.","about":{"@id":"https://www.azangoo.com/ar/prayer-times/italy/palermo/#place"}},{"@type":"Place","@id":"https://www.azangoo.com/ar/prayer-times/italy/palermo/#place","name":"بلرم","address":{"@type":"PostalAddress","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":38.1166,"longitude":13.3636}}]}</script>
@@ -222,10 +222,10 @@ gtag('config','G-53CEZQEGTB');
       <section class="card calendar" aria-labelledby="cal-h">
         <h2 id="cal-h"><span data-i18n="cal_title">تقويم أوقات الصلاة</span></h2>
         <div class="tabs" role="tablist">
-          <button type="button" role="tab" id="tab-greg" aria-selected="false" aria-controls="panel-cal" class="tab"><span data-i18n="cal_greg">ميلادي</span></button>
-          <button type="button" role="tab" id="tab-sol" aria-selected="true" aria-controls="panel-cal" class="tab active"><span data-i18n="cal_shamsi">شمسي</span></button>
+          <button type="button" role="tab" id="tab-greg" aria-selected="false" aria-controls="panel-cal-view" class="tab"><span data-i18n="cal_greg">ميلادي</span></button>
+          <button type="button" role="tab" id="tab-sol" aria-selected="true" aria-controls="panel-cal-view" class="tab active"><span data-i18n="cal_shamsi">شمسي</span></button>
         </div>
-        <form class="cal-panel" id="panel-cal" role="tabpanel" aria-labelledby="tab-sol">
+        <div class="cal-panel" id="panel-cal-view" role="tabpanel" aria-labelledby="tab-sol">
           <div class="cal-nav">
             <button type="button" class="cal-step" id="calPrevYear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
             <button type="button" class="cal-step" id="calPrevMonth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -236,9 +236,14 @@ gtag('config','G-53CEZQEGTB');
             <button type="button" class="cal-step next" id="calNextMonth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
             <button type="button" class="cal-step next" id="calNextYear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button>
           </div>
-          <div class="cal-grid-wrap"><div class="cal-sub" id="calSub"></div><div class="cal-grid" id="calGrid" role="grid"></div>
+          <button type="button" class="cal-toggle" id="calToggle" aria-expanded="false" aria-controls="calBody"><span class="cal-toggle-t"><span id="calToggleText">نمایش تقویم</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="cal-body" id="calBody" hidden>
+            <div class="cal-grid-wrap"><div class="cal-sub" id="calSub"></div><div class="cal-grid" id="calGrid" role="grid"></div>
             <p class="cal-tap" data-i18n="cal_tap_hint">اضغط على أي يوم لعرض أوقات الصلاة</p>
             <button type="button" class="cal-today" id="calToday" data-i18n="cal_today">اليوم</button></div>
+          </div>
+        </div>
+        <form class="cal-pdf-form" id="panel-cal">
           <div class="cal-pdf">
             <p class="cal-pdf-title" data-i18n="cal_pdf_title">تنزيل أوقات الصلاة PDF</p>
             <p class="cal-pdf-hint" data-i18n="cal_pdf_hint">أوقات الشهر المعروض للمكان المحدد</p>
@@ -257,12 +262,12 @@ gtag('config','G-53CEZQEGTB');
       <h2>أوقات الصلاة اليوم — بلرم</h2>
       <p>أوقات الصلاة اليوم في بلرم، إيطاليا. محسوبة للإحداثيات 38.1166، 13.3636 والمنطقة الزمنية Europe/Rome.</p>
       <table><tbody>
-<tr><th scope="row">أذان الفجر</th><td data-t="fajr">٥:٤٩</td></tr>
-<tr><th scope="row">شروق الشمس</th><td data-t="sunrise">٧:١٦</td></tr>
-<tr><th scope="row">أذان الظهر</th><td data-t="dhuhr">١٢:٠٢</td></tr>
-<tr><th scope="row">غروب الشمس</th><td data-t="sunset">١٦:٤٨</td></tr>
-<tr><th scope="row">أذان المغرب</th><td data-t="maghrib">١٧:٠٦</td></tr>
-<tr><th scope="row">منتصف الليل</th><td data-t="midnight">٢٣:١٩</td></tr>
+<tr><th scope="row">أذان الفجر</th><td data-t="fajr">٥:٥٠</td></tr>
+<tr><th scope="row">شروق الشمس</th><td data-t="sunrise">٧:١٧</td></tr>
+<tr><th scope="row">أذان الظهر</th><td data-t="dhuhr">١٢:٠٣</td></tr>
+<tr><th scope="row">غروب الشمس</th><td data-t="sunset">١٦:٤٩</td></tr>
+<tr><th scope="row">أذان المغرب</th><td data-t="maghrib">١٧:٠٧</td></tr>
+<tr><th scope="row">منتصف الليل</th><td data-t="midnight">٢٣:٢٠</td></tr>
       </tbody></table>
       <p class="city-note">تتحدث أوقات اليوم حسب ساعتك.</p>
       <p class="city-moon">تُقدَّر رؤية الهلال في بلرم بمعيار عودة (Odeh)؛ وهو تقدير علمي وليس إعلانًا رسميًا.</p>
@@ -343,7 +348,7 @@ gtag('config','G-53CEZQEGTB');
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>window.L||document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>')</script>
-<script src="js/lang.js?v=20270215"></script>
+<script src="js/lang.js?v=20270217"></script>
 <script src="js/muharram.js?v=6"></script>
 <script src="js/official.js?v=20261120"></script>
 <script src="js/azangoo-prayer-times.js?v=20270107"></script>
@@ -352,7 +357,7 @@ gtag('config','G-53CEZQEGTB');
 <script src="js/contact.js?v=20261146"></script>
 <script src="js/theme.js"></script>
 <script src="js/header-menu.js?v=2"></script>
-<script src="js/calendar.js?v=20270215"></script>
+<script src="js/calendar.js?v=20270217"></script>
 <script src="js/azan.js?v=20270216"></script>
 <script src="js/hadith.js?v=20261174"></script>
 <script src="js/ayah.js?v=20261212"></script>
