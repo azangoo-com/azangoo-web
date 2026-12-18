@@ -53,50 +53,50 @@
  "files": [
   {
    "file": "duas-ar.json",
-   "version": 11,
-   "size": 235351,
+   "version": 16,
+   "size": 312861,
    "lang": "ar"
   },
   {
    "file": "duas-fa.json",
-   "version": 11,
-   "size": 183052,
+   "version": 16,
+   "size": 253356,
    "lang": "fa"
   },
   {
    "file": "duas-en.json",
-   "version": 11,
-   "size": 133624,
+   "version": 19,
+   "size": 182040,
    "lang": "en"
   },
   {
    "file": "duas-ur.json",
-   "version": 11,
-   "size": 203348,
+   "version": 19,
+   "size": 283333,
    "lang": "ur"
   },
   {
    "file": "ziyarat-ar.json",
-   "version": 4,
-   "size": 88243,
+   "version": 11,
+   "size": 125814,
    "lang": "ar"
   },
   {
    "file": "ziyarat-fa.json",
-   "version": 4,
-   "size": 67866,
+   "version": 11,
+   "size": 97120,
    "lang": "fa"
   },
   {
    "file": "ziyarat-en.json",
-   "version": 4,
-   "size": 52121,
+   "version": 11,
+   "size": 74804,
    "lang": "en"
   },
   {
    "file": "ziyarat-ur.json",
-   "version": 4,
-   "size": 77295,
+   "version": 11,
+   "size": 110919,
    "lang": "ur"
   },
   {
@@ -278,6 +278,30 @@
    "title_ar": "زِيَارَةُ الْأَرْبَعِينَ"
   },
   {
+   "id": "amir_21_ramadan",
+   "category": "ziyarat",
+   "title": "زیارت امیرالمؤمنین (ع) در ۲۱ رمضان",
+   "title_en": "Ziyarat Amir al-Mu'minin - 21 Ramadan",
+   "title_ur": "اکیس رمضان کی زیارتِ امیرالمومنینؑ",
+   "title_ar": "زِيَارَةُ أَمِيرِ الْمُؤْمِنِينَ (عَلَيْهِ السَّلَامُ) فِي الْحَادِي وَالْعِشْرِينَ مِنْ رَمَضَانَ"
+  },
+  {
+   "id": "prophet_28_safar",
+   "category": "ziyarat",
+   "title": "زیارت پیامبر اکرم (ص) از راه دور - ۲۸ صفر",
+   "title_en": "Ziyarat of the Prophet from afar - 28 Safar",
+   "title_ur": "۲۸ صفر کی زیارتِ رسولِ اکرمؐ (دور سے)",
+   "title_ar": "زِيَارَةُ النَّبِيِّ الْأَكْرَمِ (صَلَّى اللهُ عَلَيْهِ وَآلِهِ) مِنْ بَعِيدٍ"
+  },
+  {
+   "id": "baqi_imams_28_safar",
+   "category": "ziyarat",
+   "title": "زیارت امام حسن مجتبی (ع) و ائمه بقیع",
+   "title_en": "Ziyarat of Imam Hasan al-Mujtaba and the Imams of Baqi",
+   "title_ur": "زیارتِ امام حسن مجتبیٰؑ و ائمۂ بقیعؑ",
+   "title_ar": "زِيَارَةُ الْإِمَامِ الْحَسَنِ الْمُجْتَبَىٰ وَأَئِمَّةِ الْبَقِيعِ (عَلَيْهِمُ السَّلَامُ)"
+  },
+  {
    "id": "surah_fatiha",
    "category": "quran",
    "title": "سوره فاتحه",
@@ -452,6 +476,46 @@
    "title_en": "Surah An-Nas",
    "title_ur": "سورۃ الناس",
    "title_ar": "سُورَةُ النَّاسِ"
+  },
+  {
+   "id": "sadiq_25_shawwal",
+   "category": "ziyarat",
+   "title": "زیارت امام جعفر صادق (ع) - ۲۵ شوال",
+   "title_en": "Ziyarat of Imam Ja'far al-Sadiq - 25 Shawwal",
+   "title_ur": "۲۵ شوال کی زیارتِ امام جعفر صادقؑ",
+   "title_ar": "زِيَارَةُ الْإِمَامِ جَعْفَرٍ الصَّادِقِ (عَلَيْهِ السَّلَامُ)"
+  },
+  {
+   "id": "askari_8_rabi",
+   "category": "ziyarat",
+   "title": "زیارت امام حسن عسکری (ع) - ۸ ربیع",
+   "title_en": "Ziyarat of Imam al-Hasan al-Askari - 8 Rabi",
+   "title_ur": "۸ ربیع کی زیارتِ امام حسن عسکریؑ",
+   "title_ar": "زِيَارَةُ الْإِمَامِ الْحَسَنِ الْعَسْكَرِيِّ (عَلَيْهِ السَّلَامُ)"
+  },
+  {
+   "id": "fatima_13_jumada1",
+   "category": "ziyarat",
+   "title": "زیارت حضرت فاطمه زهرا (س) - ۱۳ جمادی‌الاولی",
+   "title_en": "Ziyarat of Lady Fatimah al-Zahra - 13 Jumada al-Ula",
+   "title_ur": "۱۳ جمادی الاول کی زیارتِ حضرت فاطمہ زہراؑ",
+   "title_ar": "زِيَارَةُ السَّيِّدَةِ فَاطِمَةَ الزَّهْرَاءِ (عَلَيْهَا السَّلَامُ)"
+  },
+  {
+   "id": "zainab_kobra",
+   "category": "ziyarat",
+   "title": "زیارت حضرت زینب کبری (س)",
+   "title_en": "Ziyarat of Lady Zaynab al-Kubra",
+   "title_ur": "زیارتِ حضرت زینب کبریٰؑ",
+   "title_ar": "زِيَارَةُ السَّيِّدَةِ زَيْنَبَ الْكُبْرَىٰ (عَلَيْهَا السَّلَامُ)"
+  },
+  {
+   "id": "masoumeh",
+   "category": "ziyarat",
+   "title": "زیارت حضرت فاطمه معصومه (س)",
+   "title_en": "Ziyarat of Lady Fatimah al-Ma'sumah",
+   "title_ur": "زیارتِ حضرت فاطمہ معصومہؑ",
+   "title_ar": "زِيَارَةُ السَّيِّدَةِ فَاطِمَةَ الْمَعْصُومَةِ (عَلَيْهَا السَّلَامُ)"
   }
  ]
 }

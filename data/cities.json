@@ -1,7 +1,7 @@
 {
  "source": "GeoNames (CC BY 4.0)",
  "minPop": 100000,
- "count": 16536,
+ "count": 16556,
  "cities": [
   {
    "id": "1796236",
@@ -22688,6 +22688,7 @@
    },
    "name": {
     "en": "Surrey",
+    "fa": "سری، بریتیش کلمبیا",
     "ar": "سوري، كولومبيا البريطانية"
    },
    "slug": "surrey",
@@ -64016,7 +64017,8 @@
     "ar": "الولايات المتحدة الأمريكية"
    },
    "name": {
-    "en": "Arlington"
+    "en": "Arlington",
+    "fa": "آرلینگتون، ویرجینیا"
    },
    "slug": "arlington-4744709",
    "countrySlug": "united-states",
@@ -95568,6 +95570,7 @@
    },
    "name": {
     "en": "Whitby",
+    "fa": "ویتبی، انتاریو",
     "ur": "ویٹبی، انٹاریو",
     "ar": "ويتبي"
    },
@@ -99195,6 +99198,7 @@
    },
    "name": {
     "en": "Milton",
+    "fa": "میلتون، انتاریو",
     "ar": "ميلتون"
    },
    "slug": "milton",
@@ -99558,6 +99562,7 @@
    },
    "name": {
     "en": "Langley",
+    "fa": "لنگلی، بریتیش کلمبیا",
     "ar": "لانغلي، كولومبيا البريطانية"
    },
    "slug": "langley",
@@ -130481,6 +130486,7 @@
    },
    "name": {
     "en": "Delta",
+    "fa": "دلتا، بریتیش کلمبیا",
     "ar": "ديلتا"
    },
    "slug": "delta",
@@ -152620,7 +152626,8 @@
     "ar": "الولايات المتحدة الأمريكية"
    },
    "name": {
-    "en": "Newport Beach"
+    "en": "Newport Beach",
+    "fa": "نیوپورت بیچ، کالیفرنیا"
    },
    "slug": "newport-beach",
    "countrySlug": "united-states",
@@ -188911,7 +188918,8 @@
     "ar": "الولايات المتحدة الأمريكية"
    },
    "name": {
-    "en": "Woodland Hills"
+    "en": "Woodland Hills",
+    "fa": "وودلند هیلز، کالیفرنیا"
    },
    "slug": "woodland-hills",
    "countrySlug": "united-states",
@@ -235813,6 +235821,7 @@
    },
    "name": {
     "en": "Aurora",
+    "fa": "آرورا، انتاریو",
     "ur": "ارورا، اونٹاریو",
     "ar": "أورورا"
    },
@@ -309421,7 +309430,8 @@
     "ar": "الولايات المتحدة الأمريكية"
    },
    "name": {
-    "en": "Annandale"
+    "en": "Annandale",
+    "fa": "آنندیل، ویرجینیا"
    },
    "slug": "annandale",
    "countrySlug": "united-states",
@@ -346283,6 +346293,426 @@
    "lng": 71.99276,
    "zone": "Asia/Karachi",
    "pop": 36074
+  },
+  {
+   "id": "99000001",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Beverly Hills",
+    "fa": "بورلی هیلز، کالیفرنیا"
+   },
+   "slug": "beverly-hills",
+   "countrySlug": "united-states",
+   "lat": 34.0736,
+   "lng": -118.4004,
+   "zone": "America/Los_Angeles",
+   "pop": 32000
+  },
+  {
+   "id": "99000002",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Tarzana",
+    "fa": "تارزانا، کالیفرنیا"
+   },
+   "slug": "tarzana",
+   "countrySlug": "united-states",
+   "lat": 34.1736,
+   "lng": -118.553,
+   "zone": "America/Los_Angeles",
+   "pop": 35000
+  },
+  {
+   "id": "99000003",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Calabasas",
+    "fa": "کالاباساس، کالیفرنیا"
+   },
+   "slug": "calabasas",
+   "countrySlug": "united-states",
+   "lat": 34.1367,
+   "lng": -118.6615,
+   "zone": "America/Los_Angeles",
+   "pop": 23000
+  },
+  {
+   "id": "99000004",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Westlake Village",
+    "fa": "وست‌لیک ویلج، کالیفرنیا"
+   },
+   "slug": "westlake-village",
+   "countrySlug": "united-states",
+   "lat": 34.1458,
+   "lng": -118.8057,
+   "zone": "America/Los_Angeles",
+   "pop": 8000
+  },
+  {
+   "id": "99000005",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Westwood",
+    "fa": "وستوود، کالیفرنیا"
+   },
+   "slug": "westwood",
+   "countrySlug": "united-states",
+   "lat": 34.0635,
+   "lng": -118.4455,
+   "zone": "America/Los_Angeles",
+   "pop": 50000
+  },
+  {
+   "id": "99000006",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Pacific Palisades",
+    "fa": "پاسیفیک پالیسیدز، کالیفرنیا"
+   },
+   "slug": "pacific-palisades",
+   "countrySlug": "united-states",
+   "lat": 34.0481,
+   "lng": -118.526,
+   "zone": "America/Los_Angeles",
+   "pop": 23000
+  },
+  {
+   "id": "99000007",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Malibu",
+    "fa": "مالیبو، کالیفرنیا"
+   },
+   "slug": "malibu",
+   "countrySlug": "united-states",
+   "lat": 34.0259,
+   "lng": -118.7798,
+   "zone": "America/Los_Angeles",
+   "pop": 11000
+  },
+  {
+   "id": "99000008",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Manhattan Beach",
+    "fa": "منهتن بیچ، کالیفرنیا"
+   },
+   "slug": "manhattan-beach",
+   "countrySlug": "united-states",
+   "lat": 33.8847,
+   "lng": -118.4109,
+   "zone": "America/Los_Angeles",
+   "pop": 35000
+  },
+  {
+   "id": "99000009",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Los Altos",
+    "fa": "لوس آلتوس، کالیفرنیا"
+   },
+   "slug": "los-altos",
+   "countrySlug": "united-states",
+   "lat": 37.3852,
+   "lng": -122.1141,
+   "zone": "America/Los_Angeles",
+   "pop": 31000
+  },
+  {
+   "id": "99000010",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Saratoga",
+    "fa": "ساراتوگا، کالیفرنیا"
+   },
+   "slug": "saratoga",
+   "countrySlug": "united-states",
+   "lat": 37.2639,
+   "lng": -122.023,
+   "zone": "America/Los_Angeles",
+   "pop": 31000
+  },
+  {
+   "id": "99000011",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Los Gatos",
+    "fa": "لوس گاتوس، کالیفرنیا"
+   },
+   "slug": "los-gatos",
+   "countrySlug": "united-states",
+   "lat": 37.2358,
+   "lng": -121.9624,
+   "zone": "America/Los_Angeles",
+   "pop": 33000
+  },
+  {
+   "id": "99000012",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Menlo Park",
+    "fa": "منلو پارک، کالیفرنیا"
+   },
+   "slug": "menlo-park",
+   "countrySlug": "united-states",
+   "lat": 37.453,
+   "lng": -122.1817,
+   "zone": "America/Los_Angeles",
+   "pop": 35000
+  },
+  {
+   "id": "99000013",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Fairfax",
+    "fa": "فیرفکس، ویرجینیا"
+   },
+   "slug": "fairfax",
+   "countrySlug": "united-states",
+   "lat": 38.8462,
+   "lng": -77.3064,
+   "zone": "America/New_York",
+   "pop": 24000
+  },
+  {
+   "id": "99000014",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Vienna",
+    "fa": "ویینا، ویرجینیا"
+   },
+   "slug": "vienna",
+   "countrySlug": "united-states",
+   "lat": 38.9012,
+   "lng": -77.2653,
+   "zone": "America/New_York",
+   "pop": 16000
+  },
+  {
+   "id": "99000015",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Herndon",
+    "fa": "هرندن، ویرجینیا"
+   },
+   "slug": "herndon",
+   "countrySlug": "united-states",
+   "lat": 38.9696,
+   "lng": -77.3861,
+   "zone": "America/New_York",
+   "pop": 24000
+  },
+  {
+   "id": "99000016",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Katy",
+    "fa": "کیتی، تگزاس"
+   },
+   "slug": "katy",
+   "countrySlug": "united-states",
+   "lat": 29.7858,
+   "lng": -95.8245,
+   "zone": "America/Chicago",
+   "pop": 22000
+  },
+  {
+   "id": "99000017",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Great Neck",
+    "fa": "گریت نک، نیویورک"
+   },
+   "slug": "great-neck",
+   "countrySlug": "united-states",
+   "lat": 40.8007,
+   "lng": -73.7285,
+   "zone": "America/New_York",
+   "pop": 10000
+  },
+  {
+   "id": "99000018",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Manhasset",
+    "fa": "منهست، نیویورک"
+   },
+   "slug": "manhasset",
+   "countrySlug": "united-states",
+   "lat": 40.7979,
+   "lng": -73.6996,
+   "zone": "America/New_York",
+   "pop": 8000
+  },
+  {
+   "id": "99000019",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Scarsdale",
+    "fa": "اسکارزدیل، نیویورک"
+   },
+   "slug": "scarsdale",
+   "countrySlug": "united-states",
+   "lat": 41.0051,
+   "lng": -73.7846,
+   "zone": "America/New_York",
+   "pop": 18000
+  },
+  {
+   "id": "99000020",
+   "group": 2,
+   "cc": "US",
+   "country": {
+    "en": "United States",
+    "fa": "ایالات متحده",
+    "ur": "امریکا",
+    "ar": "الولايات المتحدة الأمريكية"
+   },
+   "name": {
+    "en": "Bloomfield Hills",
+    "fa": "بلومفیلد هیلز، میشیگان"
+   },
+   "slug": "bloomfield-hills",
+   "countrySlug": "united-states",
+   "lat": 42.5836,
+   "lng": -83.2455,
+   "zone": "America/Detroit",
+   "pop": 4000
   }
  ]
 }

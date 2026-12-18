@@ -528,7 +528,7 @@
   "intro_en": "It is narrated from Imam al-Sadiq (peace be upon him): Whoever visits Imam al-Husayn on the first day of Rajab, Allah will surely forgive them. According to Shaykh al-Mufid and Sayyid Ibn Tawus, this visitation is for the first day of Rajab and the night of mid-Sha‘ban; al-Shahid additionally mentions the first night of Rajab, the night and day of mid-Rajab, and the day of mid-Sha‘ban. To perform it, take a ritual bath, wear your cleanest clothes, stand facing the qibla, and offer greetings to the Prophet, Imam Ali, Lady Fatimah, Imam Hasan, Imam Husayn, and the other Imams. Then enter, stand near the shrine, say “Allahu Akbar” one hundred times, and recite the visitation.",
   "sections": [
    {
-    "t_en": "Peace be upon you, O son of the Messenger of Allah. Peace be upon you, O son of the Seal of the Prophets; O son of the master of the messengers; O son of the master of the successors. Peace be upon you, O Abu ‘Abdillah; peace be upon you, O Husayn son of Ali; peace be upon you, O son of Fatimah, the foremost of the women of the worlds. Peace be upon you, O friend of Allah and son of His friend; O chosen one of Allah and son of His chosen one; O proof of Allah and son of His proof; O beloved of Allah and son of His beloved; O envoy of Allah and son of His envoy; O guardian of the inscribed Book; O inheritor of the Torah, Gospel, and Psalms; O trustee of the All-Merciful; O partner of the Qur’an."
+    "t_en": "In the name of Allah, the All-beneficent, the All-merciful.\nPeace be upon you, O son of the Messenger of Allah. Peace be upon you, O son of the Seal of the Prophets; O son of the master of the messengers; O son of the master of the successors. Peace be upon you, O Abu ‘Abdillah; peace be upon you, O Husayn son of Ali; peace be upon you, O son of Fatimah, the foremost of the women of the worlds. Peace be upon you, O friend of Allah and son of His friend; O chosen one of Allah and son of His chosen one; O proof of Allah and son of His proof; O beloved of Allah and son of His beloved; O envoy of Allah and son of His envoy; O guardian of the inscribed Book; O inheritor of the Torah, Gospel, and Psalms; O trustee of the All-Merciful; O partner of the Qur’an."
    },
    {
     "t_en": "Peace be upon you, O pillar of religion; O gate to the wisdom of the Lord of the worlds; O gate of repentance through which whoever enters becomes safe; O repository of Allah’s knowledge; O place of Allah’s secret; O blood of Allah, son of His blood, and the one whose avenging remains unfulfilled. Peace be upon you and upon the souls that settled in your courtyard and rested beside you. May my father, mother, and soul be your ransom, O Abu ‘Abdillah. Your tragedy has become immense for us and for all Muslims. May Allah reject the people who laid the foundations of oppression and injustice against you, the People of the Household, and those who removed you from your station and the ranks Allah had assigned to you."
@@ -558,7 +558,7 @@
   "id": "imam_reza",
   "sections": [
    {
-    "t_en": "I bear witness that there is no god but Allah, alone, without partner; and I bear witness that Muhammad is His servant and Messenger, the master of the first and the last, and the master of the prophets and messengers. O Allah, send blessings upon Muhammad, Your servant, Messenger, Prophet, and the master of all Your creation—blessings whose number none can encompass except You."
+    "t_en": "In the name of Allah, the All-beneficent, the All-merciful.\nI bear witness that there is no god but Allah, alone, without partner; and I bear witness that Muhammad is His servant and Messenger, the master of the first and the last, and the master of the prophets and messengers. O Allah, send blessings upon Muhammad, Your servant, Messenger, Prophet, and the master of all Your creation—blessings whose number none can encompass except You."
    },
    {
     "t_en": "O Allah, bless the Commander of the Faithful, Ali ibn Abi Talib, Your servant and the brother of Your Messenger, whom You chose through Your knowledge and appointed as a guide for whom You willed among Your creation; the proof concerning those whom You sent with Your messages, the judge of religion with Your justice, and the one who distinguishes Your judgments among Your creation. Peace, mercy, and blessings of Allah be upon him."
@@ -594,7 +594,7 @@
   "intro_en": "The Ziyarat Arbaeen is the well-known visitation narrated from Imam al-Sadiq (a) by Safwan al-Jammal, recited on the twentieth of Safar.",
   "sections": [
    {
-    "t_en": "Peace be upon the friend of Allah and His beloved. Peace be upon the intimate friend of Allah and His chosen one. Peace be upon the elect of Allah and the son of His elect. Peace be upon al-Husayn, the oppressed martyr. Peace be upon the one beset by calamities and slain amid tears."
+    "t_en": "In the name of Allah, the All-beneficent, the All-merciful.\nPeace be upon the friend of Allah and His beloved. Peace be upon the intimate friend of Allah and His chosen one. Peace be upon the elect of Allah and the son of His elect. Peace be upon al-Husayn, the oppressed martyr. Peace be upon the one beset by calamities and slain amid tears."
    },
    {
     "t_en": "O Allah, I bear witness that he is Your friend, Your chosen one, and the son of Your chosen one, who attained Your honour. You honoured him with martyrdom, bestowed felicity upon him, selected him for the purity of his birth, made him a master among masters, a leader among leaders, and a defender among defenders. You granted him the inheritances of the prophets and made him, among the successors, a proof over Your creation."
@@ -610,6 +610,256 @@
    },
    {
     "t_en": "I bear witness that the Imams from your descendants are the embodiment of piety, the banners of guidance, the firm handhold, and the proof over the people of the world. I bear witness that I believe in you and am certain of your return. In the ordinances of my faith and the conclusion of my deeds, my heart is at peace with your hearts; my course follows your command, and my support for you is prepared until Allah grants you permission. I am with you, always with you, and not with your enemies. May the blessings of Allah be upon you, your souls and bodies, those of you present and absent, and your outward and inward realities. Amen, Lord of the worlds."
+   }
+  ]
+ },
+ {
+  "id": "amir_21_ramadan",
+  "intro_en": "A ziyarat specific to Imam Ali, the Commander of the Faithful (peace be upon him), for the 21st of Ramadan, the day of his martyrdom. The Arabic text follows the version published by Duas.org, which links it to what is reported in Hadiyyat al-Za'ir and to phrases from al-Kafi.",
+  "sections": [
+   {
+    "t_en": "In the Name of Allah, the All-beneficent, the All-merciful.\nO Allah, send Your blessings upon Muhammad and the family of Muhammad."
+   },
+   {
+    "t_en": "May Allah have mercy upon you, O Abu al-Hasan!\nYou were the first among the people to embrace Islam, the most sincere in faith, the firmest in conviction, and the most God-fearing. You endured the greatest efforts for Islam, guarded the Messenger of Allah most carefully, and were the most trustworthy concerning his companions. You excelled in virtues, were foremost in noble deeds, held the highest rank, and were the closest to the Messenger of Allah. In guidance, character, conduct, and deeds, you most closely resembled him, and you held an honored and noble position with him."
+   },
+   {
+    "t_en": "May Allah reward you with the best reward on behalf of Islam, His Messenger, and the Muslims."
+   },
+   {
+    "t_en": "When his companions grew weak, you remained strong; when they held back, you came forward; and when they faltered, you rose to the challenge. You remained faithful to the way of the Messenger of Allah, while they too were among his companions; and you were truly his rightful successor. You neither disputed your position nor humbled yourself in submission to others, despite the hypocrisy of the hypocrites, the anger of the unbelievers, the envy of the jealous, and the disgrace of the wicked."
+   },
+   {
+    "t_en": "When others failed, you took charge; when they stammered, you spoke; and when they stopped, you continued by the light of Allah. They followed you and were guided."
+   },
+   {
+    "t_en": "Your voice was the gentlest, while your devotion and supplication were the greatest. You spoke the least, yet your words were the most correct. You were the wisest in judgment, the bravest in heart, the firmest in conviction, the best in deeds, and the most knowledgeable in matters."
+   },
+   {
+    "t_en": "By Allah, you were the leader of religion, first and last: foremost when people scattered, and steadfast when others failed."
+   },
+   {
+    "t_en": "You were a compassionate father to the believers when they became like your dependents. You carried burdens they were too weak to bear; you preserved what they had lost and cared for what they had neglected. When they gathered, you prepared yourself; when they were frightened, you rose above the situation; and when they hurried, you remained patient. You achieved the aims they sought, and through you they attained what they had never expected."
+   },
+   {
+    "t_en": "You were a relentless punishment for the unbelievers and a pillar and shelter for the believers. By Allah, you attained the blessings of this path, gained its reward, and secured its virtues and merits."
+   },
+   {
+    "t_en": "Your proof was never weakened, your heart never deviated, your insight never faltered, your spirit never lost courage, and you never betrayed. You were like a mountain that no storm could move."
+   },
+   {
+    "t_en": "You were as it was said of you: people felt secure in your company and in what was entrusted to your care. Though modest in your physical appearance, you were strong in carrying out Allah’s commands; humble in yourself, yet exalted before Allah; great on earth and honored among the believers."
+   },
+   {
+    "t_en": "No one could find fault with you, and no critic could discover a flaw in you. You sought no personal advantage from anyone, nor did you show unjust favor to anyone. In your view, the weak and humble were strong and honored until you restored their rights; and the powerful and mighty were weak until you took the rights of others from them. The near and the far were equal before you in this matter."
+   },
+   {
+    "t_en": "Your way was truth, honesty, and kindness. Your words were judgment and decisive resolve; your conduct was forbearance and firmness; and your judgment was guided by knowledge and determination."
+   },
+   {
+    "t_en": "Through you, the path was made clear and difficulties were made easy. You extinguished the fires of discord, and religion was brought into balance through you. Islam and the believers grew strong through you. You advanced far ahead, making the task of those who came after you exceedingly difficult."
+   },
+   {
+    "t_en": "You are too exalted for mourning to describe your loss, and your calamity was immense in the heavens. Your loss shook all creation."
+   },
+   {
+    "t_en": "Surely, we belong to Allah, and surely to Him we shall return. We are content with Allah’s decree and submit to His command. By Allah, the Muslims have never suffered a calamity like the loss of you."
+   },
+   {
+    "t_en": "You were a refuge, a fortress, and an unshakable support for the believers, and you stood with firmness and strength against the unbelievers."
+   },
+   {
+    "t_en": "May Allah join you with His Prophet, never deprive us of the reward of mourning your loss, and never let us go astray after you."
+   },
+   {
+    "t_en": "O Allah, send Your blessings upon Muhammad and the family of Muhammad."
+   }
+  ]
+ },
+ {
+  "id": "prophet_28_safar",
+  "intro_en": "Ziyarat of the Prophet (peace be upon him and his family) from afar, for 28 Safar, the day of his passing by the well-known view. If you are not in Medina, you may recite it in a quiet place in a state of purity and with attention of the heart. The ghusl of ziyarat and the other manners are recommended, not a condition for the ziyarat to be valid.",
+  "sections": [
+   {
+    "t_en": "In the Name of Allah, the All-beneficent, the All-merciful.\nI bear witness that there is no deity but Allah alone, without partner. I bear witness that Muhammad is His servant and Messenger, the master of the first and the last, and the master of the prophets and messengers."
+   },
+   {
+    "t_en": "O Allah, send Your blessings upon him and upon his good and purified Household. Make me among those who hold fast to their guardianship, seek protection through their bond, and follow their guidance. Gather me among their company, help me fulfill their rights, include me among those granted their intercession, and forgive me, my parents, and the believing men and women, by Your mercy, O Most Merciful of the merciful."
+   },
+   {
+    "t_en": "Peace be upon you, O Messenger of Allah. Peace be upon you, O Prophet of Allah. Peace be upon you, O Muhammad son of Abdullah. Peace be upon you, O Seal of the Prophets. I bear witness that you delivered the message, established prayer, gave alms, enjoined what is right, forbade what is wrong, and worshipped Allah sincerely until certainty (death) came to you. May Allah’s blessings and mercy be upon you and upon your purified Household."
+   }
+  ]
+ },
+ {
+  "id": "baqi_imams_28_safar",
+  "intro_en": "This ziyarat is narrated for the Imams of Baqi: Hasan al-Mujtaba, Zayn al-Abidin, Muhammad al-Baqir and Ja'far al-Sadiq (peace be upon them), and it is not specific to Imam Hasan alone. On 28 Safar, the day of the martyrdom of Imam Hasan al-Mujtaba by the well-known view, it can be recited with special attention to him.",
+  "sections": [
+   {
+    "t_en": "In the Name of Allah, the All-beneficent, the All-merciful.\nPeace be upon you, O Imams of guidance. Peace be upon you, people of piety. Peace be upon you, proofs of God for the people of the world. Peace be upon you, guardians who uphold justice among creation. Peace be upon you, the chosen ones. Peace be upon you, family of the Messenger of Allah. Peace be upon you, those entrusted with divine knowledge."
+   },
+   {
+    "t_en": "I bear witness that you conveyed the message, offered sincere counsel, and patiently endured for the sake of Allah. You were denied and mistreated, yet you forgave. I bear witness that you are the rightly guided leaders; obedience to you is incumbent, your words are true. You called, but were not answered; you commanded, but were not obeyed. You are the supports of religion and the pillars of the earth."
+   },
+   {
+    "t_en": "You have always been under Allah’s care. He brought you forth from pure lineages and carried you in purified wombs. The ignorance of the pre-Islamic era did not stain you, nor did the trials of vain desires involve you. You are pure, and your origin is pure. The Judge of religion bestowed His favor upon us through you and placed you in houses that Allah has permitted to be raised and in which His name is remembered."
+   },
+   {
+    "t_en": "Allah made our blessings upon you a mercy for us and an atonement for our sins. He chose you for us and purified our nature through the gift of loyalty to you. Before Him, we submit to your knowledge and acknowledge our affirmation of you."
+   },
+   {
+    "t_en": "This is the standing of one who has been excessive and mistaken, who humbles himself and admits what he has done, hoping for deliverance in this place. He hopes that, through you, the One who rescues the perishing will save him from ruin. So be my intercessors. I have come to you while the people of this world have turned away from you, treating Allah’s signs with mockery and arrogance."
+   },
+   {
+    "t_en": "O He who is ever-standing and never heedless, everlasting and never idle, encompassing all things: all favor belongs to You for granting me success and making me recognize that to which You have guided me. Your servants turned away from it, failed to recognize it, belittled its right, and inclined toward others. Your favor was upon me, together with people whom You distinguished with the same blessing You granted me. Praise belongs to You, for in this place You have remembered and recorded me in Your presence. Do not deprive me of what I hope for, and do not disappoint me in what I have prayed for, by the sanctity of Muhammad and his purified Family. May Allah bless Muhammad and the Family of Muhammad.",
+    "note_en": "Then raise your head toward the sky and say:"
+   }
+  ]
+ },
+ {
+  "id": "sadiq_25_shawwal",
+  "intro_en": "Ziyarat of Imam Ja'far al-Sadiq (peace be upon him) as cited in Mafatih al-Jinan, for 25 Shawwal, the well-known day of his martyrdom. The early sources do not agree on the exact day, and this ziyarat is not exclusive to that day; it may be recited at any time.",
+  "sections": [
+   {
+    "t_en": "In the Name of Allah, the All-beneficent, the All-merciful.\nPeace be upon you, O truthful Imam.\nPeace be upon you, O eloquent successor.\nPeace be upon you, O one who opens and restores."
+   },
+   {
+    "t_en": "Peace be upon you, O the greatest summit.\nPeace be upon you, O the most upright path.\nPeace be upon you, O key to all goodness."
+   },
+   {
+    "t_en": "Peace be upon you, O source of blessings.\nPeace be upon you, O possessor of proofs and signs.\nPeace be upon you, O possessor of clear arguments."
+   },
+   {
+    "t_en": "Peace be upon you, O supporter of the religion of Allah.\nPeace be upon you, O one who spreads the law of Allah.\nPeace be upon you, O arbiter who distinguishes between words."
+   },
+   {
+    "t_en": "Peace be upon you, O remover of hardships.\nPeace be upon you, O pillar of the truthful.\nPeace be upon you, O voice of those who speak the truth."
+   },
+   {
+    "t_en": "Peace be upon you, O successor of those who came before in awe.\nPeace be upon you, O leader of the righteous.\nPeace be upon you, O master of the Muslims."
+   },
+   {
+    "t_en": "Peace be upon you, O refuge of the believers.\nPeace be upon you, O guide of those who have gone astray.\nPeace be upon you, O comfort of those who obey Allah."
+   },
+   {
+    "t_en": "And peace be upon you and upon al-Abbas, the uncle of the Messenger of Allah. May the mercy and blessings of Allah be upon you."
+   }
+  ]
+ },
+ {
+  "id": "askari_8_rabi",
+  "intro_en": "The ziyarat specific to Imam al-Hasan al-Askari (peace be upon him), as cited in Mafatih al-Jinan, for 8 Rabi al-Awwal, the day of his martyrdom and the start of the Imamate of Imam al-Mahdi (may Allah hasten his relief) in the well-known Shia calendar, and for 8 Rabi al-Thani, which some accounts give as his birthday (other accounts exist for the date of birth). The ziyarat is not limited to these two days and may be recited at any time. The last section is a salawat upon the Imam.",
+  "sections": [
+   {
+    "t_en": "In the Name of Allah, the All-beneficent, the All-merciful.\nPeace be upon you, my master, Abu Muhammad, al-Hasan ibn Ali, the guide who is rightly guided. May Allah’s mercy and blessings be upon you.\nPeace be upon you, O friend of Allah and son of His friends.\nPeace be upon you, O proof of Allah and son of His proofs.\nPeace be upon you, O chosen one of Allah and son of His chosen ones."
+   },
+   {
+    "t_en": "Peace be upon you, O vicegerent of Allah, son of His vicegerents, and father of His vicegerent.\nPeace be upon you, descendant of the Seal of the Prophets.\nPeace be upon you, descendant of the master of the successors.\nPeace be upon you, descendant of the Commander of the Faithful."
+   },
+   {
+    "t_en": "Peace be upon you, descendant of Fatimah al-Zahra, the leader of the women of the worlds.\nPeace be upon you, descendant of the Imams who guide.\nPeace be upon you, descendant of the rightly guided successors.\nPeace be upon you, safeguard of the God-conscious."
+   },
+   {
+    "t_en": "Peace be upon you, leader of the successful.\nPeace be upon you, support of the believers.\nPeace be upon you, refuge of those in distress.\nPeace be upon you, inheritor of the chosen prophets."
+   },
+   {
+    "t_en": "Peace be upon you, keeper of the knowledge of the legatee (wasi) of the Messenger of Allah.\nPeace be upon you, repository of Allah’s knowledge.\nPeace be upon you, steadfast in divine forbearance.\nPeace be upon you, interpreter of the Book of Allah."
+   },
+   {
+    "t_en": "Peace be upon you, supporter of the religion of Allah.\nPeace be upon you, friend of Allah.\nPeace be upon you, proof of Allah.\nPeace be upon you, light of Allah amid the darkness of the earth."
+   },
+   {
+    "t_en": "I bear witness that you conveyed from Allah all that He commanded you, preserved and understood it, fulfilled Allah’s due, patiently endured harm for the sake of Allah, and strove in His cause as it should be done until certainty (death) came to you."
+   },
+   {
+    "t_en": "May Allah reject those who killed you, those who wronged you, those who abandoned you without support, and those who left you forsaken."
+   },
+   {
+    "t_en": "May Allah’s blessings be upon you and upon your pure and purified Household."
+   },
+   {
+    "t_en": "O Allah, bless al-Hasan ibn Ali ibn Muhammad: the righteous and God-fearing, the truthful and faithful, the radiant light, the guardian of Your knowledge, the one who reminds people of Your oneness, the guardian of Your command, the successor to the guiding and rightly guided Imams of religion, and Your proof among the people of the world. O Lord, bestow upon him the finest blessings You have bestowed upon any of Your chosen servants, proofs, and descendants of Your messengers, O God of all worlds."
+   }
+  ]
+ },
+ {
+  "id": "fatima_13_jumada1",
+  "intro_en": "A short ziyarat and the salawat after it, cited for 13-15 Jumada al-Ula, on the view that Lady Fatimah (peace be upon her) was martyred 75 days after the passing of the Prophet (peace be upon him and his family). Other accounts of the date exist, so this is one view, not the date agreed by all sources.",
+  "sections": [
+   {
+    "t_en": "In the Name of Allah, the All-beneficent, the All-merciful.\nPeace be upon you, O leader of the women of the worlds.\nPeace be upon you, O mother of the divine proofs for all people.\nPeace be upon you, O oppressed lady whose right was withheld."
+   },
+   {
+    "t_en": "O Allah, send Your blessings upon Your devoted servant, the daughter of Your Prophet, and the wife of the successor of Your Prophet; blessings that raise her to a station of nearness among Your honored servants in the heavens and on the earth."
+   }
+  ]
+ },
+ {
+  "id": "zainab_kobra",
+  "intro_en": "The commonly recited ziyarat of Lady Zaynab (peace be upon her), for remembering and honouring her. It is not specific to 13 Jumada al-Ula and is not a transmitted ziyarat exclusive to that day; it may be recited at any time.",
+  "sections": [
+   {
+    "t_en": "In the Name of Allah, the All-beneficent, the All-merciful.\nPeace be upon you, O daughter of the Messenger of Allah.\nPeace be upon you, O daughter of Fatimah and Khadijah.\nPeace be upon you, O daughter of the Commander of the Faithful.\nPeace be upon you, O sister of al-Hasan and al-Husayn.\nPeace be upon you, O daughter of the friend of Allah.\nPeace be upon you, O sister of the friend of Allah.\nPeace be upon you, O aunt of the friend of Allah. May Allah’s mercy and blessings be upon you."
+   },
+   {
+    "t_en": "Peace be upon you. May Allah unite us with you in recognition and companionship in Paradise, gather us among your company, bring us to the Pool of your Prophet, and give us to drink from the cup of your grandfather, by the hand of Ali ibn Abi Talib. May Allah’s blessings be upon you."
+   },
+   {
+    "t_en": "I ask Allah to let us witness joy and relief through you, to gather us with you in the company of your grandfather Muhammad, may Allah bless him and his family, and never to take away our recognition of you. Indeed, He is the Guardian, the All-Powerful."
+   },
+   {
+    "t_en": "I seek nearness to Allah through love for you, disavowal of your enemies, and willing submission to Allah without denial or arrogance. I affirm with certainty what Muhammad brought and am content with it. Through this, my master, I seek Your countenance, Your pleasure, and the abode of the Hereafter."
+   },
+   {
+    "t_en": "O my Lady, O Zaynab, intercede for me regarding Paradise, for you hold a great standing before Allah."
+   },
+   {
+    "t_en": "O Allah, I ask You to grant me a blessed and happy end, and do not take away from me the faith I presently hold. There is no might nor power except through Allah, the Most High, the Most Great."
+   },
+   {
+    "t_en": "O Allah, answer our prayer and accept it through Your generosity and might, and through Your mercy and well-being. May Allah bless Muhammad and all his family and grant them abundant peace, O Most Merciful of the merciful."
+   }
+  ]
+ },
+ {
+  "id": "masoumeh",
+  "intro_en": "The well-known Ziyarat of Lady Fatimah al-Ma'sumah (peace be upon her) as cited in Mafatih al-Jinan; it may be recited at any time, including the first day of Dhu al-Qa'dah.",
+  "sections": [
+   {
+    "t_en": "In the Name of Allah, the All-beneficent, the All-merciful.\nPeace be upon Adam, the chosen of God; peace be upon Noah, the prophet of God.\nPeace be upon Abraham, the intimate friend of God; peace be upon Moses, who spoke with God;\npeace be upon Jesus, the spirit of God."
+   },
+   {
+    "t_en": "Peace be upon you, O Messenger of God; peace be upon you, O best of God's creation;\npeace be upon you, O chosen one of God; peace be upon you, O Muhammad son of Abdullah, the Seal of the Prophets."
+   },
+   {
+    "t_en": "Peace be upon you, O Commander of the Faithful, Ali son of Abu Talib, the successor of the Messenger of God.\nPeace be upon you, O Fatimah, the foremost lady of the women of the worlds.\nPeace be upon you both, O grandsons of the Prophet of Mercy and leaders of the youth of Paradise."
+   },
+   {
+    "t_en": "Peace be upon you, O Ali son of al-Husayn, master of the worshippers and delight of the eyes of those who behold.\nPeace be upon you, O Muhammad son of Ali, the one who opened the gates of knowledge after the Prophet.\nPeace be upon you, O Ja'far son of Muhammad, the truthful, righteous and trustworthy.\nPeace be upon you, O Musa son of Ja'far, the pure and purified.\nPeace be upon you, O Ali son of Musa al-Rida, the chosen and approved.\nPeace be upon you, O Muhammad son of Ali, al-Taqi.\nPeace be upon you, O Ali son of Muhammad, al-Naqi, the sincere counsellor and trustworthy one.\nPeace be upon you, O Hasan son of Ali; and peace upon the successor after him."
+   },
+   {
+    "t_en": "O God, send blessings upon Your Light and Lamp, the guardian of Your guardian, the successor of Your successor, and Your proof to Your creation."
+   },
+   {
+    "t_en": "Peace be upon you, O daughter of the Messenger of God; peace be upon you, O daughter of Fatimah and Khadijah.\nPeace be upon you, O daughter of the Commander of the Faithful; peace be upon you, O daughter of al-Hasan and al-Husayn.\nPeace be upon you, O daughter of the friend of God; peace be upon you, O sister of the friend of God;\npeace be upon you, O aunt of the friend of God. May the mercy and blessings of God be upon you, O daughter of Musa son of Ja'far."
+   },
+   {
+    "t_en": "Peace be upon you. May God establish our bond with you in Paradise,\ngather us among your company, bring us to the Pool of your Prophet,\nand let us drink from the cup of your grandfather, by the hand of Ali son of Abu Talib. May God's blessings be upon you."
+   },
+   {
+    "t_en": "I ask God to let us witness joy and relief through you,\nto gather us with you in the company of your noble grandfather Muhammad, may God bless him and his family,\nand never to deprive us of knowing you. Indeed, He is the Guardian, the All-Powerful."
+   },
+   {
+    "t_en": "I seek nearness to God through love for you, disavowal of your enemies,\nand submission to God with acceptance, neither rejecting nor acting arrogantly;\nwith certainty in what Muhammad brought, and contentment with it.\nThrough this, my Lord, we seek Your countenance, Your pleasure, and the abode of the Hereafter."
+   },
+   {
+    "t_en": "O Fatimah, intercede for me for Paradise, for you hold a station of great rank with God."
+   },
+   {
+    "t_en": "O God, I ask You to grant me a blessed and happy ending, and not to take away from me the faith and state I am in.\nThere is no power nor strength except through God, the Most High, the Almighty."
+   },
+   {
+    "t_en": "O God, answer us and accept this through Your generosity, might, mercy and well-being.\nMay God bless Muhammad and all his family and grant them abundant peace. O Most Merciful of the merciful."
    }
   ]
  }
