@@ -25,6 +25,24 @@
       tabs = { greg: document.getElementById('tab-greg'), shamsi: document.getElementById('tab-sol') };
   if (!yearEl || !monthNameEl || !btn.py) return;
 
+  /* only the days (the grid of numbers) open and close; the tabs, the month and year selector and the PDF box stay. Closed at first; remembered in this browser. */
+  var toggle = document.getElementById('calToggle'), body = document.getElementById('calBody'),
+      toggleText = document.getElementById('calToggleText');
+  function setOpen(o, save) {
+    if (!toggle || !body) return;
+    body.hidden = !o;
+    toggle.setAttribute('aria-expanded', o ? 'true' : 'false');
+    if (toggleText) toggleText.textContent = A.t(o ? 'cal_hide' : 'cal_show');
+    if (save) { try { localStorage.setItem('azangoo-cal-open', o ? '1' : '0'); } catch (e) { /* storage may be blocked */ } }
+  }
+  if (toggle && body) {
+    toggle.addEventListener('click', function () { setOpen(body.hidden, true); });
+    var wasOpen = false;
+    try { wasOpen = localStorage.getItem('azangoo-cal-open') === '1'; } catch (e) { /* ignore */ }
+    setOpen(wasOpen, false);
+    window.addEventListener('azan:langchange', function () { setOpen(!body.hidden, false); });
+  }
+
   /* today's month in both calendars (the browser's own calendar data, no conversion formulas) */
   (function today() {
     var now = new Date();

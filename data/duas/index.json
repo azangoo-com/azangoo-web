@@ -53,74 +53,74 @@
  "files": [
   {
    "file": "duas-ar.json",
-   "version": 3,
-   "size": 90919,
+   "version": 11,
+   "size": 235351,
    "lang": "ar"
   },
   {
    "file": "duas-fa.json",
-   "version": 3,
-   "size": 78539,
+   "version": 11,
+   "size": 183052,
    "lang": "fa"
   },
   {
    "file": "duas-en.json",
-   "version": 3,
-   "size": 63526,
+   "version": 11,
+   "size": 133624,
    "lang": "en"
   },
   {
    "file": "duas-ur.json",
-   "version": 3,
-   "size": 87633,
+   "version": 11,
+   "size": 203348,
    "lang": "ur"
   },
   {
    "file": "ziyarat-ar.json",
-   "version": 3,
-   "size": 68013,
+   "version": 4,
+   "size": 88243,
    "lang": "ar"
   },
   {
    "file": "ziyarat-fa.json",
-   "version": 3,
-   "size": 51142,
+   "version": 4,
+   "size": 67866,
    "lang": "fa"
   },
   {
    "file": "ziyarat-en.json",
-   "version": 3,
-   "size": 40062,
+   "version": 4,
+   "size": 52121,
    "lang": "en"
   },
   {
    "file": "ziyarat-ur.json",
-   "version": 3,
-   "size": 58131,
+   "version": 4,
+   "size": 77295,
    "lang": "ur"
   },
   {
    "file": "quran-ar.json",
-   "version": 8,
-   "size": 77601,
+   "version": 11,
+   "size": 121246,
    "lang": "ar"
   },
   {
    "file": "quran-fa.json",
-   "version": 8,
-   "size": 77697,
+   "version": 11,
+   "size": 118847,
    "lang": "fa"
   },
   {
    "file": "quran-en.json",
-   "version": 8,
-   "size": 53217,
+   "version": 11,
+   "size": 81276,
    "lang": "en"
   },
   {
    "file": "quran-ur.json",
-   "version": 8,
-   "size": 77261,
+   "version": 11,
+   "size": 119212,
    "lang": "ur"
   }
  ],
@@ -148,6 +148,38 @@
    "title_en": "Dua Kumayl",
    "title_ur": "دعائے کمیل",
    "title_ar": "دعاء كميل"
+  },
+  {
+   "id": "jawshan_kabir",
+   "category": "dua",
+   "title": "دعای جوشن کبیر",
+   "title_en": "Dua Jawshan Kabir",
+   "title_ur": "دعائے جوشن کبیر",
+   "title_ar": "دُعَاءُ الْجَوْشَنِ الْكَبِيرِ"
+  },
+  {
+   "id": "arafa",
+   "category": "dua",
+   "title": "دعای عرفه",
+   "title_en": "Dua Arafah",
+   "title_ur": "دعائے عرفہ",
+   "title_ar": "دُعَاءُ عَرَفَةَ"
+  },
+  {
+   "id": "abu_hamza",
+   "category": "dua",
+   "title": "دعای ابوحمزه ثمالی",
+   "title_en": "Dua Abu Hamza al-Thumali",
+   "title_ur": "دعائے ابو حمزہ ثمالی",
+   "title_ar": "دُعَاءُ أَبِي حَمْزَةَ الثُّمَالِيِّ"
+  },
+  {
+   "id": "iftitah",
+   "category": "dua",
+   "title": "دعای افتتاح",
+   "title_en": "Dua Iftitah",
+   "title_ur": "دعائے افتتاح",
+   "title_ar": "دُعَاءُ الِافْتِتَاحِ"
   },
   {
    "id": "tawassul",
@@ -180,6 +212,14 @@
    "title_en": "Dua Allahumma Kun li-Waliyyik",
    "title_ur": "دعائے اللہم کن لولیک",
    "title_ar": "دُعَاءُ اللَّهُمَّ كُنْ لِوَلِيِّكَ"
+  },
+  {
+   "id": "mubahala",
+   "category": "dua",
+   "title": "دعای مباهله",
+   "title_en": "Dua al-Mubahala",
+   "title_ur": "دعائے مباہلہ",
+   "title_ar": "دعاء المباهلة"
   },
   {
    "id": "yasin",
@@ -252,6 +292,30 @@
    "title_en": "Ayat al-Kursi",
    "title_ur": "آیت الکرسی",
    "title_ar": "آيَةُ الْكُرْسِيِّ"
+  },
+  {
+   "id": "surah_ankabut",
+   "category": "quran",
+   "title": "سوره عنکبوت",
+   "title_en": "Surah Al-Ankabut",
+   "title_ur": "سورۃ العنکبوت",
+   "title_ar": "سُورَةُ الْعَنْكَبُوتِ"
+  },
+  {
+   "id": "surah_rum",
+   "category": "quran",
+   "title": "سوره روم",
+   "title_en": "Surah Ar-Rum",
+   "title_ur": "سورۃ الروم",
+   "title_ar": "سُورَةُ الرُّومِ"
+  },
+  {
+   "id": "surah_dukhan",
+   "category": "quran",
+   "title": "سوره دخان",
+   "title_en": "Surah Ad-Dukhan",
+   "title_ur": "سورۃ الدخان",
+   "title_ar": "سُورَةُ الدُّخَانِ"
   },
   {
    "id": "surah_yasin",
